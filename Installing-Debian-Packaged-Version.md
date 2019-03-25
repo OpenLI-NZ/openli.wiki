@@ -9,10 +9,9 @@ To enable the OpenLI repository on Debian or Ubuntu, run the following commands:
     echo "deb https://dl.bintray.com/wand/general $(lsb_release -sc) main" | sudo tee -a /etc/apt/sources.list.d/wand.list
     echo "deb https://dl.bintray.com/wand/libtrace $(lsb_release -sc) main" | sudo tee -a /etc/apt/sources.list.d/wand.list
     echo "deb https://dl.bintray.com/wand/OpenLI $(lsb_release -sc) main" | sudo tee -a /etc/apt/sources.list.d/wand.list
-    sudo curl https://packages.wand.net.nz/keyring.gpg -o /etc/apt/trusted.gpg.d/wand.gpg
+    curl --silent "https://bintray.com/user/downloadSubjectPublicKey?username=wand" | sudo apt-key add -
     sudo apt-get update
 
-The gpg key is also available from the [main WAND Bintray site](https://bintray.com/wand), if packages.wand.net.nz happens to be down.
 
 Now you should be able to install the packages for any of the OpenLI components using:
 
