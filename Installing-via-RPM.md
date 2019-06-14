@@ -4,6 +4,8 @@ This page covers instructions that will help with installing OpenLI via the RPMs
 
 ### Centos / RHEL
 
+NOTE: only Centos 7 is currently supported by OpenLI.
+
 Run the following commands:
 
     cat << EOF > /etc/yum.repos.d/bintray-wand-general-rpm.repo
