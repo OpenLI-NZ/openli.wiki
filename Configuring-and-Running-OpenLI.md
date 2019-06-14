@@ -11,7 +11,7 @@ Each OpenLI component that you install will register itself as a service with sy
     sudo systemctl start openli-provisioner.service    OR
     sudo service openli-provisioner start
 
-Old-school types who hate systemd can also invoke the init script directly:
+Old-school types who hate systemd can also invoke the init script directly (Debian / Ubuntu only):
 
     sudo /etc/init.d/openli-provisioner start
 
@@ -25,7 +25,7 @@ If you've modified one of the configuration files and would like to have the run
 
     sudo systemctl reload openli-provisioner.service    OR
     sudo service openli-provisioner reload              OR
-    sudo /etc/init.d/openli-provisioner reload
+    sudo /etc/init.d/openli-provisioner reload                          (Debian / Ubuntu only)
 
 ## Reading component logs
 Each OpenLI component will write any log messages to `/var/log/openli`.
