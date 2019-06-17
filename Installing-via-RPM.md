@@ -42,7 +42,6 @@ Run the following commands:
     EOF
 
     yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-    yum install -y http://repo.okay.com.mx/centos/7/x86_64/release/okay-release-1-1.noarch.rpm
 
 Now you should be able to install the packages for any of the OpenLI components using:
 
