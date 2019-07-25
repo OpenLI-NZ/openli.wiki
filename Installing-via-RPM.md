@@ -41,7 +41,8 @@ Run the following commands:
     enabled=1
     EOF
 
-    yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+    sudo yum install -y libtrace-devel
 
 Now you should be able to install the packages for any of the OpenLI components using:
 
@@ -90,6 +91,7 @@ Run the following commands:
 
 Now you should be able to install the packages for any of the OpenLI components using:
 
+    sudo dnf install -y libtrace-devel
     sudo dnf install openli-<component>
 
 where component is one of `mediator`, `provisioner` or `collector`.
