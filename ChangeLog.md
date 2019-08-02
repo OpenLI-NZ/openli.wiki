@@ -1,3 +1,15 @@
+## Version 1.0.3 -- coming soon!
+
+ * Added support for translating Jmirror intercepts into ETSI-compliant output, much like we already did for ALU.
+ * Added ability to encrypt inter-component communications using TLS (see [the TLS documentation](https://github.com/wanduow/openli/blob/develop/doc/TLSDoc.md) for more details).
+ * Better integration with systemd (especially on Debian / Ubuntu systems).
+ * Fixed bug that would allow the configuration of an IP intercept without a target identifier, leading to a failure to intercept relevant RADIUS packets.
+ * Fixed bug where in-progress VOIP intercepts would no longer work if the provisioner config was reloaded.
+ * Changing the configuration of an IP intercept would no longer lead to a temporary interruption in the intercept when the provisioner config is reloaded.
+ * Fixed bug where ALU intercepts would capture and export ARP traffic.
+ * RPMs for Centos and Fedora are now built automatically as part of the release process.
+
+
 ## Version 1.0.2 -- released April 10, 2019
 
  * Greatly improved RADIUS packet processing performance.
