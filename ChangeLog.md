@@ -7,6 +7,7 @@
  * Fixed bug where in-progress VOIP intercepts would no longer work if the provisioner config was reloaded.
  * Changing the configuration of an IP intercept would no longer lead to a temporary interruption in the intercept when the provisioner config is reloaded.
  * Fixed bug where ALU intercepts would capture and export ARP traffic.
+ * Provisioner log messages now refer to collectors and mediators by their IP address rather than the file descriptor assigned to the socket.
  * RPMs for Centos and Fedora are now built automatically as part of the release process.
 
 
