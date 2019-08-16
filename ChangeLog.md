@@ -1,4 +1,4 @@
-## Version 1.0.3 -- coming soon!
+## Version 1.0.3 -- released August 16, 2019
 
  * Added support for translating Jmirror intercepts into ETSI-compliant output, much like we already did for ALU.
  * Added ability to encrypt inter-component communications using TLS (see [the TLS documentation](https://github.com/wanduow/openli/blob/develop/doc/TLSDoc.md) for more details).
