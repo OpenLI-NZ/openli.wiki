@@ -104,6 +104,35 @@ Adding "customer@myisp.com" as a default RADIUS username:
 
 ### Using DELETE to remove configuration
 
+#### Intercepts and Agencies
+
+Intercepts (both VOIP and IP) and agencies can be removed by sending an HTTP DELETE to the appropriate URL, where the URL path takes the format:
+
+       :objecttype/:key
+
+where `:objecttype` is one of `voipintercept | ipintercept | agency` and `:key` is the value of the "Key" field for that object type (as described in the POST section above). For intercepts, the key is the LIID. For agencies, the key is the agency ID.
+
+For example, to remove an IP intercept which has an LIID of `EXAMPLE1`, we could do the following:
+
+        curl -X DELETE http://10.100.100.1:9001/ipintercept/EXAMPLE1
+
+#### Core Servers
+
+Core servers (SIP, RADIUS, GTP) can be removed in a similar manner, but the key in this case takes on a slightly different format (note the dash between the IP and the port):
+
+       :objecttype/:ipaddr-:port
+
+For example, removing a SIP server on 192.168.250.100:5060:
+
+       curl -X DELETE http://10.100.100.1:9001/sipserver/192.168.250.100-5060
+
+#### Default RADIUS usernames
+
+Default RADIUS usernames are also simple to remove; the key for a RADIUS username is the username itself. For example:
+
+       curl -X DELETE http://10.100.100.1:9001/defaultradius/customer@myisp.com
+
+
 ### Using PUT to modify configuration
 
 ### Using GET to browse configuration
