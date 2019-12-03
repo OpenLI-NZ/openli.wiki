@@ -106,7 +106,7 @@ Adding "customer@myisp.com" as a default RADIUS username:
 
 #### Intercepts and Agencies
 
-Intercepts (both VOIP and IP) and agencies can be removed by sending an HTTP DELETE to the appropriate URL, where the URL path takes the format:
+Intercepts (both VOIP and IP) and agencies can be removed by sending an HTTP DELETE to the appropriate URL, where the path portion of the URL takes the format:
 
        :objecttype/:key
 
@@ -134,5 +134,24 @@ Default RADIUS usernames are also simple to remove; the key for a RADIUS usernam
 
 
 ### Using PUT to modify configuration
+
+#### Intercepts and Agencies
+
+To modify any of the parameters of an existing intercept or agency (other than its key), you can use the HTTP PUT method to send a JSON object to the update socket containing the new field values that you would like OpenLI to adopt for that intercept or agency. The JSON object must include the Key field and that Key field must match an existing intercept or agency.
+
+Any other unchanged fields do not need to be included in your JSON object; just the fields that are changing. One exception: if you are modifying fields that are expressed as lists, like `staticips` and `siptargets`, you will need to include *all* items that you want to remain in the list after modification.
+
+The URL that you send your request to is constructed using the same rules as when sending a POST request. For example, if we had made an error when configuring the intercept for "benny" and wanted to change the IPv4 address from 6.7.8.9/32 to 6.7.8.99/32, then we would do the following: -H "Content-Type: application/json" -d '{
+
+       curl -X PUT -H "Content-Type: application/json" -d '{"liid": "EXAMPLE2", "staticips": [ {"iprange": "6.7.8.99/32", "sessionid": "11223"}, {"iprange": "2001:1234:5678:9abc::1/64", "sessionid": "11223"} ] }' http://10.100.100.1:9001/ipintercept
+
+Three key things to note in the above example:
+ * The LIID field (i.e. the Key) is present in the JSON object, so OpenLI knows which intercept to modify.
+ * We've changed only the IPv4 static IP, but our list includes the IPv6 one as well. If we had left it out, OpenLI would have assumed that we wanted to remove it from the static IP list for this intercept.
+ * All other fields are not modified, so they can be safely left out. There is no harm in including them, though, if we had wanted to.
+
+#### Core Servers and Default RADIUS usernames
+
+OpenLI does not support the modification of these objects using a PUT request. If you wish to modify a core server or RADIUS username, simply delete it and then use a POST to add it again with the correct parameters.
 
 ### Using GET to browse configuration
