@@ -14,7 +14,7 @@ The REST API can be used to add or modify the following provisioner configuratio
  * Law Enforcement Agencies
  * Default RADIUS usernames
 
-The running intercept configuration is stored in a file on disk, which will be updated after each REST API call has completed. Note that manual edits to this file will not take effect unless the provisioner is restarted and any edits will be overwritten if the REST API is used to modify the running intercept before the provisioner is restarted.
+The running intercept configuration is stored in a file on disk, which will be updated after each REST API call has completed. Note that manual edits to this file will not take effect unless the provisioner is restarted (or receives a SIGHUP). Any manual edits will also be overwritten if the REST API is used to modify the running intercept without either restarting the provisioner or telling it to reload its configuration with a SIGHUP. 
 
 Security and access control for the REST API socket is the responsibility of the OpenLI user. We plan to add more security features (e.g. HTTPS and authentication) eventually, but we strongly recommend the use of access controls to prevent unwanted hosts from making connections to the REST API socket.
 
@@ -141,7 +141,7 @@ To modify any of the parameters of an existing intercept or agency (other than i
 
 Any other unchanged fields do not need to be included in your JSON object; just the fields that are changing. One exception: if you are modifying fields that are expressed as lists, like `staticips` and `siptargets`, you will need to include *all* items that you want to remain in the list after modification.
 
-The URL that you send your request to is constructed using the same rules as when sending a POST request. For example, if we had made an error when configuring the intercept for "benny" and wanted to change the IPv4 address from 6.7.8.9/32 to 6.7.8.99/32, then we would do the following: -H "Content-Type: application/json" -d '{
+The URL that you send your request to is constructed using the same rules as when sending a POST request. For example, if we had made an error when configuring the intercept for "benny" and wanted to change the IPv4 address from 6.7.8.9/32 to 6.7.8.99/32, then we would do the following:
 
        curl -X PUT -H "Content-Type: application/json" -d '{"liid": "EXAMPLE2", "staticips": [ {"iprange": "6.7.8.99/32", "sessionid": "11223"}, {"iprange": "2001:1234:5678:9abc::1/64", "sessionid": "11223"} ] }' http://10.100.100.1:9001/ipintercept
 
@@ -155,3 +155,36 @@ Three key things to note in the above example:
 OpenLI does not support the modification of these objects using a PUT request. If you wish to modify a core server or RADIUS username, simply delete it and then use a POST to add it again with the correct parameters.
 
 ### Using GET to browse configuration
+
+The running intercept configuration can be requested using an HTTP GET request to an appropriate URL. As always, you should make sure that only authorised users can send GET requests to the REST API socket, so as to prevent unauthorised persons from browsing your list of running intercepts.
+
+Responses to GET requests are in the JSON format, either as a list of objects or a single object (depending on the request that was made).
+
+#### Intercepts and Agencies
+
+For IP intercepts, VOIP intercepts and agencies, the REST API can be used to either request a list of all configured entities of that type or to request just the configuration for a specific intercept / agency.
+
+All configured entities can be queried by sending a GET request to the following URLs:
+
+| Object | URL |
+|--------|-----|
+| IP intercept | http://host:port/ipintercept/ |
+| VOIP intercept | http://host:port/voipintercept/ |
+| Agency | http://host:port/agency/ |
+
+To get the configuration for a specific intercept / agency, use the same URL with the LIID or Agency ID of the request target appended after the trailing slash. For example:
+
+    curl -X GET http://10.100.100.1:9001/ipintercept/EXAMPLE1
+
+    curl -X GET http://10.100.100.1:9001/agency/police
+
+#### Core Servers and Default RADIUS usernames
+
+Requesting the list of core servers (RADIUS, SIP, GTP etc.) and default RADIUS usernames works in much the same way as with intercepts and agencies. The difference is that you can only request the full set of servers or usernames using the base URL; requesting individual servers or usernames is not supported using the REST API.
+
+| Object | URL |
+|--------|-----|
+| RADIUS servers | http://host:port/radiusserver/ |
+| SIP servers | http://host:port/sipserver/ |
+| GTP servers | http://host:port/gtpserver/ |
+| Default RADIUS usernames | http://host:port/defaultradius/ |
