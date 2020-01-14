@@ -5,8 +5,11 @@
  * Allow RADIUS Calling-Station-ID AVP to be used to determine the user identity for a RADIUS stream (either in addition to or in place of the standard Username AVP).
  * Add configuration option to list "default" RADIUS usernames that should not be treated as genuine user identities (useful for operators relying on Calling-Station-ID for identity instead).
  * If an LEA is withdrawn, the mediator will now disconnect its handovers to that LEA.
+ * Allow multiple concurrent RADIUS sessions for a given user (e.g. a concurrent IPv4 and IPv6 session should now each produce their own HI2 streams).
+ * Allow multiple concurrent IP intercepts for the same JMirror or ALUShim session.
  * Fixed bug where starting a collector with systemd would fail if using a DPDK or DAG device as a packet source.
  * Fixed memory leaks in the collector forwarding code.
+ * Fixed bug where CINs for Jmirror intercepts were inconsistent across HI2 and HI3.
  * Fixed bug where mediators were accepting client connections after they had been told to halt.
  * Fixed bug where a static IP range that was being stored by the collector could become invalid after being modified.
  * Fixed bugs that were preventing large UDP SIP messages from being correctly reassembled.
