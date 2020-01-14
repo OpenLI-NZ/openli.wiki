@@ -37,7 +37,10 @@ The following tables list the URLs to POST to (replace "host" and "port" with th
 |              |                              | "radiusident" | Optional, defaults to no restriction |
 |              |                              | "staticips" | Optional, List |
 
-Static IPs are expressed as a list of JSON objects, each containing just two fields: `iprange` and `sessionid`. `iprange` should be expressed as an IP prefix (e.g. 192.168.0.0/16). `sessionid` is the CIN that should be assigned to any intercepted traffic from that IP range. 
+Static IPs are expressed as a list of JSON objects, each containing just two fields: `iprange` and `sessionid`. `iprange` should be expressed as an IP prefix (e.g. 192.168.0.0/16). `sessionid` is the CIN that should be assigned to any intercepted traffic from that IP range.
+
+The `vendmirrorid` must be expressed as a decimal integer (as opposed to the hexadecimal format used in the running intercept config file). For example, if your Vendor Mirroring Session ID is 0x50, then you will need to provide the decimal equivalent (80) in your `vendmirrorid` field in the JSON object that you POST to the REST API socket.
+
 
 | Object | URL | Field | Comment |
 |--------|-----|-------|---------|
