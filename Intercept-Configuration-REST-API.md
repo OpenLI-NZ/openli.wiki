@@ -19,6 +19,8 @@ The running intercept configuration is stored in a file on disk, which will be u
 Security and access control for the REST API socket is the responsibility of the OpenLI user. We plan to add more security features (e.g. authentication) eventually, but we strongly recommend the use of access controls to prevent unwanted hosts from making connections to the REST API socket.
 
 ### HTTP vs HTTPS
+**(only applies from OpenLI 1.0.5 onwards)**
+
 If the OpenLI provisioner is configured to use TLS to encrypt its communications with the other components, then the update socket will only accept connections that are using HTTPS. HTTP is only available if TLS is disabled entirely (but you really should be using TLS for all OpenLI components anyway).
 
 If you are using a self-signed certificate for OpenLI TLS, then the client that you use to send requests to the update socket may require access to the certificate for the CA that you used to sign the certificate on the provisioner. For example, requests made using `curl` over HTTPS to a provisioner with a self-signed certificate will fail by default, if you do not explicitly provide the CA certificate to `curl` as well.
