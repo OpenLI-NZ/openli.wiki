@@ -16,7 +16,18 @@ The REST API can be used to add or modify the following provisioner configuratio
 
 The running intercept configuration is stored in a file on disk, which will be updated after each REST API call has completed. Note that manual edits to this file will not take effect unless the provisioner is restarted (or receives a SIGHUP). Any manual edits will also be overwritten if the REST API is used to modify the running intercept without either restarting the provisioner or telling it to reload its configuration with a SIGHUP. 
 
-Security and access control for the REST API socket is the responsibility of the OpenLI user. We plan to add more security features (e.g. HTTPS and authentication) eventually, but we strongly recommend the use of access controls to prevent unwanted hosts from making connections to the REST API socket.
+Security and access control for the REST API socket is the responsibility of the OpenLI user. We plan to add more security features (e.g. authentication) eventually, but we strongly recommend the use of access controls to prevent unwanted hosts from making connections to the REST API socket.
+
+### HTTP vs HTTPS
+If the OpenLI provisioner is configured to use TLS to encrypt its communications with the other components, then the update socket will only accept connections that are using HTTPS. HTTP is only available if TLS is disabled entirely (but you really should be using TLS for all OpenLI components anyway).
+
+If you are using a self-signed certificate for OpenLI TLS, then the client that you use to send requests to the update socket may require access to the certificate for the CA that you used to sign the certificate on the provisioner. For example, requests made using `curl` over HTTPS to a provisioner with a self-signed certificate will fail by default, if you do not explicitly provide the CA certificate to `curl` as well.
+
+For `curl`, you can resolve this by adding the `--cacert` option to your `curl` command, e.g.
+
+     curl --cacert /etc/openli/openli-ca-crt.pem -X DELETE https://10.100.100.1:9001/ipintercept/EXAMPLE1
+
+You also make sure that your provisioner certificate has been created with a `CN` that matches the hostname / IP of the interface that your update socket will be listening on. In the above example, that means the certificate must have a `CN` of `10.100.100.1`, but ideally you would assign a proper hostname (e.g `provisioner-openli.mynetwork.net`) to the provisioner host and use that as a `CN` when creating the provisioner certificate. See [the OpenLI TLS documentation](https://github.com/wanduow/openli/blob/master/doc/TLSDoc.md) for more information about creating certificates.
 
 ### Using POST to add configuration
 
