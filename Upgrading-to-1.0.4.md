@@ -31,5 +31,3 @@ The script can be found at https://github.com/wanduow/openli/blob/master/utils/u
 The script requires `python3` and `pyyaml` to run.
 
 Make sure you read all of the documentation at the top of the script file before running the script, as there are a few caveats to be aware of.
-
-The script is not ready yet, but this page will be updated as soon as it is ready and available for use.
