@@ -24,7 +24,7 @@ This can be done manually by following the steps given below:
   5. Restart your provisioner service.
 
 ### Scripted fix
-If you are not confident with using the manual approach, we will implement a python script that will split your old provisioner config into two files for you.
+If you are not confident with using the manual approach, we have implemented a python script that will split your old provisioner config into two files for you.
 
 The script can be found at https://github.com/wanduow/openli/blob/master/utils/update-provconf-1.0.4.py
 
