@@ -1,0 +1,1 @@
+Details on how to configure OpenLI to use TLS for encrypt inter-component messages can be found in the [TLS Documentation in the OpenLI source tree](https://github.com/wanduow/openli/blob/master/doc/TLSDoc.md).
