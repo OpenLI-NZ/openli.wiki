@@ -26,8 +26,10 @@ For Debian, Ubuntu:
 
 ### Configure your system to support hugepages
 
+I've typically found 256 to be a good number of hugepages, but feel free to tweak this as necessary for your particular deployment (some people use 2048, for instance).
+
     # for n in `ls -d /sys/devices/system/node/node*`; do \
-          echo 2048 > ${n}/hugepages/hugepages-2048kB/nr_hugepages \
+          echo 256 > ${n}/hugepages/hugepages-2048kB/nr_hugepages \
       done
 
 ### Figure out the PCI address of the interface you want to bind to DPDK
