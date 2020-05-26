@@ -17,7 +17,9 @@
  * Fixed handling of SSL write failures due to the socket being too busy.
  * Fixed bug where a disappearing provisioner would cause the collectors to drop all of their mediator connections, rather than continuing to intercept and forward to them.
  * Fixed hanging bug when a collector is halted.
- * Fixed small memory leaks on the collector when a provisioner disconnects and then reconnects. 
+ * Fixed small memory leaks on the collector when a provisioner disconnects and then reconnects.
+ * Fixed session map corruption when a user IP session was deleted.
+ * Fixed bug where a silent logoff detected for a single IP would destroy the session, even when there were other non-logged-off IPs still associated with it.
 
 ## Version 1.0.4 -- 2020-01-28
 
