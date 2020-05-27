@@ -4,7 +4,7 @@ This page covers instructions that will help with installing OpenLI via the RPMs
 
 ### Centos / RHEL
 
-NOTE: only Centos 7 is currently supported by OpenLI.
+NOTE: only Centos 7 and Centos 8 are currently supported by OpenLI.
 
 Run the following commands:
 
@@ -41,9 +41,20 @@ Run the following commands:
     enabled=1
     EOF
 
-    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-    sudo yum install -y libtrace-devel
+For Centos 7, you'll also need to run the following:
 
+    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+
+
+For Centos 8, do the following instead:
+
+    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+
+Centos 8.1 has an issue where the libzstd packages are not available in any of the official repositories. To resolve this, you will also need to run:
+
+    sudo yum install -y wget pkgconf-pkg-config
+    wget -N https://archives.fedoraproject.org/pub/archive/epel/8.1/Everything/x86_64/Packages/l/libzstd-1.4.4-1.el8.x86_64.rpm && sudo rpm -i libzstd-1.4.4-1.el8.x86_64.rpm
+   
 Now you should be able to install the packages for any of the OpenLI components using:
 
     sudo yum install openli-<component>
