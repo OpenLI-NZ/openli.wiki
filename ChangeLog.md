@@ -1,4 +1,4 @@
-## Version 1.0.5 -- soon!
+## Version 1.0.5 -- 2020-05-27
 
  * Added HTTPS support to the REST API -- if you are using TLS to encrypt inter-component communication in OpenLI, then you will also now need to use HTTPS (and accept the provisioner's certificate) to use the REST API to provision intercepts.
  * Added config option to disable the combining of VOIP calls with the same SDP O identifier into the same CIN, as this was a problem for some VOIP implementations.
