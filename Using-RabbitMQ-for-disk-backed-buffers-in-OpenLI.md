@@ -42,7 +42,15 @@ If `RMQheartbeatfreq` is not supplied or set to 0, then heartbeats will be disab
 ### Collector Config
 The config file for each Collector needs to contain the RabbitMQ login information for the local RabbitMQ instance.
 ```
+RMQenabled: true
 RMQname: "username"
 RMQpass: "password"
 ```
 
+### Other options
+By default, an OpenLI mediator will assume that a collector's RabbitMQ instance is listening on port 5671 and the IP address that the collector itself connects to the mediator from.
+
+If you need to override the port number (e.g. because you've configured RabbitMQ to listen on a different port), you may add the `RMQport` config option to both the collector and mediator configuration files.
+```
+RMQport: 15671      # connect to RabbitMQ on port 15671 instead of 5671
+```
