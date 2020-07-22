@@ -1,6 +1,6 @@
 This page documents the REST-like API that can be used to add, modify or remove active interceptions within a running instance of OpenLI.
 
-**Note that the REST API is still under active development and may be subject to change**
+From **OpenLI 1.0.6**, it will be possible to configure the REST API to require user authentication via either Digest-Auth or an API key. See [the REST API authentication wiki page](https://github.com/wanduow/openli/wiki/Authenticated-REST-API) for more details on how to enable this feature.
 
 ### Intercept Configuration Service
 By default, the OpenLI provisioner will listen on TCP port 8992 on all interfaces for requests against the REST API. You can change this by setting the `updateaddr` and `updateport` configuration options in the provisioner configuration file. See [the Provisioner documentation](https://github.com/wanduow/openli/blob/master/doc/ProvisionerDoc.md) for more details.
