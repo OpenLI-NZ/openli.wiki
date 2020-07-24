@@ -12,9 +12,9 @@ The database only contains the one table: `authcreds`, which is created with the
 
     CREATE TABLE authcreds(username text primary key, digesthash blob not null, apikey text null);
 
-A bash script is provided within the OpenLI source code that can be used to create the authentication database. The script can be found at `src/provisioner/authsetup/authsetup.sh` and should be run as follows:
+A bash script is provided within the OpenLI source code that can be used to create the authentication database. The script can be found at `src/provisioner/authsetup/openli-prov-authsetup.sh` and should be run as follows:
 
-    ./src/provisioner/authsetup/authsetup.sh <passphrase> <database file>
+    ./src/provisioner/authsetup/openli-prov-authsetup.sh <passphrase> <database file>
 
 This will create a new authentication database, stored in the file at `<database file>` and protected using the passphrase `passphrase`.
 
@@ -33,11 +33,11 @@ If either of the above configuration options is absent, then authentication will
 
 ### Adding Users
 
-The easiest way to add a new user is run the `adduser.sh` script that can be found in `./src/provisioner/authsetup/`. If you've installed OpenLI via a Debian or RPM package, this script will be installed into `/usr/share/openli/`.
+The easiest way to add a new user is run the `openli-prov-adduser.sh` script that can be found in `./src/provisioner/authsetup/`. If you've installed OpenLI via a Debian or RPM package, this script will be installed into `/usr/sbin/`.
 
 The script can be run as follows:
 
-    ./src/provisioner/authsetup/adduser.sh <passphrase> <username> <password> <database file>
+    ./src/provisioner/authsetup/openli-prov-adduser.sh <passphrase> <username> <password> <database file>
 
 The `<passphrase>` is the passphrase that was used to encrypt the database file originally.
 
@@ -45,7 +45,7 @@ This script will automatically calculate the md5 digest hash for the given usern
 
 ### Using an API Key to Authenticate
 
-The simplest way to authenticate when using the provisioner REST API is by using an API key. Each user in the credentials database can have an API key associated with them -- users added via the `adduser.sh` script will have an API key generated for them randomly.
+The simplest way to authenticate when using the provisioner REST API is by using an API key. Each user in the credentials database can have an API key associated with them -- users added via the `openli-prov-adduser.sh` script will have an API key generated for them randomly.
 
 To include an API key with your REST API request, you must include the `X-API-KEY` Header in your HTTP request and set it to the value of your API key. The provisioner will then check if that API key matches a valid API key for any user in the credentials database -- if it does, then your request will proceed.
 
