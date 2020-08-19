@@ -6,21 +6,42 @@ To enable this feature RabbitMQ must be installed and accessible from `localhost
 
 
 ### RabbitMQ Server Setup
-If using SSL Authentication for the Mediator/RabbitMQ login, the SSL Auth plugin needs to be enabled before starting the RabbitMQ server.
-```
-rabbitmq-plugins enable rabbitmq_auth_mechanism_ssl
-```
 
 The RabbitMQ instance needs to have an `OpenLI` `vhost`.
 Accounts need to be created for the OpenLI components to login with, including username/password and permissions.
 The username and password do not have to be unique for each component that is connecting.
 
-However, if you intend to use SSL Auth then the account name must be the common name of the certificate the mediator is using. The password is not used by OpenLI when SSL Auth is enabled, but is still required by RabbitMQ.
 ```
 rabbitmqctl add_vhost "OpenLI"
 rabbitmqctl add_user "username" "password"
 rabbitmqctl set_permissions -p "OpenLI" "username" ".*" ".*" ".*"
 ```
+
+#### SSL Authentication
+
+If using SSL Authentication for the Mediator/RabbitMQ login, the SSL Auth plugin needs to be enabled before starting the RabbitMQ server.
+```
+rabbitmq-plugins enable rabbitmq_auth_mechanism_ssl
+```
+
+You'll also need to add the following configuration to your `/etc/rabbitmq/rabbitmq.conf` file -- you may have to create the file if it doesn't already exist:
+
+    listeners.ssl.default = 5671          # feel free to change this if you want RabbitMQ to listen on a different port
+
+    ssl_options.cacertfile = /etc/openli/openli-ca-crt.pem
+    ssl_options.certfile = /etc/openli/openli-collector-crt.pem
+    ssl_options.keyfile = /etc/openli/openli-collector-key.pem
+    ssl_options.verify = verify_peer
+    ssl_options.fail_if_no_peer_cert = true
+
+    ssl_cert_login_from = common_name
+
+    auth_mechanisms.1 = PLAIN
+    auth_mechanisms.2 = AMQPLAIN
+    auth_mechanisms.3 = EXTERNAL
+
+When creating a RabbitMQ account for an OpenLI mediator, the account name must be the common name of the certificate that the mediator is using. The password is not used by OpenLI when SSL Authentication is enabled, but this is still required by RabbitMQ.
+
 ### Mediator Config
 To enable receiving messages from a RabbitMQ instance, the mediator must set the `RMQenabled` option to true.
 The config file for the mediator must also contain the username/password to login, the frequency to send heartbeats to RMQ and a flag to indicate whether SSL Auth should be used to connect to the RabbitMQ server. If SSL Auth is enabled then the certificates will be the same ones used for other OpenLI TLS operations.
@@ -47,10 +68,12 @@ RMQname: "username"
 RMQpass: "password"
 ```
 
-### Other options
-By default, an OpenLI mediator will assume that a collector's RabbitMQ instance is listening on port 5671 and the IP address that the collector itself connects to the mediator from.
+Because the collector will connect to RabbitMQ over `localhost`, we do not bother with the use of SSL to authenticate collector->RabbitMQ connections. 
 
-If you need to override the port number (e.g. because you've configured RabbitMQ to listen on a different port), you may add the `RMQport` config option to both the collector and mediator configuration files.
+### Other options
+By default, an OpenLI mediator will assume that a collector's RabbitMQ instance is listening on port 5671 (for TLS) and port 5672 (for non-TLS) on the IP address that the collector itself connects to the mediator from.
+
+If you need to override the port number (e.g. because you've configured RabbitMQ to listen on a different port), you may add the `RMQport` config option to both the collector and mediator configuration files. `RMQhostname` serves the same purpose if your RabbitMQ instance is listening on a different interface for some reason.
 ```
 RMQport: 15671      # connect to RabbitMQ on port 15671 instead of 5671
 ```
