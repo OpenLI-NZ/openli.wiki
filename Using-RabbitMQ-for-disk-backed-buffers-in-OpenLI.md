@@ -40,6 +40,8 @@ You'll also need to add the following configuration to your `/etc/rabbitmq/rabbi
     auth_mechanisms.2 = AMQPLAIN
     auth_mechanisms.3 = EXTERNAL
 
+**IMPORTANT:** make sure that the `rabbitmq` user has read permissions on all of your `.pem` files listed in the configuration file.
+
 When creating a RabbitMQ account for an OpenLI mediator, the account name must be the common name of the certificate that the mediator is using. The password is not used by OpenLI when SSL Authentication is enabled, but this is still required by RabbitMQ.
 
 ### Mediator Config
