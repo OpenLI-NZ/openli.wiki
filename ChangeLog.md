@@ -1,4 +1,4 @@
-## Version 1.0.6 -- soon!
+## Version 1.0.6 -- 2020-09-14
 
   * Added authentication layer to the provisioner REST API. If enabled, REST API requests must either provide a valid API key or use Digest
     Authentication to confirm that the request has been issued by an authorised party.
