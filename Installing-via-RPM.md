@@ -8,6 +8,57 @@ NOTE: only Centos 7 and Centos 8 are currently supported by OpenLI.
 
 Run the following commands:
 
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandder/cfg/setup/bash.rpm.sh' | sudo -E bash
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libtrace/cfg/setup/bash.rpm.sh' | sudo -E bash
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/openli/cfg/setup/bash.rpm.sh' | sudo -E bash
+
+For Centos 7, you'll also need to run the following:
+
+    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+
+
+For Centos 8, do the following instead:
+
+    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+
+   
+Now you should be able to install the packages for any of the OpenLI components using:
+
+    sudo yum install openli-<component>
+
+where component is one of `mediator`, `provisioner` or `collector`.
+
+Now refer to the [[Configuration and Running OpenLI page|Configuring-and-Running-OpenLI]] for instructions on how to get your new OpenLI install up and running.
+
+### Fedora
+
+Run the following commands:
+
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandder/cfg/setup/bash.rpm.sh' | sudo -E bash
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libtrace/cfg/setup/bash.rpm.sh' | sudo -E bash
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/openli/cfg/setup/bash.rpm.sh' | sudo -E bash
+
+
+Now you should be able to install the packages for any of the OpenLI components using:
+
+    sudo dnf install -y libtrace-devel
+    sudo dnf install openli-<component>
+
+where component is one of `mediator`, `provisioner` or `collector`.
+
+Now refer to the [[Configuration and Running OpenLI page|Configuring-and-Running-OpenLI]] for instructions on how to get your new OpenLI install up and running.
+
+### Legacy Bintray Repositories
+
+Prior to the 1.0.6 release, we used Bintray to host our package repositories. We prefer that new users use our Cloudsmith repositories instead, but will continue to upload new releases to the Bintray repositories to ensure that anyone who started using OpenLI before 1.0.6 can remain up-to-date.
+
+For historical reasons, the commands to configure the Bintray repositories are given below (but again, try to use the Cloudsmith instructions above instead!):
+
+
+### Centos 7, 8
+
     cat << EOF > /etc/yum.repos.d/bintray-wand-general-rpm.repo
     #bintray-wand-general-rpm - packages by wand from Bintray
     [bintray-wand-general-rpm]
@@ -41,31 +92,8 @@ Run the following commands:
     enabled=1
     EOF
 
-For Centos 7, you'll also need to run the following:
-
-    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-
-
-For Centos 8, do the following instead:
-
-    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
-
-Centos 8.1 has an issue where the libzstd packages are not available in any of the official repositories. To resolve this, you will also need to run:
-
-    sudo yum install -y wget pkgconf-pkg-config
-    wget -N https://archives.fedoraproject.org/pub/archive/epel/8.1/Everything/x86_64/Packages/l/libzstd-1.4.4-1.el8.x86_64.rpm && sudo rpm -i libzstd-1.4.4-1.el8.x86_64.rpm
-   
-Now you should be able to install the packages for any of the OpenLI components using:
-
-    sudo yum install openli-<component>
-
-where component is one of `mediator`, `provisioner` or `collector`.
-
-Now refer to the [[Configuration and Running OpenLI page|Configuring-and-Running-OpenLI]] for instructions on how to get your new OpenLI install up and running.
 
 ### Fedora
-
-Run the following commands:
 
     cat << EOF > /etc/yum.repos.d/bintray-wand-general-rpm.repo
     #bintray-wand-general-rpm - packages by wand from Bintray
@@ -99,12 +127,3 @@ Run the following commands:
     repo_gpgcheck=1
     enabled=1
     EOF
-
-Now you should be able to install the packages for any of the OpenLI components using:
-
-    sudo dnf install -y libtrace-devel
-    sudo dnf install openli-<component>
-
-where component is one of `mediator`, `provisioner` or `collector`.
-
-Now refer to the [[Configuration and Running OpenLI page|Configuring-and-Running-OpenLI]] for instructions on how to get your new OpenLI install up and running.
