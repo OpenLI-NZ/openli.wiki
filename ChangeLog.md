@@ -1,3 +1,9 @@
+## Version 1.0.7 -- 2020-11-10
+
+  * Mediators will now correctly emit HI1 Operations messages (via HI2) whenever an intercept is added, removed or modified by the provisioner.
+  * Fixed bug where a reconnected mediator would no longer be sent any messages that are broadcast by the provisioner to the mediators (such as new or withdrawn LIID mappings).
+  * The mediator and provisioner binaries that are shipped in the OpenLI packages are now run as a separate `openli` user, rather than running as `root`. The collector still runs as `root` as this is required by some packet capture methods that we support.
+
 ## Version 1.0.6 -- 2020-09-14
 
   * Added authentication layer to the provisioner REST API. If enabled, REST API requests must either provide a valid API key or use Digest
