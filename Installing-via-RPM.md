@@ -13,6 +13,9 @@ Run the following commands:
     curl -1sLf 'https://dl.cloudsmith.io/public/wand/libtrace/cfg/setup/bash.rpm.sh' | sudo -E bash
     curl -1sLf 'https://dl.cloudsmith.io/public/wand/openli/cfg/setup/bash.rpm.sh' | sudo -E bash
 
+    rpm --import https://packagecloud.io/rabbitmq/rabbitmq-server/gpgkey
+    curl -s https://packagecloud.io/install/repositories/rabbitmq/rabbitmq-server/script.rpm.sh | sudo bash
+
 For Centos 7, you'll also need to run the following:
 
     sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
@@ -39,7 +42,11 @@ Run the following commands:
     curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandder/cfg/setup/bash.rpm.sh' | sudo -E bash
     curl -1sLf 'https://dl.cloudsmith.io/public/wand/libtrace/cfg/setup/bash.rpm.sh' | sudo -E bash
     curl -1sLf 'https://dl.cloudsmith.io/public/wand/openli/cfg/setup/bash.rpm.sh' | sudo -E bash
+    
+    rpm --import https://packagecloud.io/rabbitmq/rabbitmq-server/gpgkey
+    curl -s https://packagecloud.io/install/repositories/rabbitmq/rabbitmq-server/script.rpm.sh | sudo bash
 
+**Warning:** the RabbitMQ repository may not always be up to date with the latest version of Fedora, especially if a new Fedora has been released recently.
 
 Now you should be able to install the packages for any of the OpenLI components using:
 
