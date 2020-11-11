@@ -1,3 +1,8 @@
+## Version 1.0.8 -- 2020-11-12
+
+ * Fixed bugs that were causing HI1 Operations messages to not be generated under certain circumstances.
+ * Fixed bugs that were causing HI1 Operations messages to have an incorrect sequence number, when generated following a reload of the intercept configuration file.
+
 ## Version 1.0.7 -- 2020-11-10
 
   * Mediators will now correctly emit HI1 Operations messages (via HI2) whenever an intercept is added, removed or modified by the provisioner.
