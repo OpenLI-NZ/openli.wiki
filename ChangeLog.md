@@ -1,3 +1,12 @@
+## Version 1.0.9 -- soon
+
+ * Reduce collector CPU usage when the forwarding thread is idle.
+ * Fix HI1Operation messages that were not able to be decoded by LEAs.
+ * Allow a BPF filter to be applied to any collector input.
+ * Remove dependency on rsyslog -- syslog-ng can now be used instead, if desired.
+ * Allow use of BER encoding for faster record encoding by the collector.
+
+
 ## Version 1.0.8 -- 2020-11-12
 
  * Fixed bugs that were causing HI1 Operations messages to not be generated under certain circumstances.
