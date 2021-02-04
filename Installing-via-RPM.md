@@ -15,6 +15,7 @@ Run the following commands:
 
     rpm --import https://packagecloud.io/rabbitmq/rabbitmq-server/gpgkey
     curl -s https://packagecloud.io/install/repositories/rabbitmq/rabbitmq-server/script.rpm.sh | sudo bash
+    curl -s https://packagecloud.io/install/repositories/rabbitmq/erlang/script.rpm.sh | sudo bash
 
 For Centos 7, you'll also need to run the following:
 
@@ -45,6 +46,7 @@ Run the following commands:
     
     rpm --import https://packagecloud.io/rabbitmq/rabbitmq-server/gpgkey
     curl -s https://packagecloud.io/install/repositories/rabbitmq/rabbitmq-server/script.rpm.sh | sudo bash
+    curl -s https://packagecloud.io/install/repositories/rabbitmq/erlang/script.rpm.sh | sudo bash
 
 **Warning:** the RabbitMQ repository may not always be up to date with the latest version of Fedora, especially if a new Fedora has been released recently.
 
