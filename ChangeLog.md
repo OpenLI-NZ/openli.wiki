@@ -1,4 +1,4 @@
-## Version 1.0.9 -- soon
+## Version 1.0.9 -- 2021-02-16
 
  * Reduce collector CPU usage when the forwarding thread is idle.
  * Fix HI1Operation messages that were not able to be decoded by LEAs.
