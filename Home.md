@@ -10,3 +10,7 @@ Some good starting points for the new user:
 * [[How to use DPDK with OpenLI | DPDK-and-OpenLI]]
 * [[Encryption in OpenLI | Encryption-of-Internal-Messaging]]
 * [[Slide Decks from OpenLI tutorial sessions that we have run|OpenLI-Tutorial-Slides]]
+
+Project Status and Ongoing Work:
+* [[ChangeLog|ChangeLog]]
+* [[Known Issues|Known-Issues]]
