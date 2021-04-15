@@ -49,10 +49,14 @@ The following tables list the URLs to POST to (replace "host" and "port" with th
 |              |                              | "accesstype" | Optional, defaults to "undefined" |
 |              |                              | "radiusident" | Optional, defaults to no restriction |
 |              |                              | "staticips" | Optional, List |
+|              |                              | "starttime" | Added in v1.0.10, optional, must be a unix timestamp |
+|              |                              | "endtime" | Added in v1.0.10, optional, must be a unix timestamp |
 
 Static IPs are expressed as a list of JSON objects, each containing just two fields: `iprange` and `sessionid`. `iprange` should be expressed as an IP prefix (e.g. 192.168.0.0/16). `sessionid` is the CIN that should be assigned to any intercepted traffic from that IP range.
 
 The `vendmirrorid` must be expressed as a decimal integer (as opposed to the hexadecimal format used in the running intercept config file). For example, if your Vendor Mirroring Session ID is 0x50, then you will need to provide the decimal equivalent (80) in your `vendmirrorid` field in the JSON object that you POST to the REST API socket.
+
+`starttime` and `endtime`, if specified, will only intercept packets between the time boundaries given by these fields. By default, each is set to `0` -- an `endtime` of `0` means that the intercept will continue forever.
 
 
 | Object | URL | Field | Comment |
@@ -63,8 +67,12 @@ The `vendmirrorid` must be expressed as a decimal integer (as opposed to the hex
 |              |                              | "agencyid" | Mandatory |
 |              |                              | "mediator" | Mandatory |
 |              |                              | "siptargets" | Mandatory, List |
+|              |                              | "starttime" | Added in v1.0.10, optional, must be a unix timestamp |
+|              |                              | "endtime" | Added in v1.0.10, optional, must be a unix timestamp |
 
 SIP targets are expressed as a list of JSON objects, each containing just two fields: `username` and `realm`. `realm` is an optional field -- if not included, then the intercept applies to all SIP users with the given username, regardless of their realm.
+
+`starttime` and `endtime`, if specified, will only intercept packets between the time boundaries given by these fields. By default, each is set to `0` -- an `endtime` of `0` means that the intercept will continue forever.
 
 | Object | URL | Field | Comment |
 |--------|-----|-------|---------|
