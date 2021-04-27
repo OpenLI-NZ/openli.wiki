@@ -1,4 +1,4 @@
-## Version 1.0.10 -- 2021-04-27
+## Version 1.0.10 -- 2021-04-26
 
  * Intercepts can now be configured with a start and/or end time (unix timestamp only).
  * SIP-based VOIP intercepts will now check the `P-Asserted-Identity` and `Remote-Party-ID` fields for matches against the target identities.
