@@ -37,6 +37,8 @@ where component is one of `mediator`, `provisioner` or `collector`.
 
 Now refer to the [[Configuration and Running OpenLI page|Configuring-and-Running-OpenLI]] for instructions on how to get your new OpenLI install up and running.
 
+You may also want to install the `libtrace4-tools` package to gain access to the `tracepktdump` tool, which is very handy for verifying your OpenLI deployment.
+
 ### Fedora
 
 Run the following commands:
@@ -60,3 +62,5 @@ Now you should be able to install the packages for any of the OpenLI components 
 where component is one of `mediator`, `provisioner` or `collector`.
 
 Now refer to the [[Configuration and Running OpenLI page|Configuring-and-Running-OpenLI]] for instructions on how to get your new OpenLI install up and running.
+
+You may also want to install the `libtrace4-tools` package to gain access to the `tracepktdump` tool, which is very handy for verifying your OpenLI deployment.
