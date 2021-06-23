@@ -38,6 +38,25 @@ Key source code files:
  * `src/collector/internetaccess.c`
  * `src/collector/accessplugins/*`
 
+The primary purpose of the Sync threads is to use the information contained with session management traffic to maintain the current state of all active user->IP sessions and VOIP calls, and update the Perpkt threads whenever a change in session/call state is observed for an intercept target.
+
+There are two Sync threads used by an OpenLI collector: the IP sync thread which handles user->IP session mappings, and the VOIP sync thread which tracks VOIP calls.
+
+In a conventional deployment, OpenLI uses RADIUS protocol traffic to track IP session state for all users (even those that are not currently subject to an intercept -- this is to ensure that we are prepared in the event that a user **does** become an intercept target later on). For mobile data intercepts, the GTP protocol serves the same purpose. The specific code for parsing these protocols and tracking session state for each user can be found in the `src/collector/accessplugins/` directory. A modular system is used here to allow for relatively easy extension to support other session management protocols that may be required in the future (e.g. DIAMETER, DHCP, etc.).
+
+Any changes in session state for a user that is an active intercept target (such as being assigned a new address, or the user's session ending) will be communicated to each Perpkt thread immediately so that the threads can start (or stop) intercepting traffic using the corresponding IP address(es). The specifics on how session state is derived using each protocol are too complex to explain here -- these will receive their own documentation pages at some point.
+
+The VOIP sync thread performs a similar role for tracking active VOIP calls, using SIP traffic to identify calls that are made by or to an active intercept target, and then extracting the IP addresses and ports for the corresponding RTP traffic from the SDP content within those SIP packets. The IP addresses and ports are then sent to each Perpkt thread so that they can intercept any RTP traffic for the ongoing call. Once the call ends (as seen in the SIP signalling), the Perpkt threads are told to cease interception of that RTP stream. Unlike IP sessions, SIP sessions for users that are not currently active intercept targets are ignored.
+
+Both Sync threads also perform the task of identifying when IRIs should be generated for an active intercept and creating IRI jobs to be passed on to the Seqtracker thread. Note that there are many situations where an IRI must be generated that does not directly impact the session state (and therefore won't require a corresponding update being sent to the Perpkt threads). One example is a RADIUS Accounting-Update for an intercept target: the Sync thread must generate an IRI-Report message for that intercept whenever it sees one of these messages, but since there is no change to the IP assigned to the user then there is no need to inform the Perpkt threads about it.
+
+The Sync IP thread also has another role -- it receives the interception instructions from the OpenLI provisioner as the intercept configuration changes. Information about new or removed IP intercepts is retained within the Sync IP thread and used to determine which existing IP sessions need to be intercepted by the Perpkt threads. If a new intercept is added and that user already has an active session, then the session IP(s) are immediately passed on to the Perpkt threads for interception. If an intercept is removed, then that will trigger a message to each Perpkt thread to cease interception on any IPs assigned to that user. Interception instructions for VOIP intercepts are passed on to the Sync VOIP thread via a dedicated messaging channel, and the Sync VOIP thread will use those messages to update its own view of which calls need to be intercepted. Any intercepts that are withdrawn while a VOIP call is ongoing will also result in an update from the Sync VOIP thread to the Perpkt threads to cease interception of that call.
+
+The other key information that is received by the Sync IP thread from the provisioner is the IP addresses and ports that are being used by RADIUS, GTP and SIP servers (i.e. how to identify traffic that needs to be forwarded to the Sync threads). Any changes to this list of "known" servers are immediately forwarded on to the Perpkt threads so they can siphon off that traffic correctly.
+  
+Obviously the two Sync threads may potentially become a bottleneck if they have to handle significant quantities of session management traffic and/or are inefficient in how they process that traffic and maintain session state. In practice, this hasn't been observed as a problem (yet), but we should try to stress test this at some point to identify potential optimisations and figure out what our likely maximum throughput is.
+
+
 ### Seqtracker Threads
 Key source code files:
  * `src/collector/collector_seqtracker.c`
