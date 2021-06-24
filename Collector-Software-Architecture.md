@@ -98,5 +98,31 @@ Key source code files:
  * `src/collector/collector_forwarder.c`
  * `src/export_buffer.c`
 
+The role of the forwarder thread is fairly simple: take the encoded ETSI records produced by the encoder threads, put them back into their correct sequence number order and then send them on to the appropriate OpenLI Mediator.
+
+Reordering: for each LIID + CIN, the forwarder must record the next expected sequence number for both IRIs and CCs. If a record arrives that has a sequence number **after** the expected one, then the record is retained in memory until the missing record arrives. Records that do have the expected sequence number are written into an "export buffer" for the mediator that the record is destined for. If a received record resolves a sequence gap, then any retained records that are now in sequence will also be pushed onto the export buffer.
+
+Once the forwarder has sufficient data to send to a mediator, and the socket for that mediator is able to send data, then data is written
+from the export buffer to the mediator. OpenLI always tries to start and end transmissions on a record boundary to counteract potential issues when a mediator is restarted and the forwarder attempts to resume sending from the middle of a record.
+
+Transmission to the mediator can use a number of different transports:
+ * TCP socket without SSL
+ * TCP socket with SSL
+ * RabbitMQ without SSL
+ * RabbitMQ with SSL
+
+SSL will encrypt the records prior to sending them to the mediator -- this will be necessary if the path between your collector and mediator is not entirely trusted and secure (e.g. it traverses a network that you do not fully control). However, enabling SSL will slightly decrease the throughput of your forwarder compared with a non-SSL transport.
+
+Using RabbitMQ will allow your forwarder to buffer ETSI records on disk if the connection to the mediator goes down for a non-trivial period of time. This can provide extra resilience in the event of a longer mediator or network failure -- the intercepted records will simply reside on disk until the mediator comes back online. However, RabbitMQ will require more available CPU cores on your collector host and probably some configuration tweaks to ensure that it avoids using the same cores that your OpenLI collector threads are relying on to achieve good performance.
+
+By contrast, a forwarder that is relying solely on TCP and the export buffer will only be able to buffer records in RAM which gives you much less time to resolve the issue before records are dropped or the collector is forced to halt due to lack of available memory.
+
+The user will need to decide which level of resilience and security is required for their particular deployment, based on the locations of their collector and mediator and what they know about the network path between them.
+
+**Is the network path entirely local and under your control?**: you may be able to get away without requiring SSL.
+
+**Is the network path extremely reliable and well-monitored?**: low risk of lengthy failure may mean you can just use TCP rather than RabbitMQ.
+
+**Do you trust the mediator to not inexplicably crash without anyone noticing?**: again, you may not need RabbitMQ. 
 
 ### Extra Information
