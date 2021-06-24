@@ -61,6 +61,16 @@ Obviously the two Sync threads may potentially become a bottleneck if they have 
 Key source code files:
  * `src/collector/collector_seqtracker.c`
 
+The ETSI standards require that all intercepted records include a sequence number for the purposes of detecting records that have been lost in transit from the collection point to the receiving agency. The rules for sequence numbering can be summarised as:
+
+ * Sequence numbers must strictly increment, starting at zero and increasing by one for each subsequent record.
+ * Separate sequencing must be used for IRIs and CCs; i.e. the first IRI must have sequence number 0 and the first CC will also have sequence number 0.
+ * Each distinct intercepted IP session or call will use its own independent numbering sequence, even if those sessions/calls are part of the same intercept (i.e. the sequence numbers will reset to 0 when the target changes IP address or when a new VOIP call begins). Specifically in ETSI parlance, sequencing is distinct for each observed LIID + CIN combination.
+
+Because packets for a given interception may be spread across multiple Perpkt threads, OpenLI needs a central point at which intercepted packets can be assigned an appropriate sequence number that follows the above rules. This is the purpose of the Seqtracker thread -- to remember which sequence number was last assigned to an IRI and CC for any given intercepted call or IP session and then assign the correct sequence number to each incoming IRI and CC job before passing it on to be encoded into a valid ETSI record.
+
+While this job is a relatively low workload for each intercepted packet, it is still an obvious potential bottleneck. In theory, adding multiple Seqtracker threads to spread the load would be possible but we would need to ensure that packets for the same intercept all end up reaching a consistent Seqtracker thread. 
+
 
 ### Encoder Threads
 Key source code files:
