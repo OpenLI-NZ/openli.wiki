@@ -83,6 +83,15 @@ Key source code files:
  * `src/collector/umtscc.c`
  * `src/collector/umtsiri.c`
 
+Encoder threads convert the "jobs" have passed through the Seqtracker thread and construct ETSI-compliant IRI and CC records from them. Each job contains the relevant parameters that are required to build an ETSI record (such as sequence number, timestamp, IRI type, LIID, CIN, etc.); for CCs and VOIP IRIs, the job will also include the intercepted packet itself which will be included in the resulting record.
+
+The ETSI encoding performed by OpenLI is based on the Distinguished Encoding Rule method (DER) for ASN.1. Because the data structures in ASN.1 fully wrap any data fields or structures contained within them, we have to encode each record using an inside-out strategy -- i.e. we need to encode any inner members of a data structure before we can encode the structure itself (specifically, we need to know the exact size of the structure's contents). This can be a computationally expensive exercise, especially given that integers in DER are not encoded using a fixed size field. A single integer deep within a series of nested structures can potentially change the size of not only that structure, but all of its parent structures as well. This makes it difficult to reuse existing encoded records by replacing any fields that may have changed; if an integer field requires a different amount of space to encode, then a significant portion of the record may end up changing.
+
+Fortunately, an individual encoding job is independent of any others so we can use multiple encoding threads to spread the workload. However, adding too many encoding threads can actually reduce throughput, as the forwarder that receives the encoded ETSI records must still collate them and ensure that they are emitted in the correct order. More encoding threads creates a greater likelihood of records arriving out of order at the forwarder, which means the forwarder spends more time reordering and less time forwarding. Two encoder threads seems to be the sweet spot in our testing environment (assuming 1 Seqtracker and 1 Forwarder).
+
+The ETSI records produced by the encoder threads are pre-pended with the LIID of the intercept that the record belongs to<sup>[1](#prepend-footnote)</sup> -- this is to allow the mediator to quickly identify which agency should receive the ETSI record without having to decode the record itself. The LIID is encoded as a 2 byte length field, followed by the LIID itself as a sequence of characters of the described length.     
+
+<sup><a name="prepend-footnote">1</a></sup><sub>: At the time of writing, the LIID pre-pending actually happened in the forwarder thread (OpenLI 1.0.10) but this will be moved to the encoder threads in all future releases to reduce workload in the forwarder thread.</sub>
 
 ### Forwarder Threads
 Key source code files:
