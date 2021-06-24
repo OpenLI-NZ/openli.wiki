@@ -97,6 +97,7 @@ The ETSI records produced by the encoder threads are pre-pended with the LIID of
 Key source code files:
  * `src/collector/collector_forwarder.c`
  * `src/export_buffer.c`
+ * `src/collector/reassembler.c`
 
 The role of the forwarder thread is fairly simple: take the encoded ETSI records produced by the encoder threads, put them back into their correct sequence number order and then send them on to the appropriate OpenLI Mediator.
 
@@ -123,3 +124,16 @@ The user will need to decide which level of resilience and security is required 
 
 
 ### Extra Information
+
+#### Vendor Mirroring
+Key source files:
+ * `src/collector/alushim_parser.c`
+ * `src/collector/jmirror_parser.c`
+
+Some networking hardware vendors offer a "Lawful Intercept" mode which can be used to mirror traffic for specific subscribers to a specified endpoint (typically via UDP). The mirrored traffic is encapsulated in a simple shim header that identifies which intercept the mirrored packet belongs to and not much else. As is, the traffic still needs to be properly encoded according to the ETSI standards before it can be accepted by LEAs.
+
+OpenLI collectors are able to support translating these vendor "intercepts" into ETSI-compliant ones. Currently, we have support for the shim wrappers used by Alcatel-Lucent / Nokia, and Juniper but others may be added if requested.
+
+Vendor intercept traffic is identified by configuring the OpenLI collector with the IP addresses and ports being used to sink the mirrored traffic. Ideally, the sink would be running on the same host as your OpenLI collector so that traffic is sent to the host directly.
+
+Individual IP intercepts for vendor mirrored traffic can be configured with the `vendmirrorid` option -- the value of the option should match the intercept ID number that will be placed in the shim header by the vendor hardware. When vendor intercept traffic is observed by a collector, the shim header is parsed to determine if the intercept ID number within matches a known vendor mirror intercept -- if so, the shim header is stripped and the remaining packet is processed as a intercepted CC for the OpenLI intercept(s) that have that ID number as their `vendmirrorid` value.
