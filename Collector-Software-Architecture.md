@@ -105,6 +105,8 @@ Reordering: for each LIID + CIN, the forwarder must record the next expected seq
 Once the forwarder has sufficient data to send to a mediator, and the socket for that mediator is able to send data, then data is written
 from the export buffer to the mediator. OpenLI always tries to start and end transmissions on a record boundary to counteract potential issues when a mediator is restarted and the forwarder attempts to resume sending from the middle of a record.
 
+#### Transport Methods
+
 Transmission to the mediator can use a number of different transports:
  * TCP socket without SSL
  * TCP socket with SSL
@@ -117,10 +119,7 @@ Using RabbitMQ will allow your forwarder to buffer ETSI records on disk if the c
 
 By contrast, a forwarder that is relying solely on TCP and the export buffer will only be able to buffer records in RAM which gives you much less time to resolve the issue before records are dropped or the collector is forced to halt due to lack of available memory.
 
-The user will need to decide which level of resilience and security is required for their particular deployment, based on the locations of their collector and mediator and what they know about the network path between them, as well as the level of risk that they are willing to assume.
+The user will need to decide which level of resilience and security is required for their particular deployment, based on the locations of their collector and mediator and what they know about the network path between them, as well as their particular risk profile. Ideally, all deployments would choose RabbitMQ + SSL for maximum security and resilience, but this is also the most complex method to deploy as well as having the largest impact on interception throughput so there are definitely trade-offs to be made.
 
- * **Is the network path entirely local and under your control?**: you may be able to get away without requiring SSL.
- * **Is the network path extremely reliable and well-monitored?**: low risk of lengthy failure may mean you can just use TCP rather than RabbitMQ.
- * **Do you trust the mediator to not inexplicably crash without anyone noticing?**: again, you may not need RabbitMQ since your failure scenarios should be generally quick to recover from.
 
 ### Extra Information
