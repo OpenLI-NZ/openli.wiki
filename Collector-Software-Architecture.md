@@ -117,12 +117,10 @@ Using RabbitMQ will allow your forwarder to buffer ETSI records on disk if the c
 
 By contrast, a forwarder that is relying solely on TCP and the export buffer will only be able to buffer records in RAM which gives you much less time to resolve the issue before records are dropped or the collector is forced to halt due to lack of available memory.
 
-The user will need to decide which level of resilience and security is required for their particular deployment, based on the locations of their collector and mediator and what they know about the network path between them.
+The user will need to decide which level of resilience and security is required for their particular deployment, based on the locations of their collector and mediator and what they know about the network path between them, as well as the level of risk that they are willing to assume.
 
-**Is the network path entirely local and under your control?**: you may be able to get away without requiring SSL.
-
-**Is the network path extremely reliable and well-monitored?**: low risk of lengthy failure may mean you can just use TCP rather than RabbitMQ.
-
-**Do you trust the mediator to not inexplicably crash without anyone noticing?**: again, you may not need RabbitMQ. 
+ * **Is the network path entirely local and under your control?**: you may be able to get away without requiring SSL.
+ * **Is the network path extremely reliable and well-monitored?**: low risk of lengthy failure may mean you can just use TCP rather than RabbitMQ.
+ * **Do you trust the mediator to not inexplicably crash without anyone noticing?**: again, you may not need RabbitMQ since your failure scenarios should be generally quick to recover from.
 
 ### Extra Information
