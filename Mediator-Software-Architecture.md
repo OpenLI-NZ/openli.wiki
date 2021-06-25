@@ -13,7 +13,7 @@ The mediator uses an event-driven approach, whereby almost all actions performed
 
 Possible events include:
  * an incoming connection attempt by a collector instance
- * the arrival of instructions from the provisioner
+ * the arrival of instructions from the provisioner, such as descriptions of agency handovers or LIID mappings 
  * the arrival of encoded ETSI records from a connected collector or via RabbitMQ
  * a handover is available for sending ETSI records to an LEA (and there are records to send)
  * the arrival of a message from an LEA via a handover (typically, a keep-alive response)
