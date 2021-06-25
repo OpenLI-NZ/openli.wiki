@@ -7,6 +7,7 @@ Key source files:
  * `src/mediator/med_epoll.c`
  * `src/mediator/mediator_coll.c` --> for managing connections from collectors
  * `src/mediator/mediator_prov.c` --> for managing the connection to the provisioner
+ * `src/mediator/mediator_rmq.c` --> for receiving records via RabbitMQ
 
 The mediator uses an event-driven approach, whereby almost all actions performed by the mediator are in response to a file descriptor event. The epoll loop at the centre of the diagram runs continuously, checking for events that the mediator must react to and responding accordingly.
 
@@ -34,8 +35,13 @@ One requirement in the ETSI standards is that the mediator must regularly send k
 
 The standards also expect that agencies will send keep-alive responses back to the mediator to confirm that the reverse path is functioning as well. An OpenLI mediator can be configured to drop a handover session if a keep-alive response is not seen in a timely manner, but it is our experience that some LEA equipment may not send responses so this feature may need to be disabled for some agencies.
 
+### LIID Mappings
+
+Key source files:
+ * `src/mediator/liidmapping.c`
 
 ### Export Buffers
-
+ * `src/export_buffer.c`
 
 ### Pcap Output
+ * `src/mediator/pcapthread.c`
