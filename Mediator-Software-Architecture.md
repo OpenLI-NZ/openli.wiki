@@ -1,0 +1,1 @@
+[[https://github.com/wanduow/openli/blob/master/doc/archimages/Mediator Workflow.png|alt=mediator architecture]]
