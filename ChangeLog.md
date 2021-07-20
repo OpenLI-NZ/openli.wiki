@@ -1,4 +1,4 @@
-## Version 1.0.11 -- soon
+## Version 1.0.11 -- 2021-07-21
 
  * Improved collector encoding performance by saving and reusing previously-encoded records that have the exact same layout.
  * Also improved encoding performance at high packet rates by sending encoded records to the forwarding thread in batches.
