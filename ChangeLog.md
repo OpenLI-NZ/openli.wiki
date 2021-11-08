@@ -1,3 +1,10 @@
+## Version 1.0.12 -- soon
+
+ * Fixed bugs where changes to certain intercept properties (either via the REST API or through configuration reloading) were not being correctly applied when encoding subsequent ETSI records.
+ * Fixed bug where the `username` property for a static IP intercept was not being encoded into the ETSI `targetUsername` field.
+ * Fixed bug where digest hashes added using our helper script were not able to be authenticated by the provisioner.
+ * Fixed collector crashing when processing a SIP message that spans multiple packets.
+
 ## Version 1.0.11 -- 2021-07-21
 
  * Improved collector encoding performance by saving and reusing previously-encoded records that have the exact same layout.
