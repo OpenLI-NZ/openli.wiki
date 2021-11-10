@@ -1,4 +1,4 @@
-## Version 1.0.12 -- soon
+## Version 1.0.12 -- 2021-11-10
 
  * Fixed bugs where changes to certain intercept properties (either via the REST API or through configuration reloading) were not being correctly applied when encoding subsequent ETSI records.
  * Fixed bug where the `username` property for a static IP intercept was not being encoded into the ETSI `targetUsername` field.
