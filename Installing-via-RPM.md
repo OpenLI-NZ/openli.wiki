@@ -4,9 +4,9 @@ This page covers instructions that will help with installing OpenLI via the RPMs
 
 ## Package Installation
 
-### Centos / RHEL
+### Centos / RHEL / Rocky Linux / Alma Linux
 
-NOTE: only Centos 7 and Centos 8 are currently supported by OpenLI.
+NOTE: CentOS Stream is not currently supported by OpenLI.
 
 Run the following commands:
 
@@ -23,10 +23,6 @@ For Centos 7, you'll also need to run the following:
 
     sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 
-
-For Centos 8, do the following instead:
-
-    sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 
    
 Now you should be able to install the packages for any of the OpenLI components using:
