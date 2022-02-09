@@ -1,3 +1,8 @@
+## Version 1.0.13 -- 2022-02-09
+
+ * RADIUS parser now copes with situations where an assigned IP is not included in the access-Accept message.
+ * SIP parser now copes with SIP URIs that are just "sip:" followed by an IP address.
+
 ## Version 1.0.12 -- 2021-11-10
 
  * Fixed bugs where changes to certain intercept properties (either via the REST API or through configuration reloading) were not being correctly applied when encoding subsequent ETSI records.
