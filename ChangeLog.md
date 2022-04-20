@@ -1,3 +1,8 @@
+## Version 1.0.14 -- 2022-04-20
+
+ * Fix bug where VoIP intercepts would stop collecting media traffic if an INVITE was issued during the ongoing call.
+ * SIP target usernames now support the use of a leading '*' as a wildcard (e.g. to represent different combinations of dialing codes that may precede a phone number identifier).
+
 ## Version 1.0.13 -- 2022-02-09
 
  * RADIUS parser now copes with situations where an assigned IP is not included in the access-Accept message.
