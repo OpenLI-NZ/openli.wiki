@@ -1,3 +1,9 @@
+## Version 1.0.15 -- 2022-06-16
+
+ * Fix collector crash when SDP identities are shared amongst multiple Call-IDs.
+ * Fix bad logic that meant `sipignoresdpo` option was ignored by the collector in certain situations.
+ * Add DPDK 21.11 compatibility (via forcing libtrace 4.0.19 as a dependency)
+
 ## Version 1.0.14 -- 2022-04-20
 
  * Fix bug where VoIP intercepts would stop collecting media traffic if an INVITE was issued during the ongoing call.
