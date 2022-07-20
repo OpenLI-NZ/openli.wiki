@@ -1,3 +1,7 @@
+**NOTE: this explanation only applies to OpenLI releases up to and including 1.0.15.**
+
+**The mediator code was re-factored in 1.1.0 and an explanation of the new architecture will be made available shortly.**
+
 [[https://github.com/wanduow/openli/blob/master/doc/archimages/Mediator Workflow.png|alt=mediator architecture]]
 
 ### Event Loop
