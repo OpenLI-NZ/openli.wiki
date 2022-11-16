@@ -10,6 +10,7 @@ The service itself is implemented using [libmicrohttpd](https://www.gnu.org/soft
 The REST API can be used to add or modify the following provisioner configuration options:
  * IP intercepts (including UMTS / mobile intercepts)
  * VOIP intercepts
+ * Email intercepts (from v1.1.0 onwards)
  * IP addresses and port numbers for "core" servers (such as SIP servers, RADIUS servers or GTP servers).
  * Law Enforcement Agencies
  * Default RADIUS usernames
@@ -76,6 +77,21 @@ SIP targets are expressed as a list of JSON objects, each containing just two fi
 
 | Object | URL | Field | Comment |
 |--------|-----|-------|---------|
+| Email intercept | http://host:port/emailintercept | "liid" | Mandatory, Key |
+|              |                              | "authcc" | Mandatory |
+|              |                              | "delivcc" | Mandatory |
+|              |                              | "agencyid" | Mandatory |
+|              |                              | "mediator" | Mandatory |
+|              |                              | "targets" | Mandatory, List |
+|              |                              | "starttime" | optional, must be a unix timestamp |
+|              |                              | "endtime" | optional, must be a unix timestamp |
+
+Email targets are expressed as a list of JSON objects, each containing just the one field: `address`. An `address` is the email address of the intercept target. Multiple email addresses are expressed as additional objects in the list.
+
+Email interception is only available in OpenLI 1.1.0 onwards.
+
+| Object | URL | Field | Comment |
+|--------|-----|-------|---------|
 | Agency | http://host:port/agency | "agencyid" | Mandatory, Key |
 |        |                         | "hi2address" | Mandatory |
 |        |                         | "hi3address" | Mandatory |
@@ -84,15 +100,19 @@ SIP targets are expressed as a list of JSON objects, each containing just two fi
 |        |                         | "keepalivefreq" | Optional, defaults to 300 seconds |
 |        |                         | "keepalivewait" | Optional, defaults to 30 seconds |
 
-| Object | URL | Field | Comment |
-|--------|-----|-------|---------|
-| RADIUS Server | http://host:port/radiusserver | "ipaddress" | Mandatory |
-|               |                               | "port" | Mandatory |
-| SIP Server | http://host:port/sipserver | "ipaddress" | Mandatory |
-|               |                               | "port" | Mandatory |
-| GTP Server | http://host:port/gtpserver | "ipaddress" | Mandatory |
-|               |                               | "port" | Mandatory |
-| Default RADIUS Username | http://host:port/defaultradius | "username" | Mandatory |
+| Object | URL | Field | Comment | Added in Version |
+|--------|-----|-------|---------|------------------|
+| RADIUS Server | http://host:port/radiusserver | "ipaddress" | Mandatory | |
+|               |                               | "port" | Mandatory | |
+| SIP Server | http://host:port/sipserver | "ipaddress" | Mandatory | |
+|               |                               | "port" | Mandatory | |
+| GTP Server | http://host:port/gtpserver | "ipaddress" | Mandatory | |
+|               |                               | "port" | Mandatory | |
+| SMTP Server | http://host:port/smtpserver | "ipaddress" | Mandatory | 1.1.0 |
+|               |                               | "port" | Mandatory | |
+| IMAP Server | http://host:port/imapserver | "ipaddress" | Mandatory | 1.1.0 |
+|               |                               | "port" | Mandatory | |
+| Default RADIUS Username | http://host:port/defaultradius | "username" | Mandatory | |
 
 #### Examples ####
 The following examples use `curl` to POST JSON objects to an OpenLI configuration REST API listening on `10.100.100.1:9001`. Assumes that we have a running mediator (ID: 6001).
@@ -112,6 +132,10 @@ Adding an IP intercept for a target user called "benny", using static IPs:
 Adding a VOIP intercept for a target "steve@myrealm.com":
 
          curl -X POST -H "Content-Type: application/json" -d '{"liid": "EXAMPLE3", "authcc": "NZ", "delivcc": "NZ", "agencyid": "police", "mediator": "6001", "siptargets": [ {"username": "steve", "realm": "myrealm.com"} ] }' http://10.100.100.1:9001/voipintercept
+
+Adding an email intercept for a target "jim@example.org":
+
+         curl -X POST -H "Content-Type: application/json" -d '{"liid": "EXAMPLE4", "authcc": "NZ", "delivcc": "NZ", "agencyid": "police", "mediator": "6001", "targets": [ {"address": "jim@example.org"} ] }' http://10.100.100.1:9001/emailintercept
 
 Adding 192.168.250.100:5060 as a SIP server:
 
@@ -194,6 +218,7 @@ All configured entities can be queried by sending a GET request to the following
 |--------|-----|
 | IP intercept | http://host:port/ipintercept/ |
 | VOIP intercept | http://host:port/voipintercept/ |
+| Email intercept | http://host:port/emailintercept/ |
 | Agency | http://host:port/agency/ |
 
 To get the configuration for a specific intercept / agency, use the same URL with the LIID or Agency ID of the request target appended after the trailing slash. For example:
@@ -211,4 +236,6 @@ Requesting the list of core servers (RADIUS, SIP, GTP etc.) and default RADIUS u
 | RADIUS servers | http://host:port/radiusserver/ |
 | SIP servers | http://host:port/sipserver/ |
 | GTP servers | http://host:port/gtpserver/ |
+| SMTP servers | http://host:port/smtpserver/ |
+| IMAP servers | http://host:port/imapserver/ |
 | Default RADIUS usernames | http://host:port/defaultradius/ |
