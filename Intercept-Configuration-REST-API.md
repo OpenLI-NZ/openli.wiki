@@ -52,6 +52,7 @@ The following tables list the URLs to POST to (replace "host" and "port" with th
 |              |                              | "staticips" | Optional, List |
 |              |                              | "starttime" | Added in v1.0.10, optional, must be a unix timestamp |
 |              |                              | "endtime" | Added in v1.0.10, optional, must be a unix timestamp |
+|              |                              | "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
 
 Static IPs are expressed as a list of JSON objects, each containing just two fields: `iprange` and `sessionid`. `iprange` should be expressed as an IP prefix (e.g. 192.168.0.0/16). `sessionid` is the CIN that should be assigned to any intercepted traffic from that IP range.
 
@@ -59,6 +60,7 @@ The `vendmirrorid` must be expressed as a decimal integer (as opposed to the hex
 
 `starttime` and `endtime`, if specified, will only intercept packets between the time boundaries given by these fields. By default, each is set to `0` -- an `endtime` of `0` means that the intercept will continue forever.
 
+`outputhandovers`, if specified, can be used to designate an intercept to produce only IRIs, only CCs, or both. By default, both handovers are produced. For IRI only intercepts, set this value to `1`. For CC only intercepts, set this value to `2`. Setting it to `0` will result in both IRIs and CCs being emitted for this intercept.
 
 | Object | URL | Field | Comment |
 |--------|-----|-------|---------|
@@ -70,10 +72,13 @@ The `vendmirrorid` must be expressed as a decimal integer (as opposed to the hex
 |              |                              | "siptargets" | Mandatory, List |
 |              |                              | "starttime" | Added in v1.0.10, optional, must be a unix timestamp |
 |              |                              | "endtime" | Added in v1.0.10, optional, must be a unix timestamp |
+|              |                              | "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
 
 SIP targets are expressed as a list of JSON objects, each containing just two fields: `username` and `realm`. `realm` is an optional field -- if not included, then the intercept applies to all SIP users with the given username, regardless of their realm.
 
 `starttime` and `endtime`, if specified, will only intercept packets between the time boundaries given by these fields. By default, each is set to `0` -- an `endtime` of `0` means that the intercept will continue forever.
+
+`outputhandovers`, if specified, can be used to designate an intercept to produce only IRIs, only CCs, or both. By default, both handovers are produced. For IRI only intercepts, set this value to `1`. For CC only intercepts, set this value to `2`. Setting it to `0` will result in both IRIs and CCs being emitted for this intercept.
 
 | Object | URL | Field | Comment |
 |--------|-----|-------|---------|
@@ -85,10 +90,15 @@ SIP targets are expressed as a list of JSON objects, each containing just two fi
 |              |                              | "targets" | Mandatory, List |
 |              |                              | "starttime" | optional, must be a unix timestamp |
 |              |                              | "endtime" | optional, must be a unix timestamp |
+|              |                              | "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
 
 Email targets are expressed as a list of JSON objects, each containing just the one field: `address`. An `address` is the email address of the intercept target. Multiple email addresses are expressed as additional objects in the list.
 
 Email interception is only available in OpenLI 1.1.0 onwards.
+
+`starttime` and `endtime`, if specified, will only intercept packets between the time boundaries given by these fields. By default, each is set to `0` -- an `endtime` of `0` means that the intercept will continue forever.
+
+`outputhandovers`, if specified, can be used to designate an intercept to produce only IRIs, only CCs, or both. By default, both handovers are produced. For IRI only intercepts, set this value to `1`. For CC only intercepts, set this value to `2`. Setting it to `0` will result in both IRIs and CCs being emitted for this intercept.
 
 | Object | URL | Field | Comment |
 |--------|-----|-------|---------|
