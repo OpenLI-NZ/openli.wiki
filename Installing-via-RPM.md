@@ -19,8 +19,13 @@ Run the following commands:
     sudo gpg --import packagecloud-rabbitmq-key.asc
     curl -s https://packagecloud.io/install/repositories/rabbitmq/rabbitmq-server/script.rpm.sh | sudo bash
     curl -s https://packagecloud.io/install/repositories/rabbitmq/erlang/script.rpm.sh | sudo bash
+    sudo yum install rabbitmq-server
+
+If you are using a RHEL 9 or a derivative of RHEL 9, you may encounter an error where `nothing provides rabbitmq-server`. To resolve this, run the following commands:
+
     sudo sed -i 's!el/9/!el/8/!' /etc/yum.repos.d/rabbitmq_erlang.repo
     sudo sed -i 's!el/9/!el/8/!' /etc/yum.repos.d/rabbitmq_rabbitmq-server.repo
+    sudo yum install rabbitmq-server
 
 
 For Centos 7, you'll also need to run the following:
