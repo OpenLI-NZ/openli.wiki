@@ -30,6 +30,8 @@ If you've modified one of the configuration files and would like to have the run
     sudo /etc/init.d/openli-provisioner reload                          (Debian / Ubuntu only)
 
 ## Reading component logs
-Each OpenLI component will write any log messages to `/var/log/openli`.
+Each OpenLI component will write any log messages to `/var/log/syslog`.
+
+If you use rsyslog for logging, the OpenLI packages will install a suitable rsyslog config for each component into `/etc/openli/rsyslog.d`. If you copy these over to `/etc/rsyslog.d` and restart rsyslog, OpenLI will instead write log messages into files inside `/var/log/openli`.
 
 Logrotate is used to manage the log files so that OpenLI try to avoid filling up `/var/` over time with log messages.
