@@ -122,6 +122,8 @@ Email interception is only available in OpenLI 1.1.0 onwards.
 |               |                               | "port" | Mandatory | |
 | IMAP Server | http://host:port/imapserver | "ipaddress" | Mandatory | 1.1.0 |
 |               |                               | "port" | Mandatory | |
+| POP3 Server | http://host:port/pop3server | "ipaddress" | Mandatory | 1.1.0 |
+|               |                               | "port" | Mandatory | |
 | Default RADIUS Username | http://host:port/defaultradius | "username" | Mandatory | |
 
 #### Examples ####
@@ -176,7 +178,7 @@ For example, to remove an IP intercept which has an LIID of `EXAMPLE1`, we could
 
 #### Core Servers
 
-Core servers (SIP, RADIUS, GTP) can be removed in a similar manner, but the key in this case takes on a slightly different format (note the dash between the IP and the port):
+Core servers (SIP, RADIUS, GTP, SMTP, IMAP, POP3) can be removed in a similar manner, but the key in this case takes on a slightly different format (note the dash between the IP and the port):
 
        :objecttype/:ipaddr-:port
 
