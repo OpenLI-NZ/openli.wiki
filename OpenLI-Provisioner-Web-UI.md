@@ -6,12 +6,12 @@ The UI code is open source (GPLv3 license) and you can build upon it to create y
 
 ## Installation
 
-The UI web service requires a web server to run. All install instructions assume that you are going to use the `apache2` web server, but it would not be difficult to port the included apache config over to a different server (e.g. nginx) if that is what you would prefer.
+The UI web service runs on a GUnicorn WSGI web server, but we recommend that you put a more conventional web server in front of this to act as a proxy. All install instructions assume that you are going to use the `apache2` web server as the proxy. You can use a different web server as your proxy (e.g. nginx) but you would need to then port the included apache config over to suit your preferred web server.
 
 The UI web service does not need to be installed on the same host as the OpenLI provisioner, but it may make sense for you to do that.
 
 ### Installing via Debian Package
-NOTE: the package will install apache2 as a dependency. If you want to use a different web server, you should do a "manual" install.
+NOTE: the package will install apache2 as a dependency. If you want to use a different web server for proxying, you should do a "manual" install.
 
 ```
 sudo apt-get install apt-transport-https curl
@@ -22,7 +22,7 @@ sudo apt install openli-provisioner-web
 ```
 
 ### Installing via RPM
-NOTE: the package will install httpd (aka apache) as a dependency. If you want to use a different web server, you should do a "manual" install.
+NOTE: the package will install httpd (aka apache) as a dependency. If you want to use a different web server for proxying, you should do a "manual" install.
 
 ```
 curl -1sLf 'https://dl.cloudsmith.io/public/wand/openli/cfg/setup/bash.rpm.sh' | sudo -E bash
@@ -30,10 +30,10 @@ yum install openli-provisioner-web
 ```
 
 ### Manual install
-A manual install is recommended if you intend to use a web server other than apache or are using a Linux distribution that does not support .deb or .rpm packages.
+A manual install is recommended if you intend to use a different proxy server or are using a Linux distribution that does not support .deb or .rpm packages.
 
 Before beginning a manual install, please make sure that the following software is installed:
- * apache2 (or some equivalent web server)
+ * apache2 (or your preferred web server)
  * redis
  * python3 virtual environments
  * systemd / systemctl
@@ -49,7 +49,7 @@ For RHEL and its derivatives, instead run:
 ```
 sudo yum install -y httpd make redis systemd curl make mod_ssl findutils
 ```
-Note that `httpd` is the rpm for the apache2 server.
+Note that `httpd` is the name of the rpm for the apache2 server on RHEL.
 
 Once you have the prerequisites, you can install the OpenLI provisioner web UI by running:
 
@@ -88,10 +88,10 @@ The config options included in this file are:
 
 This is the configuration for the GUnicorn WSGI service that runs the UI service backend. The config is expressed as simple Python code.
 
-The only configuration option in this file that you typically need to worry about is the `bind` option, which should be set to the address and port that you want the UI backend to be reachable on. `0.0.0.0` is a valid address if you want to listen on all interfaces, but it probably makes most sense to limit the UI to only be reachable on a specific address.
+The only configuration option in this file that you typically need to worry about is the `bind` option, which should be set to the address and port that you want the UI backend to be reachable on. Assuming you want a proxy server in front of GUnicorn, then you should use 127.0.0.1 as your address. If you would rather that clients just connect to GUnicorn directly, then you will need to specify an address that your clients can reach.
 
 
-### Apache config
+### Apache config for the proxy server
 `/etc/apache2/sites-available/openli-provisioner-web.conf` for Debian/Ubuntu .deb installs
 
 `/etc/httpd/conf.d/openli-provisioner-web.conf` for .rpm installs
@@ -101,7 +101,7 @@ For manual installs, you will need to copy the file `contrib/apache2/openli-prov
 Next, you will need to:
  * replace all instances of `example.openli-provisioner.com` in the apache configuration with your intended domain name for the UI website.
  * replace the SSL certificate file and SSL certificate key file with genuine TLS certificates
- * make sure the port in the `ProxyPass /` and `ProxyPassReverse /` options match the port that you set for the `bind` option in the `gunicorn.py` config file. If you chose a specific address to listen on for the `bind` option (instead of 0.0.0.0) , then the address portion of the URL will also need to match.
+ * make sure the port in the `ProxyPass /` and `ProxyPassReverse /` options match the address and port that you set for the `bind` option in the `gunicorn.py` config file.
 
 On Debian/Ubuntu, you will also need to enable the site by running:
 ```
