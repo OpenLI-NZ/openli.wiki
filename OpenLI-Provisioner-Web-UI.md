@@ -42,7 +42,7 @@ Before beginning a manual install, please make sure that the following software 
 
 On a Debian / Ubuntu system, these prerequisites can be installed by running:
 ```
-sudo apt install -y apache2 redis-server python3-venv systemctl curl make
+sudo apt install -y apache2 redis-server python3-venv systemd curl make
 ```
 
 For RHEL and its derivatives, instead run:
