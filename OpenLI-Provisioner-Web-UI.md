@@ -88,7 +88,7 @@ The config options included in this file are:
 
 This is the configuration for the GUnicorn WSGI service that runs the UI service backend. The config is expressed as simple Python code.
 
-The only configuration option in this file that you typically need to worry about is the `bind` option, which should be set to the address and port that you want the UI itself to be reachable on. `0.0.0.0` is a valid address if you want to listen on all interfaces, but it probably makes most sense to limit the UI to only be reachable on a specific address.
+The only configuration option in this file that you typically need to worry about is the `bind` option, which should be set to the address and port that you want the UI backend to be reachable on. `0.0.0.0` is a valid address if you want to listen on all interfaces, but it probably makes most sense to limit the UI to only be reachable on a specific address.
 
 
 ### Apache config
@@ -96,3 +96,55 @@ The only configuration option in this file that you typically need to worry abou
 
 `/etc/httpd/conf.d/openli-provisioner-web.conf` for .rpm installs
 
+For manual installs, you will need to copy the file `contrib/apache2/openli-provisioner-web.conf` into the appropriate location.
+
+Next, you will need to:
+ * replace all instances of `example.openli-provisioner.com` in the apache configuration with your intended domain name for the UI website.
+ * replace the SSL certificate file and SSL certificate key file with genuine TLS certificates
+ * make sure the port in the `ProxyPass /` and `ProxyPassReverse /` options match the port that you set for the `bind` option in the `gunicorn.py` config file. If you chose a specific address to listen on for the `bind` option (instead of 0.0.0.0) , then the address portion of the URL will also need to match.
+
+On Debian/Ubuntu, you will also need to enable the site by running:
+```
+    sudo a2ensite openli-provisioner-web
+```
+
+On RHEL, any sites configured in /etc/httpd/conf.d are automatically enabled, so you don't have to do anything extra.
+
+## Starting the UI service
+Once all of your configuration is in place, you can start the website and its underlying services using the following commands:
+
+### Debian/Ubuntu
+```
+sudo systemctl restart redis-server
+sudo systemctl restart apache2
+sudo systemctl restart openli-provisioner-web
+```
+
+### RHEL
+```
+sudo systemctl restart redis-server
+sudo systemctl restart httpd
+sudo systemctl restart openli-provisioner-web
+```
+
+## Uninstall
+
+The uninstall process will depend on how you installed the web UI in the first place
+
+### Debian / Ubuntu package
+```
+sudo apt remove --purge openli-provisioner-web
+```
+
+### RHEL .rpm package
+```
+sudo yum remove openli-provisioner-web     OR
+sudo rpm -e openli-provisioner-web
+```
+
+### Manual (un)install
+
+Go into the openli-provisioner-web source directly that you cloned from github to do the install and run:
+```
+sudo ./scripts/openli-web-provisioner-uninstall-manual.sh
+```
