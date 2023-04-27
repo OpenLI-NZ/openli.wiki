@@ -26,7 +26,7 @@ NOTE: the package will install httpd (aka apache) as a dependency. If you want t
 
 ```
 curl -1sLf 'https://dl.cloudsmith.io/public/wand/openli/cfg/setup/bash.rpm.sh' | sudo -E bash
-yum install openli-provisioner-web
+sudo yum install openli-provisioner-web
 ```
 
 ### Manual install
