@@ -1,5 +1,7 @@
 This page documents the REST-like API that can be used to add, modify or remove active interceptions within a running instance of OpenLI.
 
+**There is now a simple web UI available that uses this REST API for intercept configuration.** More details on how to install and use the web UI can be found [on this wiki page](https://github.com/OpenLI-NZ/openli/wiki/OpenLI-Provisioner-Web-UI).
+
 From **OpenLI 1.0.6**, it will be possible to configure the REST API to require user authentication via either Digest-Auth or an API key. See [the REST API authentication wiki page](https://github.com/wanduow/openli/wiki/Authenticated-REST-API) for more details on how to enable this feature.
 
 ### Intercept Configuration Service
