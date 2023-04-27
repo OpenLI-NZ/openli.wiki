@@ -39,15 +39,16 @@ Before beginning a manual install, please make sure that the following software 
  * systemd / systemctl
  * curl
  * make
+ * sudo
 
 On a Debian / Ubuntu system, these prerequisites can be installed by running:
 ```
-sudo apt install -y apache2 redis-server python3-venv systemd curl make
+sudo apt install -y apache2 redis-server python3-venv systemd curl make sudo
 ```
 
 For RHEL and its derivatives, instead run:
 ```
-sudo yum install -y httpd make redis systemd curl make mod_ssl findutils
+sudo yum install -y httpd make redis systemd curl make mod_ssl findutils sudo
 ```
 Note that `httpd` is the name of the rpm for the apache2 server on RHEL.
 
@@ -122,7 +123,7 @@ sudo systemctl restart openli-provisioner-web
 
 ### RHEL
 ```
-sudo systemctl restart redis-server
+sudo systemctl restart redis
 sudo systemctl restart httpd
 sudo systemctl restart openli-provisioner-web
 ```
