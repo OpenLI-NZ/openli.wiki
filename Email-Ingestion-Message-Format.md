@@ -7,7 +7,7 @@ You can then use custom plugins on your mail servers (e.g. dovecot or postfix pl
 to generate messages in the expected format for an interceptable email session
 and POST the message to the ingestion service running on a collector.
 
-** This feature is only available starting from OpenLI 1.1.0 **
+**This feature is only available starting from OpenLI 1.1.0**
 
 ## Message format
 
