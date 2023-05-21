@@ -125,4 +125,25 @@ The amount of application layer data that is included in each message also does 
 
 ## Configuration
 
-**TODO** -- see `doc/CollectorDoc.md` in the OpenLI source code in the interim...
+By default, email ingestion is disabled on an OpenLI collector. You can enable and configure the email ingestion socket on a collector by adding the corresponding configuration to the collector's config file.
+
+All email ingestion configuration is expressed as mapping options inside a top-level `emailingest:` key. An example is provided below:
+```
+emailingest:
+  listenaddress: 10.230.1.1
+  listenport: 19999
+  requiretls: yes
+  authpassword: asecretpassword
+  enabled: yes
+```
+
+ * `listenaddress` is the IP address on the collector that you want the email ingestion service to listen on.
+ * `listenport` is the port number that the email ingestion service will listen on.
+ * `enabled` determines whether the email ingestion service is enabled or not. By default, this service is NOT enabled.
+ * `requiretls` determines whether the ingestion service only allows connections from clients using HTTPS.
+ * `authpassword` sets a password that all clients must provide (using Digest authentication) for their messages to be accepted by the service.
+
+Note that TLS may only be used with the ingestion service if the collector is also configured to use TLS for all other internal communications. [Go here to get more information about TLS support in OpenLI.](https://github.com/OpenLI-NZ/openli/blob/master/doc/TLSDoc.md)
+
+When using digest authentication to submit messages, only the password needs to be set correctly. The username is ignored by the ingestion socket, so may be set to any value that you like.
+   
