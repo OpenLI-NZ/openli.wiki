@@ -97,7 +97,7 @@ The only configuration option in this file that you typically need to worry abou
 
 `/etc/httpd/conf.d/openli-provisioner-web.conf` for .rpm installs
 
-For manual installs, you will need to copy the file `contrib/apache2/openli-provisioner-web.conf` into the appropriate location.
+For manual installs, you will need to copy the file `contrib/apache2/openli-provisioner-web.conf` to wherever apache2 site configuration is located on your system (`/etc/apache2/sites-available` for Debian/Ubuntu, `/etc/httpd/conf.d` for RHEL derivatives).
 
 Next, you will need to:
  * replace all instances of `example.openli-provisioner.com` in the apache configuration with your intended domain name for the UI website.
@@ -117,14 +117,14 @@ Once all of your configuration is in place, you can start the website and its un
 ### Debian/Ubuntu
 ```
 sudo systemctl restart redis-server
-sudo systemctl restart apache2
+sudo systemctl restart apache2                     // if you used a different web server, restart that service instead
 sudo systemctl restart openli-provisioner-web
 ```
 
 ### RHEL
 ```
 sudo systemctl restart redis
-sudo systemctl restart httpd
+sudo systemctl restart httpd                       // if you used a different web server, restart that service instead
 sudo systemctl restart openli-provisioner-web
 ```
 
