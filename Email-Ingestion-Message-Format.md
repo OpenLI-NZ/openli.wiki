@@ -141,7 +141,7 @@ emailingest:
  * `listenport` is the port number that the email ingestion service will listen on.
  * `enabled` determines whether the email ingestion service is enabled or not. By default, this service is NOT enabled.
  * `requiretls` determines whether the ingestion service only allows connections from clients using HTTPS.
- * `authpassword` sets a password that all clients must provide (using Digest authentication) for their messages to be accepted by the service.
+ * `authpassword` sets a password that all clients must provide (using Digest authentication) for their messages to be accepted by the service. Omitting this option will allow clients to submit messages without a password.
 
 Note that TLS may only be used with the ingestion service if the collector is also configured to use TLS for all other internal communications. [Go here to get more information about TLS support in OpenLI.](https://github.com/OpenLI-NZ/openli/blob/master/doc/TLSDoc.md)
 
