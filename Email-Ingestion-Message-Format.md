@@ -145,5 +145,5 @@ emailingest:
 
 Note that TLS may only be used with the ingestion service if the collector is also configured to use TLS for all other internal communications. [Go here to get more information about TLS support in OpenLI.](https://github.com/OpenLI-NZ/openli/blob/master/doc/TLSDoc.md)
 
-When using digest authentication to submit messages, only the password needs to be set correctly. The username is ignored by the ingestion socket, so may be set to any value that you like.
+When using digest authentication to submit messages, only the password needs to be set correctly. The username portion of the authentication credentials is ignored by the ingestion socket, so you may insert any value of your choosing there.
    
