@@ -1,3 +1,15 @@
+## Version 1.1.0 -- COMING SOON!
+
+ * Mediator now uses rabbitmq for buffering intercept records before sending them on to their respective agency.
+ * Mediator now dedicates separate threads to receiving data from each collector, and separate threads to forwarding intercepts on to each agency. This will make better use of multiple cores on a mediator device.
+ * Added support for email interception (as per ETSI TS 102 232-2 standard).
+ * Added ability to configure intercepts (of any type) to export only IRIs, or only CCs.
+ * Include target-Information field in HI1 Operation messages.
+ * Fixed bug where encoded raw IP data (e.g. intercepted GTP) was missing a preceding LIID when sent to the mediator.
+ * Fixed REST API bug that prevented DELETE requests from working for the coreserver endpoint.
+ * Fixed bug where IPMM IRIs were using the IRI type "IRI-Report" instead of the expected "IRI-Continue".
+ * Fixed bug where VoIP intercepts would not produce CCs if the corresponding SIP session included a 183 message without any RTP port or IP information in it. 
+
 ## Version 1.0.15 -- 2022-06-16
 
  * Fix collector crash when SDP identities are shared amongst multiple Call-IDs.
