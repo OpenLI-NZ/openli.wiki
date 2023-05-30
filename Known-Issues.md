@@ -4,6 +4,24 @@ I'll try to keep this up to date, but feel free to get in touch with me (@salcoc
 
 ***
 
+### Errors when running `apt update` or `apt install` when trying to upgrade OpenLI
+
+This problem can occur if you had installed an older version of OpenLI (pre-1.1.0) and are attempting to upgrade it (or any other packagges on your Debian/Ubuntu machine). You may see an error message much like this:
+
+```
+W: Failed to fetch https://dl.cloudsmith.io/public/wand/libwandio/deb/ubuntu/dists/jammy/InRelease  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY C84FDFFA361F3D61
+```
+
+To fix this, run the following commands:
+
+```
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/gpg.C84FDFFA361F3D61.key' |  gpg --dearmor > /tmp/foo
+    sudo mv /tmp/foo /usr/share/keyrings/wand-libwandio-archive-keyring.gpg
+    sudo apt update
+```
+
+You should now be able to run `apt` commands again without seeing errors for the libwandio repository.
+
 ### "error while loading shared libraries: libtrace.so.4"
 
 You may run into this issue after you upgrade to libtrace 4.0.16. 
