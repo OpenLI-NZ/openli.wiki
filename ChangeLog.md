@@ -8,7 +8,9 @@
  * Fixed bug where encoded raw IP data (e.g. intercepted GTP) was missing a preceding LIID when sent to the mediator.
  * Fixed REST API bug that prevented DELETE requests from working for the coreserver endpoint.
  * Fixed bug where IPMM IRIs were using the IRI type "IRI-Report" instead of the expected "IRI-Continue".
- * Fixed bug where VoIP intercepts would not produce CCs if the corresponding SIP session included a 183 message without any RTP port or IP information in it. 
+ * Fixed bug where VoIP intercepts would not produce CCs if the corresponding SIP session included a 183 message without any RTP port or IP information in it.
+ * Fixed bug where endtimes for VOIP intercepts could not be modified using the REST API.
+   
 
 ## Version 1.0.15 -- 2022-06-16
 
