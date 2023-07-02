@@ -1,8 +1,13 @@
-###  Enabling RabbitMQ to create a resilient link between the collectors and mediators.
-This is a feature added in OpenLI 1.0.6.
+This page describes how to configure RabbitMQ to create a resilient link between the collectors and mediators.
+
+This is an optional (but recommended) feature added in OpenLI 1.0.6.
+
+The OpenLI mediator also uses RabbitMQ internally to buffer intercept records before forwarding them on to the law enforcement agencies. This is a mandatory feature that has been added in OpenLI 1.1.0 and is described further on a separate wiki page.
+
+### Introduction
 
 Using RabbitMQs persistent link, acknowledgement and heart-beating features, OpenLI is able to weather connection loss between the mediator and collector.
-To enable this feature RabbitMQ must be installed and accessible from `localhost` on each collector device.
+To enable this feature RabbitMQ server must be installed on each collector device, and each RabbitMQ server instance must be reachable by the OpenLI mediator(s).
 
 
 ### RabbitMQ Server Setup
@@ -19,7 +24,7 @@ rabbitmqctl set_permissions -p "OpenLI" "username" ".*" ".*" ".*"
 
 #### SSL Authentication
 
-If using SSL Authentication for the Mediator/RabbitMQ login, the SSL Auth plugin needs to be enabled before starting the RabbitMQ server.
+If you wish to use SSL Authentication for the collector RMQ instance, the SSL Auth plugin needs to be enabled before starting the RabbitMQ server.
 ```
 rabbitmq-plugins enable rabbitmq_auth_mechanism_ssl
 ```
