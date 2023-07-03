@@ -2,7 +2,7 @@ This page describes how to configure RabbitMQ to create a resilient link between
 
 This is an optional (but recommended) feature added in OpenLI 1.0.6.
 
-The OpenLI mediator also uses RabbitMQ internally to buffer intercept records before forwarding them on to the law enforcement agencies. This is a mandatory feature that has been added in OpenLI 1.1.0 and is described further on a separate wiki page.
+The OpenLI mediator also uses RabbitMQ internally to buffer intercept records before forwarding them on to the law enforcement agencies. This is a mandatory feature that has been added in OpenLI 1.1.0 and is described further on a [[separate wiki page|RabbitMQ-for-internal-buffering-on-Mediators]].
 
 ### Introduction
 
