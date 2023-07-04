@@ -1,4 +1,4 @@
-## Version 1.1.0 -- COMING SOON!
+## Version 1.1.0 -- 2023-07-05
 
  * Mediator now uses rabbitmq for buffering intercept records before sending them on to their respective agency.
  * Mediator now dedicates separate threads to receiving data from each collector, and separate threads to forwarding intercepts on to each agency. This will make better use of multiple cores on a mediator device.
