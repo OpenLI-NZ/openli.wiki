@@ -55,6 +55,8 @@ The following tables list the URLs to POST to (replace "host" and "port" with th
 |              |                              | "starttime" | Added in v1.0.10, optional, must be a unix timestamp |
 |              |                              | "endtime" | Added in v1.0.10, optional, must be a unix timestamp |
 |              |                              | "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
+|              |                              | "payloadencryption" | Added in v1.1.1, optional, defaults to "none" |
+|              |                              | "encryptionkey" | Added in v1.1.1, mandatory if `payloadencryption` is NOT "none" |
 
 Static IPs are expressed as a list of JSON objects, each containing just two fields: `iprange` and `sessionid`. `iprange` should be expressed as an IP prefix (e.g. 192.168.0.0/16). `sessionid` is the CIN that should be assigned to any intercepted traffic from that IP range.
 
@@ -63,6 +65,10 @@ The `vendmirrorid` must be expressed as a decimal integer (as opposed to the hex
 `starttime` and `endtime`, if specified, will only intercept packets between the time boundaries given by these fields. By default, each is set to `0` -- an `endtime` of `0` means that the intercept will continue forever.
 
 `outputhandovers`, if specified, can be used to designate an intercept to produce only IRIs, only CCs, or both. By default, both handovers are produced. For IRI only intercepts, set this value to `1`. For CC only intercepts, set this value to `2`. Setting it to `0` will result in both IRIs and CCs being emitted for this intercept.
+
+`payloadencryption`, if specified, defines which encryption method should be used to encrypt the CC and IRI contents for this intercept. By default, no encryption is performed (i.e., the option is set to `none`). Do not encrypt an intercept unless specifically asked to by the requesting agency -- they will also provide the encryption key that you should use. Currently, OpenLI only supports the `aes-192-cbc` encryption method but other methods may be implemented in the future if required by agencies.
+
+`encryptionkey` must be specified if payload encryption is being used. If the authorizing agency has requested payload encryption for an intercept, then they should also provide you with the desired encryption key. That key should be provided to OpenLI using this field. Note that keys which are shorter than 24 characters will be padded out to 24 characters with null bytes. Keys which are longer than 24 characters will be truncated.
 
 | Object | URL | Field | Comment |
 |--------|-----|-------|---------|
@@ -75,12 +81,18 @@ The `vendmirrorid` must be expressed as a decimal integer (as opposed to the hex
 |              |                              | "starttime" | Added in v1.0.10, optional, must be a unix timestamp |
 |              |                              | "endtime" | Added in v1.0.10, optional, must be a unix timestamp |
 |              |                              | "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
+|              |                              | "payloadencryption" | Added in v1.1.1, optional, defaults to "none" |
+|              |                              | "encryptionkey" | Added in v1.1.1, mandatory if `payloadencryption` is NOT "none" |
 
 SIP targets are expressed as a list of JSON objects, each containing just two fields: `username` and `realm`. `realm` is an optional field -- if not included, then the intercept applies to all SIP users with the given username, regardless of their realm.
 
 `starttime` and `endtime`, if specified, will only intercept packets between the time boundaries given by these fields. By default, each is set to `0` -- an `endtime` of `0` means that the intercept will continue forever.
 
 `outputhandovers`, if specified, can be used to designate an intercept to produce only IRIs, only CCs, or both. By default, both handovers are produced. For IRI only intercepts, set this value to `1`. For CC only intercepts, set this value to `2`. Setting it to `0` will result in both IRIs and CCs being emitted for this intercept.
+
+`payloadencryption`, if specified, defines which encryption method should be used to encrypt the CC and IRI contents for this intercept. By default, no encryption is performed (i.e., the option is set to `none`). Do not encrypt an intercept unless specifically asked to by the requesting agency -- they will also provide the encryption key that you should use. Currently, OpenLI only supports the `aes-192-cbc` encryption method but other methods may be implemented in the future if required by agencies.
+
+`encryptionkey` must be specified if payload encryption is being used. If the authorizing agency has requested payload encryption for an intercept, then they should also provide you with the desired encryption key. That key should be provided to OpenLI using this field. Note that keys which are shorter than 24 characters will be padded out to 24 characters with null bytes. Keys which are longer than 24 characters will be truncated.
 
 | Object | URL | Field | Comment |
 |--------|-----|-------|---------|
@@ -93,6 +105,8 @@ SIP targets are expressed as a list of JSON objects, each containing just two fi
 |              |                              | "starttime" | optional, must be a unix timestamp |
 |              |                              | "endtime" | optional, must be a unix timestamp |
 |              |                              | "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
+|              |                              | "payloadencryption" | Added in v1.1.1, optional, defaults to "none" |
+|              |                              | "encryptionkey" | Added in v1.1.1, mandatory if `payloadencryption` is NOT "none" |
 
 Email targets are expressed as a list of JSON objects, each containing just the one field: `address`. An `address` is the email address of the intercept target. Multiple email addresses are expressed as additional objects in the list.
 
@@ -101,6 +115,10 @@ Email interception is only available in OpenLI 1.1.0 onwards.
 `starttime` and `endtime`, if specified, will only intercept packets between the time boundaries given by these fields. By default, each is set to `0` -- an `endtime` of `0` means that the intercept will continue forever.
 
 `outputhandovers`, if specified, can be used to designate an intercept to produce only IRIs, only CCs, or both. By default, both handovers are produced. For IRI only intercepts, set this value to `1`. For CC only intercepts, set this value to `2`. Setting it to `0` will result in both IRIs and CCs being emitted for this intercept.
+
+`payloadencryption`, if specified, defines which encryption method should be used to encrypt the CC and IRI contents for this intercept. By default, no encryption is performed (i.e., the option is set to `none`). Do not encrypt an intercept unless specifically asked to by the requesting agency -- they will also provide the encryption key that you should use. Currently, OpenLI only supports the `aes-192-cbc` encryption method but other methods may be implemented in the future if required by agencies.
+
+`encryptionkey` must be specified if payload encryption is being used. If the authorizing agency has requested payload encryption for an intercept, then they should also provide you with the desired encryption key. That key should be provided to OpenLI using this field. Note that keys which are shorter than 24 characters will be padded out to 24 characters with null bytes. Keys which are longer than 24 characters will be truncated.
 
 | Object | URL | Field | Comment |
 |--------|-----|-------|---------|
