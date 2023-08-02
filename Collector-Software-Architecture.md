@@ -4,6 +4,8 @@ The image on this page depicts the general architecture of the OpenLI collector 
 
 Note that, for purposes of simplifying the diagram, output from the Perpkt threads is only depicted for Perpkt 2 -- in fact, all Perpkt threads will be sending data to the Sync, Sync VOIP and Seqtracker threads. Similarly, the Sync thread has a communication channel to send IP intercepts and Known Servers to each Perpkt thread and the Sync VOIP thread does the same for RTP Intercepts.
 
+There is also a separate set of threads for handling email interception. Again, to avoid cluttering up the diagram, this portion of the architecture has been drawn as a separate diagram and is shown further down this page.
+
 ### Perpkt threads
 
 Key source code files:
@@ -16,10 +18,11 @@ The perpkt threads are created and managed by the [underlying libtrace library](
 
 Each perpkt thread has access to a structure containing global variables for the entire collector process (`collector_global_t`) and a structure containing local variables which are specific to that perpkt thread (`colthread_local_t`). These structures are defined in `src/collector/collector.h`, while various key sub-structures can be found in `src/collector/collector_base.h`.
 
-Perpkt threads receive instructions from the Sync threads that tell them which packets are relevant for interception purposes. This includes the IP addresses and ports being used by RADIUS, GTP and SIP servers (so the session management traffic can be forwarded back to the Sync threads for further processing), as well as the IP addresses (and ports, in the case of RTP interception) that are known to be in use by any active intercept targets (along with key details about the intercept itself, such as LIID).
+Perpkt threads receive instructions from the Sync threads that tell them which packets are relevant for interception purposes. This includes the IP addresses and ports being used by RADIUS, GTP and SIP servers (so the session management traffic can be forwarded back to the Sync threads for further processing), as well as the IP addresses (and ports, in the case of RTP interception) that are known to be in use by any active intercept targets (along with key details about the intercept itself, such as LIID). IPs and ports for email servers are also included, as traffic to and from these servers will need to be passed on the email worker threads.
 
 Using that information, the Perpkt thread examines each captured packet and checks:
  * if it matches a known RADIUS or GTP server -- if so, copy the packet and forward it to the Sync thread
+ * if it matches a known email server -- if so, copy the packet and forward it to an email worker thread
  * if it matches a known SIP server -- if so, copy the packet and forward it to the Sync VOIP thread
  * if it matches the IP address of a known IP intercept target -- if so, copy the packet and put it in an IPCC job to be passed directly to a Seqtracker thread 
  * if it matches the IP address + port of a known VOIP session for a VOIP intercept target -- if so, copy the packet and put it in an IPMMCC job to be passed directly to a Seqtracker thread
@@ -52,9 +55,54 @@ Both Sync threads also perform the task of identifying when IRIs should be gener
 
 The Sync IP thread also has another role -- it receives the interception instructions from the OpenLI provisioner as the intercept configuration changes. Information about new or removed IP intercepts is retained within the Sync IP thread and used to determine which existing IP sessions need to be intercepted by the Perpkt threads. If a new intercept is added and that user already has an active session, then the session IP(s) are immediately passed on to the Perpkt threads for interception. If an intercept is removed, then that will trigger a message to each Perpkt thread to cease interception on any IPs assigned to that user. Interception instructions for VOIP intercepts are passed on to the Sync VOIP thread via a dedicated messaging channel, and the Sync VOIP thread will use those messages to update its own view of which calls need to be intercepted. Any intercepts that are withdrawn while a VOIP call is ongoing will also result in an update from the Sync VOIP thread to the Perpkt threads to cease interception of that call.
 
-The other key information that is received by the Sync IP thread from the provisioner is the IP addresses and ports that are being used by RADIUS, GTP and SIP servers (i.e. how to identify traffic that needs to be forwarded to the Sync threads). Any changes to this list of "known" servers are immediately forwarded on to the Perpkt threads so they can siphon off that traffic correctly.
+The other key information that is received by the Sync IP thread from the provisioner is the IP addresses and ports that are being used by RADIUS, email, GTP and SIP servers (i.e. how to identify traffic that needs to be forwarded to the Sync threads). Any changes to this list of "known" servers are immediately forwarded on to the Perpkt threads so they can siphon off that traffic correctly.
   
 Obviously the two Sync threads may potentially become a bottleneck if they have to handle significant quantities of session management traffic and/or are inefficient in how they process that traffic and maintain session state. In practice, this hasn't been observed as a problem (yet), but we should try to stress test this at some point to identify potential optimisations and figure out what our likely maximum throughput is.
+
+### Email Worker Threads and the Email Ingestor
+[[https://github.com/wanduow/openli/blob/master/doc/archimages/EmailInterceptArchitecture.png|alt=email intercept architecture]]
+
+Key source code files:
+ * `src/collector/email_worker.c`
+ * `src/collector/email_ingest_service.c`
+ * `src/collector/emailprotocols/smtp.c`
+ * `src/collector/emailprotocols/imap.c`
+ * `src/collector/emailprotocols/pop3.c`
+
+Email interception functions somewhat differently in the collector to other intercept types, as the processing of email intercepts are handled by a separate set of email worker threads, as depicted in the diagram above. The email worker threads communicate with the Sync, Perpkt and Seqtracker threads seen in the architecture diagram at the top of this page, so you should interpret the email architecture as an "off-shoot" that is linked to those threads in the main architecture.
+
+Another key difference is that we have TWO methods for getting interceptable email traffic into the collector.
+
+The first method is the conventional packet mirroring and capture approach that is used for all other intercept types. In this scenario, each perpkt thread will compare a captured packet against its known list of IMAP, SMTP and POP3 servers (provided by the sync thread, which in turn receives the server lists from the provisioner). If the packet is recognised as email traffic, then it will be copied and that copy will be passed on to one of the email worker threads for further processing.
+
+The second way of receiving email data is the email ingestion service: an HTTP service that runs on the collector and allows OpenLI users to upload application layer payloads directly from their mail server via POST requests. For instance, for SMTP interception, you could write a milter program for your MTA that generates the corresponding ingestion messages whenever an intercept target sends an email and POSTs them to the ingestion service on a collector.
+
+More details on the expected format of the ingestion messages can be found [[on this wiki|Email-Ingestion-Message-Format]].
+
+The ingestion service runs as a separate thread, listening for HTTP connections on its designated port. The service receives ingestion messages via HTTP POST and converts the contents of each ingestion message into an internal structure (called `openli_email_captured_t`) and passes that structure on to an email worker thread for processing.
+
+The email worker threads are told which email intercepts are active by the sync thread. These threads then check for input from both the ingestion service thread and all of the perpkt threads. The perpkt thread will provide email traffic as a captured TCP packet, so the worker will first convert this packet by extracting the relevant properties into an `openli_email_captured_t` structure. The ingestion service has already generated a `openli_email_captured_t` instance for us, so no conversion is required in this case.
+
+An email session is defined by the 5 tuple (`email protocol`, `server IP`, `client IP`, `server_port`, `client_port`), but the specifics of how a session progresses between states (and therefore when a CC or IRI should be generated) is different for each of the three email protocols. Therefore, we have implemented separate code modules that contain all of the protocol parsing and state tracking code for SMTP, IMAP, and POP3. When a packet or ingestion message is received by an email worker thread, it is first matched to its corresponding session, and then the "update session" method from the appropriate protocol module is called.
+
+The protocol modules are then responsible for determining when to emit an IRI or CC job, and will construct those jobs and forward them on to the Seqtracker thread.
+
+The core logic of an email worker thread therefore looks something like:
+```
+do (until told to stop)
+ - get next "captured" input
+   - convert from packet to openli_email_captured_t, if required
+ - match message to email session
+   - create session if none exists
+ - if session is smtp: call update_smtp_session(session, captured)
+ - if session is imap: call update_imap_session(session, captured)
+ - if session is pop3: call update_pop3_session(session, captured)
+ - timeout any email sessions that have been inactive for a long time
+```
+
+Common utility methods, such as adding a recipient to an email session or finding the sender's email address from within the body of an email, are defined in the `email_worker.c` file and made available to the mail protocol modules.
+
+ 
 
 
 ### Seqtracker Threads
@@ -82,6 +130,8 @@ Key source code files:
  * `src/collector/ipmmiri.c`
  * `src/collector/umtscc.c`
  * `src/collector/umtsiri.c`
+ * `src/collector/emailcc.c`
+ * `src/collector/emailiri.c`
 
 Encoder threads convert the "jobs" have passed through the Seqtracker thread and construct ETSI-compliant IRI and CC records from them. Each job contains the relevant parameters that are required to build an ETSI record (such as sequence number, timestamp, IRI type, LIID, CIN, etc.); for CCs and VOIP IRIs, the job will also include the intercepted packet itself which will be included in the resulting record.
 
