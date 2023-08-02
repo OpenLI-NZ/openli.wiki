@@ -77,6 +77,12 @@ Key source files:
  * `src/mediator/pcapthread.c`
  * `src/mediator/mediator_rmq.c`
 
+In some circumstances, it may be necessary to deliver the intercept as a pcap file rather than using the standard ETSI handovers. The pcap thread is a special type of LEA send thread that performs this role for intercepts that have been assigned to the special agency `pcapdisk` in their OpenLI configuration.
+
+Instead of maintaining TCP handover sessions, the pcap thread has writable file handles for each intercept that it is responsible for. Whenever an intercept record is available in the RabbitMQ queue for one of those intercepts, the pcap thread will consume the record from the queue, convert the payload portion of the record to a pcap packet and write that packet to the corresponding file handle. The pcap files for each intercept are rotated at a user-specified frequency and completed files can be delivered to the agency as soon as they have been rotated out.
+
+The pcap thread receives the same types of instructions from the main thread as any other LEA send thread, so changes to intercept mappings will also be passed on to the pcap thread.
+
 ## Mediator Software Architecture prior to 1.1.0
 
 **NOTE: this explanation only applies to OpenLI releases up to and including 1.0.15.**
