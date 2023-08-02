@@ -21,10 +21,42 @@ Key source files:
  * `src/mediator/mediator.c`
  * `src/mediator/mediator_prov.c`
 
+The main thread's role is to orchestrate the rest of the mediator threads. It runs a continuous event-driven epoll loop, which checks for file descriptor events and acts accordingly. 
+
+The key events include:
+ * a new instruction from the provisioner
+ * a connection attempt by a collector
+ * the expiry of a timer indicating that we should try to reconnect to the provisioner (after the connection has failed)
+ * the arrival of a signal that needs to be handled safely
+
+Since these events are all likely to occur occasionally, the main thread is typically not very active.
+
+The main thread maintains a communication channel to each of the collector receive and LEA send threads, so that it can send them further instructions (e.g. if there is a configuration or provisioning change that would affect them).
+
+If a new collector connection attempt is observed, the main thread will accept the connection and then spawn a new collector receive thread for that collector.
+
+If the provisioner announces a new agency, the main thread will spawn a new LEA send thread for that agency.
+
+If the provisioner announces a new or modified LIID-to-agency mapping, the main thread will inform the affected LEA send threads about the mapping change.
+
+If the provisioner sends an HI1 notification, the main thread will determine which intercept the notification is from and then pass it on to the corresponding LEA send thread.
+
 ### Collector Receive Threads
 Key source files:
  * `src/mediator/coll_recv_thread.c`
  * `src/mediator/mediator_rmq.c`
+
+A collector receive thread begins with a setup phase that establishes a connection to the channel by which the collector is going to provide us with ETSI records. The activities in this phase will depend on whether the collector is delivering records via a RabbitMQ instance (in which case, the thread will connect to RabbitMQ) or via a TCP session (in which case, the thread will use the file descriptor created when the main thread accepted the collector's connection attempt). For TCP sessions, there will be further differences depending on whether the session is configured to use TLS.
+
+Once the setup is complete, the receive thread will run a continuous event-driven epoll loop, similar to that operated by the main thread but a lot busier.
+
+The events that occur in the collector receive epoll loop include:
+ * the arrival of encoded ETSI records, either via RabbitMQ or the TCP session with the collector.
+ * the arrival of instructions from the main thread.
+ * the expiry of a timer that triggers the expiry of local state for any inactive intercepts.
+ * the continuation of a partially completed TLS handshake for the TCP session with the collector.
+
+Encoded ETSI records received by a collector thread are published into the corresponding internal RabbitMQ queue based on the LIID for the record and whether the record is a CC or IRI record.
 
 ### LEA Send Threads
 Key source files:
