@@ -1,3 +1,50 @@
+## Current Mediator Software Architecture
+
+[[https://github.com/wanduow/openli/blob/master/doc/archimages/MediatorArchitecture.png|alt=current mediator architecture]]
+
+In OpenLI 1.1.0, the mediator moved from a single-threaded, event loop driven architecture to a multi-threaded structure. This allows us to make better use of multiple cores on the mediator host, as well as minimise the impact of a slow handover for one agency on any other agencies that you are dealing with. The other benefit of the new architecture is that we now use RabbitMQ internally to buffer intercept records received from the collectors which we haven't yet been able to send to the agencies, so these records will no longer be lost if the mediator has to restart for some reason.
+
+The core principles of the new architecture can be summarised as follows:
+ * every collector that connects to the mediator is handled by a separate "receiving" thread (called "Col Recv" in the diagram). These threads simply receive ETSI records (either via a TCP connection, or by reading from a RabbitMQ instance running on the collector) and write them into the internal RabbitMQ instance running on the mediator.
+ * each intercept will have two queues defined in the internal RabbitMQ: one for CCs and one for IRIs -- in the diagram, for the sake of brevity, I've represented each PAIR of queues as a single "ladder" named after the intercept target. In practice, we use the unique LIID for naming queues.
+ * a collector thread that receives CCs for the "Roger" intercept will therefore write those CCs into the "Roger-CC" queue in RabbitMQ. IRIs for the "Sharon" intercept are written to the "Sharon-IRI" queue, etc.
+ * every LEA that the mediator is connecting to also is handled by a separate "sending" thread (called "LEA Send" in the diagram). These threads set up and maintain the HI2 and HI3 handovers to their respective agency.
+ * The main thread tells each LEA thread which intercepts it is responsible for, e.g. LEA X might be the intended recipient for the "Roger", "Peter" and "Lisa" intercepts.
+ * Each LEA thread then subscribes to the corresponding RabbitMQ queues for the intercepts that they are responsible for, both CCs and IRIs.
+ * The LEA thread continuously checks if the HI2 and HI3 handovers are able to receive data. If so, the thread will grab the next IRI or CC (depending on which handover is available) from its RabbitMQ subscription and forwards it on via the handover. If successful, the IRI/CC is popped from its corresponding RabbitMQ queue.
+ * The pcap writer thread is a special case, which I will explain further down the page.
+
+In short, collector receiver threads consume ETSI records from the collectors and put them into a RabbitMQ queue. LEA send threads then subscribe to the queues for the intercepts that they need to deliver and forward ETSI records from those queues to their agency as long as the handover is available. If a handover is unavailable for any length of time, the records simply queue up inside RabbitMQ and will persist on disk even if the mediator is halted.
+
+### Main Thread
+Key source files:
+ * `src/mediator/mediator.c`
+ * `src/mediator/mediator_prov.c`
+
+### Collector Receive Threads
+Key source files:
+ * `src/mediator/coll_recv_thread.c`
+ * `src/mediator/mediator_rmq.c`
+
+### LEA Send Threads
+Key source files:
+ * `src/mediator/lea_send_thread.c`
+ * `src/mediator/handover.c`
+ * `src/mediator/mediator_rmq.c`
+ * `src/mediator/liidmapping.c`
+
+#### Handovers
+A handover is simply a TCP session with an LEA that is used for transmitting the ETSI-encoded records for an intercept to the requesting agency. There are two types of handovers: HI2, for sending IRIs, and HI3, for sending CCs. Each agency will require both handovers.
+
+One requirement in the ETSI standards is that the mediator must regularly send keep-alive messages on each handover so that the LEA can confirm that the session is still up. The time between keep-alives is configurable on a per-agency basis in OpenLI, and keep-alives can also be disabled if required.
+
+The standards also expect that agencies will send keep-alive responses back to the mediator to confirm that the reverse path is functioning as well. An OpenLI mediator can be configured to drop a handover session if a keep-alive response is not seen in a timely manner, but it is our experience that some LEA equipment may not send responses so this feature may need to be disabled for some agencies.
+
+### Pcap Thread
+Key source files:
+ * `src/mediator/pcapthread.c`
+ * `src/mediator/mediator_rmq.c`
+
 ## Mediator Software Architecture prior to 1.1.0
 
 **NOTE: this explanation only applies to OpenLI releases up to and including 1.0.15.**
