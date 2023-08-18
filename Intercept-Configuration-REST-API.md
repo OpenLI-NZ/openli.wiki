@@ -296,6 +296,8 @@ To access this endpoint, send a GET request to the URL: `http://host:port/openli
 
 The returned JSON object will contain the following fields:
 
+| Field Name | Description | Notes | 
+|--------|-----|------|
 | `fullversion` | The entire version string (e.g. "1.2.3") | |
 | `major` | The major version number (e.g. 1 ) | |
 | `minor` | The minor version number (e.g. 2 ) | |
