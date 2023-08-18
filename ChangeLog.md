@@ -1,3 +1,11 @@
+## Version 1.1.2 -- soon
+  * Email ingestion: add support for PART_ID field and attempt to reorder received messages based on PART_ID value.
+  * Email ingestion: fix segfault that can occur if an incomplete multi-part message is received by the ingestion socket.
+  * IMAP: fix interception failures when the COMPRESS extension is used by a session.
+  * REST API: fix segfaults when using PUT to modify existing intercepts / agencies.
+  * IMAP: fix bad regex that was causing problems when intercepting mail content containing unbalanced parentheses.
+  * REST API: added new openliversion/ endpoint which returns the version of the provisioner software.
+
 ## Version 1.1.1 -- 2023-07-31
   * Add ability to encrypt CC and IRI payload, as per Annex G of ETSI TS 102 232-1 (AES-192-CBC encryption only thus far).
   * Fix bug where certain intercept config changes were not always passed on to collectors if the changes occurred while the provisioner was down.
