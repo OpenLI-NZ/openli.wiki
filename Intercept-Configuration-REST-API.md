@@ -282,10 +282,13 @@ Requesting the list of core servers (RADIUS, SIP, GTP etc.) and default RADIUS u
 | Default RADIUS usernames | http://host:port/defaultradius/ |
 
 #### Other options
-The values for other configuration options that do not have their own API endpoint can be viewed by fetching the following URL:
+The values for other configuration options that do not have their own API endpoint can be viewed by fetching the following URL: http://host:port/options
+
+A curl example:
 ```
-http://host:port/options
+curl -X GET http://10.100.100.1:9001/options
 ```
+
 The JSON object returned from this request will be a dictionary, where the keys are the option names (e.g. `email-defaultdelivercompressed`) and the values are the value assigned to that option (e.g. `as-is`).
 
 
