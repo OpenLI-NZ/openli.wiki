@@ -16,6 +16,8 @@ The REST API can be used to add or modify the following provisioner configuratio
  * IP addresses and port numbers for "core" servers (such as SIP servers, RADIUS servers or GTP servers).
  * Law Enforcement Agencies
  * Default RADIUS usernames
+ * Other options, including:
+     - The default method for handling compressed email content
 
 The running intercept configuration is stored in a file on disk, which will be updated after each REST API call has completed. Note that manual edits to this file will not take effect unless the provisioner is restarted (or receives a SIGHUP). Any manual edits will also be overwritten if the REST API is used to modify the running intercept without either restarting the provisioner or telling it to reload its configuration with a SIGHUP. 
 
@@ -107,6 +109,7 @@ SIP targets are expressed as a list of JSON objects, each containing just two fi
 |              |                              | "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
 |              |                              | "payloadencryption" | Added in v1.1.1, optional, defaults to "none" |
 |              |                              | "encryptionkey" | Added in v1.1.1, mandatory if `payloadencryption` is NOT "none" |
+|              |                              | "delivercompressed" | Added in v1.1.2, optional, can be either `as-is`, `decompressed`, or `default`, defaults to `default` |
 
 Email targets are expressed as a list of JSON objects, each containing just the one field: `address`. An `address` is the email address of the intercept target. Multiple email addresses are expressed as additional objects in the list.
 
@@ -119,6 +122,8 @@ Email interception is only available in OpenLI 1.1.0 onwards.
 `payloadencryption`, if specified, defines which encryption method should be used to encrypt the CC and IRI contents for this intercept. By default, no encryption is performed (i.e., the option is set to `none`). Do not encrypt an intercept unless specifically asked to by the requesting agency -- they will also provide the encryption key that you should use. Currently, OpenLI only supports the `aes-192-cbc` encryption method but other methods may be implemented in the future if required by agencies.
 
 `encryptionkey` must be specified if payload encryption is being used. If the authorizing agency has requested payload encryption for an intercept, then they should also provide you with the desired encryption key. That key should be provided to OpenLI using this field. Note that keys which are shorter than 24 characters will be padded out to 24 characters with null bytes. Keys which are longer than 24 characters will be truncated.
+
+`delivercompressed` defines how compressed email messages and content (i.e. when the IMAP COMPRESS extension is used) should be delivered to the agency that requested the email intercept. If set to `as-is`, the compressed content is delivered in its original compressed form. If set to `decompressed`, the content is decompressed before being placed in a CC record. If set to `default` or not set at all, the approach defined by the `email-defaultdelivercompressed` option is used.
 
 | Object | URL | Field | Comment |
 |--------|-----|-------|---------|
@@ -145,6 +150,10 @@ Email interception is only available in OpenLI 1.1.0 onwards.
 | POP3 Server | http://host:port/pop3server | "ipaddress" | Mandatory | 1.1.0 |
 |               |                               | "port" | Mandatory | |
 | Default RADIUS Username | http://host:port/defaultradius | "username" | Mandatory | |
+
+| Object | URL | Field | Comment | Added in Version |
+|--------|-----|-------|---------|------------------|
+| Default email compression encoding | http://host:port/options | "email-defaultdelivercompressed" | Optional | v1.1.2 |
 
 #### Examples ####
 The following examples use `curl` to POST JSON objects to an OpenLI configuration REST API listening on `10.100.100.1:9001`. Assumes that we have a running mediator (ID: 6001).
@@ -271,3 +280,23 @@ Requesting the list of core servers (RADIUS, SIP, GTP etc.) and default RADIUS u
 | SMTP servers | http://host:port/smtpserver/ |
 | IMAP servers | http://host:port/imapserver/ |
 | Default RADIUS usernames | http://host:port/defaultradius/ |
+
+#### Other options
+The values for other configuration options that do not have their own API endpoint can be viewed by fetching the following URL:
+```
+http://host:port/options
+```
+The JSON object returned from this request will be a dictionary, where the keys are the option names (e.g. `email-defaultdelivercompressed`) and the values are the value assigned to that option (e.g. `as-is`).
+
+
+#### Determine the OpenLI software version
+In v1.1.2, an endpoint was added to allow users to ask the OpenLI provisioner which version it is running. This can be useful for determining whether a particular API endpoint or field is available.
+
+To access this endpoint, send a GET request to the URL: `http://host:port/openliversion`.
+
+The returned JSON object will contain the following fields:
+
+| `fullversion` | The entire version string (e.g. "1.2.3") | |
+| `major` | The major version number (e.g. 1 ) | |
+| `minor` | The minor version number (e.g. 2 ) | |
+| `release` | The release version number (e.g. 3) | |
