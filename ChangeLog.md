@@ -5,6 +5,10 @@
   * REST API: fix segfaults when using PUT to modify existing intercepts / agencies.
   * IMAP: fix bad regex that was causing problems when intercepting mail content containing unbalanced parentheses.
   * REST API: added new openliversion/ endpoint which returns the version of the provisioner software.
+  * SMTP: emit all SMTP messages and replies as CCs, not just the DATA message.
+  * SIP: fix issue where RTP would not be intercepted if the "c=" field in the SDP announcement is after the first "m=" field.
+  * SIP: don't crash if an authorization field has an empty username.
+
 
 ## Version 1.1.1 -- 2023-07-31
   * Add ability to encrypt CC and IRI payload, as per Annex G of ETSI TS 102 232-1 (AES-192-CBC encryption only thus far).
