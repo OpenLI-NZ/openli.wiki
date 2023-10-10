@@ -1,4 +1,4 @@
-## Version 1.1.2 -- soon
+## Version 1.1.2 -- 2023-10-11
   * Email ingestion: add support for PART_ID field and attempt to reorder received messages based on PART_ID value.
   * Email ingestion: fix segfault that can occur if an incomplete multi-part message is received by the ingestion socket.
   * Email ingestion: fix parsing failure caused by packet segmentation.
@@ -13,6 +13,7 @@
   * SIP: fix issue where RTP would not be intercepted if the "c=" field in the SDP announcement is after the first "m=" field.
   * SIP: don't crash if an authorization field has an empty username.
   * SIP: CANCEL will now correctly move an intercepted call into the end state.
+  * HI1 Operations: send HI1 operations messages for intercepts with specific start and end times at the expected time, not when the intercept is configured.
 
 ## Version 1.1.1 -- 2023-07-31
   * Add ability to encrypt CC and IRI payload, as per Annex G of ETSI TS 102 232-1 (AES-192-CBC encryption only thus far).
