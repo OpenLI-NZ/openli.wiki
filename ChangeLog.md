@@ -1,4 +1,4 @@
-## Version 1.1.3 -- 2023-11-09
+## Version 1.1.3 -- soon!
   * Fix poor mediator throughput caused by suboptimal RabbitMQ usage.
   * Improved performance when writing intercepts to pcap files on disk using the pcapdisk agency.
   * Fix issue where intercepted records for pcapdisk intercepts would not persist in RabbitMQ for more than 60 seconds.
@@ -8,6 +8,7 @@
   * SIP: fix issue where RTP would not be intercepted if a 180 message was used to announce an RTP port.
   * VoIP: fix bug where an intercepted call over IPv6 would be described as IPv4 in the IRI.
   * Added support for Cisco Tap as a vendor mirroring format.
+  * Fix high CPU usage by the mediator if a collector has disconnected from it.
 
 ## Version 1.1.2 -- 2023-10-11
   * Email ingestion: add support for PART_ID field and attempt to reorder received messages based on PART_ID value.
