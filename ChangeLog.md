@@ -1,4 +1,4 @@
-## Version 1.1.3 -- soon!
+## Version 1.1.3 -- 2023-11-14
   * Fix poor mediator throughput caused by suboptimal RabbitMQ usage.
   * Improved performance when writing intercepts to pcap files on disk using the pcapdisk agency.
   * Fix issue where intercepted records for pcapdisk intercepts would not persist in RabbitMQ for more than 60 seconds.
