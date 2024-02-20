@@ -1,3 +1,12 @@
+## Version 1.1.5 -- soon
+  * Pcap output: fix bug where files were not produced for IP intercepts using a vendor mirror ID.
+  * Pcap output: fix bug where changing a running intercept to use the `pcapdisk` agency would not produce any pcap files.
+  * Mediator: do not produce "pcap file opened" log messages if the file has not actually been created yet.
+  * Collector: remove target identities from collector log messages
+  * SMTP: add ability to match automatically forwarded email by finding the target address in a RFC822 message header. The set of headers to search for must be defined by the user in the collector configuration file using the `emailforwardingheaders` option.
+  * Enable TCP keep alives on all inter-component communication sessions to avoid the sessions being timed out.
+  * Collector: fix issue that meant any socket-level errors on the connection back to the provisioner were not correctly detected, and therefore the session would appear to be up but no messages would get through. 
+
 ## Version 1.1.4 -- 2024-01-25
   * Add support for intercepting SMS messages delivered via SIP (i.e. when transporting SMS using an IMS).
   * IPMMIRI: include targetLocation field if a P-Access-Network-Info field is in the SIP header and the location is provided as a
