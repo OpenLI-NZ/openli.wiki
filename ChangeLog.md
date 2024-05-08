@@ -5,7 +5,17 @@
   * Collector: remove target identities from collector log messages
   * SMTP: add ability to match automatically forwarded email by finding the target address in a RFC822 message header. The set of headers to search for must be defined by the user in the collector configuration file using the `emailforwardingheaders` option.
   * Enable TCP keep alives on all inter-component communication sessions to avoid the sessions being timed out.
-  * Collector: fix issue that meant any socket-level errors on the connection back to the provisioner were not correctly detected, and therefore the session would appear to be up but no messages would get through. 
+  * Collector: fix issue that meant any socket-level errors on the connection back to the provisioner were not correctly detected, and therefore the session would appear to be up but no messages would get through.
+  * SIP: fix bugs in TCP reassembly code that would prevent large SIP messages from being properly reassembled.
+  * SIP: add support for URLs that use the `tel:` URI.
+  * RADIUS: remove assertion failure if a RADIUS session is missing a NASIdentifier AVP.
+  * RADIUS: do not attempt to remove IP->session mappings that should never have existed in the first place.
+  * Email: fix incorrect ETSI encoding of email recipient lists.
+  * SIP: the identity that appears in the P-Preferred-Identity header can now be used for target identification (but only if `sipallowfromident` is enabled on the collector).
+  * SIP: fix issues with interception failure if multiple TCP SIP sessions use the same IPs and port numbers.
+  * Mediator: fix bug where duplicate CCs and IRIs could be mediated to the agency if a collector reconnects after a previous disconnection.
+  * Mediator: fix memory leaks that can occur if a collector reconnects after a previous disconnection.
+  * Collector: fix bug that prevented subsequent intercepts from producing CCs if an LIID is re-used.
 
 ## Version 1.1.4 -- 2024-01-25
   * Add support for intercepting SMS messages delivered via SIP (i.e. when transporting SMS using an IMS).
