@@ -1,4 +1,4 @@
-## Version 1.1.5 -- soon
+## Version 1.1.5 -- 2024-05-10
   * Pcap output: fix bug where files were not produced for IP intercepts using a vendor mirror ID.
   * Pcap output: fix bug where changing a running intercept to use the `pcapdisk` agency would not produce any pcap files.
   * Mediator: do not produce "pcap file opened" log messages if the file has not actually been created yet.
