@@ -2,7 +2,7 @@
 
 [![OpenLI Tutorial 21](https://wand.nz/~salcock/openlithumbs/021.png)](https://www.youtube.com/watch?v=Ge2wLGQtKAo)
 
-You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://wand.nz/~salcock/openlitutorial/021%20-%20Combining%20RabbitMQ%20with%20OpenLI.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter021.pdf) and read them alongside the transcript provided below.
 
 ***
 
