@@ -2,7 +2,7 @@
 
 [![OpenLI Tutorial 16](https://wand.nz/~salcock/openlithumbs/016.png)](https://www.youtube.com/watch?v=TIT4Lv6ava8)
 
-You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://wand.nz/~salcock/openlitutorial/016%20-%20Running%20a%20RADIUS%20IP%20Intercept.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter016.pdf) and read them alongside the transcript provided below.
 
 ***
 
