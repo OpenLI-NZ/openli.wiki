@@ -2,7 +2,7 @@
 
 [![OpenLI Tutorial 14](https://wand.nz/~salcock/openlithumbs/014.png)](https://www.youtube.com/watch?v=uX5cK-pZe68)
 
-You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://wand.nz/~salcock/openlitutorial/014%20-%20Running%20a%20Static%20IP%20Intercept.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter014.pdf) and read them alongside the transcript provided below.
 
 ***
 
