@@ -2,7 +2,7 @@
 
 [![OpenLI Tutorial 17](https://wand.nz/~salcock/openlithumbs/017.png)](https://www.youtube.com/watch?v=V8mHpZTCOnw)
 
-You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://wand.nz/~salcock/openlitutorial/017%20-%20Integration%20with%20Vendor%20Mirroring.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter017.pdf) and read them alongside the transcript provided below.
 
 ***
 
