@@ -2,7 +2,7 @@
 
 [![OpenLI Tutorial 09](https://wand.nz/~salcock/openlithumbs/009.png)](https://www.youtube.com/watch?v=ltljYlTawT0)
 
-You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://wand.nz/~salcock/openlitutorial/009%20-%20OpenLI%20Collector%20Configuration.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter009.pdf) and read them alongside the transcript provided below.
 
 ***
 
