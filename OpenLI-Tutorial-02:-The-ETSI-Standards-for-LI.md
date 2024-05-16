@@ -2,7 +2,7 @@
 
 [![OpenLI Tutorial 02](https://wand.nz/~salcock/openlithumbs/002.png)](https://www.youtube.com/watch?v=UCvKDVEqedM)
 
-You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://wand.nz/~salcock/openlitutorial/002%20-%20The%20ETSI%20Standards%20for%20LI.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter002.pdf) and read them alongside the transcript provided below.
 
 ***
 
