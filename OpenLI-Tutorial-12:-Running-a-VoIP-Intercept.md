@@ -2,7 +2,7 @@
 
 [![OpenLI Tutorial 12](https://wand.nz/~salcock/openlithumbs/012.png)](https://www.youtube.com/watch?v=TuVQFCLEWGw)
 
-You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://wand.nz/~salcock/openlitutorial/012%20-%20Running%20a%20VoIP%20Intercept.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter012.pdf) and read them alongside the transcript provided below.
 
 ***
 
