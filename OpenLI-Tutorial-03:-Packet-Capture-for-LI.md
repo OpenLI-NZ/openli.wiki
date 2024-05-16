@@ -2,7 +2,7 @@
 
 [![OpenLI Tutorial 03](https://wand.nz/~salcock/openlithumbs/003.png)](https://www.youtube.com/watch?v=rEpBXuxQwEM)
 
-You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://wand.nz/~salcock/openlitutorial/003%20-%20Packet%20Capture%20for%20LI.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter003.pdf) and read them alongside the transcript provided below.
 
 ***
 
