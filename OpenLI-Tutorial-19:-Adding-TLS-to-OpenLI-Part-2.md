@@ -2,7 +2,7 @@
 
 [![OpenLI Tutorial 19](https://wand.nz/~salcock/openlithumbs/019.png)](https://www.youtube.com/watch?v=W6v69F-L2bI)
 
-You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://wand.nz/~salcock/openlitutorial/019%20-%20Adding%20TLS%20to%20OpenLI%20Part%202.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter019.pdf) and read them alongside the transcript provided below.
 
 ***
 
