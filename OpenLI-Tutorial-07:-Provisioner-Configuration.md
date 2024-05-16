@@ -2,7 +2,7 @@
 
 [![OpenLI Tutorial 07](https://wand.nz/~salcock/openlithumbs/007.png)](https://www.youtube.com/watch?v=ahFNtyw9s_c)
 
-You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://wand.nz/~salcock/openlitutorial/007%20-%20OpenLI%20Provisioner%20Configuration.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter007.pdf) and read them alongside the transcript provided below.
 
 ***
 
