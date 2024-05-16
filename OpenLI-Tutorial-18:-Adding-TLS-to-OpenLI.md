@@ -2,7 +2,7 @@
 
 [![OpenLI Tutorial 18](https://wand.nz/~salcock/openlithumbs/018.png)](https://www.youtube.com/watch?v=CdE_9VGqhaE)
 
-You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter006.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter018.pdf) and read them alongside the transcript provided below.
 
 ***
 
