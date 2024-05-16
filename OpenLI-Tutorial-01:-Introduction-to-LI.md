@@ -2,11 +2,11 @@
 
 [![OpenLI Tutorial 01](https://wand.nz/~salcock/openlithumbs/001.png)](https://www.youtube.com/watch?v=hIpvIhxN57U)
 
-You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://wand.nz/~salcock/openlitutorial/001%20-%20Introduction%20to%20LI%20-%20Slides.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter001.pdf) and read them alongside the transcript provided below.
 
 ### Lesson Transcript
 
-Each horizontal rule indicates when to move on to the next slide in the [original presentation content](https://wand.nz/~salcock/openlitutorial/001%20-%20Introduction%20to%20LI%20-%20Slides.pdf).
+Each horizontal rule indicates when to move on to the next slide in the [original presentation content](https://files.openli.nz/tutorial/chapter001.pdf).
 
 ***
 
