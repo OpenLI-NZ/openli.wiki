@@ -2,7 +2,7 @@
 
 [![OpenLI Tutorial 20](https://wand.nz/~salcock/openlithumbs/020.png)](https://www.youtube.com/watch?v=_fmGTnHQ5ro)
 
-You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://wand.nz/~salcock/openlitutorial/020%20-%20REST%20API%20Authentication.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the image above, or you can [download the slides](https://files.openli.nz/tutorial/chapter020.pdf) and read them alongside the transcript provided below.
 
 ***
 
