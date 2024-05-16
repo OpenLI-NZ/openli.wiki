@@ -1,7 +1,7 @@
 ## OpenLI Tutorial 10: Emulating an LEA
 [![OpenLI Tutorial 10](https://wand.nz/~salcock/openlithumbs/010.png)](https://www.youtube.com/watch?v=eGw1MT3g6_k)
 
-You may either watch the tutorial lesson on YouTube by clicking on the imag[e above, or you can [download the slides](](https://files.openli.nz/tutorial/chapter010.pdf)https://wand.nz/~salcock/openlitutorial/010%20-%20Emulating%20an%20LEA.pdf) and read them alongside the transcript provided below.
+You may either watch the tutorial lesson on YouTube by clicking on the imag[e above, or you can [download the slides](https://files.openli.nz/tutorial/chapter010.pdf) and read them alongside the transcript provided below.
 
 ***
 
