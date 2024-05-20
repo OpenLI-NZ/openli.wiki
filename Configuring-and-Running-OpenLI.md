@@ -1,7 +1,9 @@
 ## Configuring the OpenLI components
 The configuration files for each component are located in `/etc/openli/`. The names of the files that the OpenLI services will attempt to read as configuration files are `provisioner-config.yaml`, `mediator-config.yaml`, and `collector-config.yaml` -- it should be fairly obvious which file is used to configure each component.
 
-On the provisioner, the configuration containing the currently active intercepts is stored in a separate YAML file. You can choose where this file is located, but it usually makes sense to have it in `/etc/openli/` as well. You will need to make sure that the `intercept-config-file` option in your provisioner config points to this file. 
+Changes to these files will not be applied unless the corresponding OpenLI service is either reloaded or restarted.
+
+On the provisioner, the configuration containing the currently active intercepts is stored in a separate YAML file. You can choose where this file is located, but it usually makes sense to have it in `/etc/openli/` as well. You will need to make sure that the `intercept-config-file` option in your provisioner config points to this file. We strongly recommend that you use either [the REST API](Intercept-Configuration-REST-API) or the [OpenLI provisioner web interface](https://github.com/OpenLI-NZ/openli-provisioner-web) to make changes to the active intercept configuration, but you can also edit this file manually if you wish. If you edit this file yourself, you will need to either reload or restart the provisioner service to apply any changes -- changes made through the REST API or web interface do NOT require a reload, as they will be applied automatically.
 
 You will also find some example configuration files for each component installed in the `/etc/openli` directory.
 
