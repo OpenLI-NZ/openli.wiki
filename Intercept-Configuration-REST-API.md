@@ -40,25 +40,30 @@ You also make sure that your provisioner certificate has been created with a `CN
 
 New intercept configuration may be added to the running provisioner by using an HTTP POST to send a JSON object describing the new configuration item to the appropriate URL. Depending on the item being configured (intercept vs agency vs core server), some fields in the JSON object may be optional (in which case OpenLI will set a reasonable default value), but others will be mandatory and the request will fail if those fields are missing.
 
-The following tables list the URLs to POST to (replace "host" and "port" with the IP and port number configured for your update socket) and the fields that can appear in the JSON object being POSTed for each of the configuration objects that the REST API supports. More detail on the exact meaning of each of the fields can be found in the [provisioner documentation](https://github.com/wanduow/openli/blob/master/doc/ProvisionerDoc.md). Fields marked as "Key" are used to uniquely identify that object within the configuration system -- this becomes important when you wish to modify or delete the object (see PUT and DELETE sections further below).
+The following tables list the fields that can appear in the JSON object being POSTed for each of the configuration objects that the REST API supports. More detail on the exact meaning of each of the fields can be found in the [provisioner documentation](https://github.com/wanduow/openli/blob/master/doc/ProvisionerDoc.md). Fields marked as "Key" are used to uniquely identify that object within the configuration system -- this becomes important when you wish to modify or delete the object (see PUT and DELETE sections further below).
 
-| Object | URL | Field | Comment |
-|--------|-----|-------|---------|
-| IP intercept | http://host:port/ipintercept | "liid" | Mandatory, Key |
-|              |                              | "authcc" | Mandatory |
-|              |                              | "delivcc" | Mandatory |
-|              |                              | "agencyid" | Mandatory |
-|              |                              | "mediator" | Mandatory |
-|              |                              | "vendmirrorid" | Optional |
-|              |                              | "user" | Mandatory |
-|              |                              | "accesstype" | Optional, defaults to "undefined" |
-|              |                              | "radiusident" | Optional, defaults to no restriction |
-|              |                              | "staticips" | Optional, List |
-|              |                              | "starttime" | Added in v1.0.10, optional, must be a unix timestamp |
-|              |                              | "endtime" | Added in v1.0.10, optional, must be a unix timestamp |
-|              |                              | "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
-|              |                              | "payloadencryption" | Added in v1.1.1, optional, defaults to "none" |
-|              |                              | "encryptionkey" | Added in v1.1.1, mandatory if `payloadencryption` is NOT "none" |
+---
+
+POSTs for **IP intercepts** should be sent to the URL `http://host:port/ipintercept` where "host" and "port" should be replaced with the IP and port number configured for your update socket. The following fields are supported for IP intercepts:
+
+| Field | Comment |
+|-------|---------|
+| "liid" | Mandatory, Key |
+| "authcc" | Mandatory |
+| "delivcc" | Mandatory |
+| "agencyid" | Mandatory |
+| "mediator" | Mandatory |
+| "vendmirrorid" | Optional |
+| "user" | Mandatory |
+| "accesstype" | Optional, defaults to "undefined" |
+| "radiusident" | Optional, defaults to no restriction |
+| "staticips" | Optional, List |
+| "starttime" | Added in v1.0.10, optional, must be a unix timestamp |
+| "endtime" | Added in v1.0.10, optional, must be a unix timestamp |
+| "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
+| "payloadencryption" | Added in v1.1.1, optional, defaults to "none" |
+| "encryptionkey" | Added in v1.1.1, mandatory if `payloadencryption` is NOT "none" |
+| "mobileident" | Added in v1.1.6, only applies with `accesstype` is "mobile", defaults to "msisdn" |
 
 Static IPs are expressed as a list of JSON objects, each containing just two fields: `iprange` and `sessionid`. `iprange` should be expressed as an IP prefix (e.g. 192.168.0.0/16). `sessionid` is the CIN that should be assigned to any intercepted traffic from that IP range.
 
@@ -72,19 +77,24 @@ The `vendmirrorid` must be expressed as a decimal integer (as opposed to the hex
 
 `encryptionkey` must be specified if payload encryption is being used. If the authorizing agency has requested payload encryption for an intercept, then they should also provide you with the desired encryption key. That key should be provided to OpenLI using this field. Note that keys which are shorter than 24 characters will be padded out to 24 characters with null bytes. Keys which are longer than 24 characters will be truncated.
 
-| Object | URL | Field | Comment |
-|--------|-----|-------|---------|
-| VOIP intercept | http://host:port/voipintercept | "liid" | Mandatory, Key |
-|              |                              | "authcc" | Mandatory |
-|              |                              | "delivcc" | Mandatory |
-|              |                              | "agencyid" | Mandatory |
-|              |                              | "mediator" | Mandatory |
-|              |                              | "siptargets" | Mandatory, List |
-|              |                              | "starttime" | Added in v1.0.10, optional, must be a unix timestamp |
-|              |                              | "endtime" | Added in v1.0.10, optional, must be a unix timestamp |
-|              |                              | "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
-|              |                              | "payloadencryption" | Added in v1.1.1, optional, defaults to "none" |
-|              |                              | "encryptionkey" | Added in v1.1.1, mandatory if `payloadencryption` is NOT "none" |
+`mobileident` should be specified if the intercept applies to a mobile data session. This field is used to tell OpenLI if the target identifier (i.e. the `user` field) refers to an MSISDN, IMSI, or IMEI value. If not specified, the identifer is assumed to be a MSISDN.
+
+---
+
+POSTs for **VOIP intercepts** should be sent to the URL `http://host:port/voipintercept` where "host" and "port" should be replaced with the IP and port number configured for your update socket. The following fields are supported for VOIP intercepts:
+| Field | Comment |
+|-------|---------|
+| "liid" | Mandatory, Key |
+| "authcc" | Mandatory |
+| "delivcc" | Mandatory |
+| "agencyid" | Mandatory |
+| "mediator" | Mandatory |
+| "siptargets" | Mandatory, List |
+| "starttime" | Added in v1.0.10, optional, must be a unix timestamp |
+| "endtime" | Added in v1.0.10, optional, must be a unix timestamp |
+| "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
+| "payloadencryption" | Added in v1.1.1, optional, defaults to "none" |
+| "encryptionkey" | Added in v1.1.1, mandatory if `payloadencryption` is NOT "none" |
 
 SIP targets are expressed as a list of JSON objects, each containing just two fields: `username` and `realm`. `realm` is an optional field -- if not included, then the intercept applies to all SIP users with the given username, regardless of their realm.
 
@@ -96,20 +106,24 @@ SIP targets are expressed as a list of JSON objects, each containing just two fi
 
 `encryptionkey` must be specified if payload encryption is being used. If the authorizing agency has requested payload encryption for an intercept, then they should also provide you with the desired encryption key. That key should be provided to OpenLI using this field. Note that keys which are shorter than 24 characters will be padded out to 24 characters with null bytes. Keys which are longer than 24 characters will be truncated.
 
-| Object | URL | Field | Comment |
-|--------|-----|-------|---------|
-| Email intercept | http://host:port/emailintercept | "liid" | Mandatory, Key |
-|              |                              | "authcc" | Mandatory |
-|              |                              | "delivcc" | Mandatory |
-|              |                              | "agencyid" | Mandatory |
-|              |                              | "mediator" | Mandatory |
-|              |                              | "targets" | Mandatory, List |
-|              |                              | "starttime" | optional, must be a unix timestamp |
-|              |                              | "endtime" | optional, must be a unix timestamp |
-|              |                              | "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
-|              |                              | "payloadencryption" | Added in v1.1.1, optional, defaults to "none" |
-|              |                              | "encryptionkey" | Added in v1.1.1, mandatory if `payloadencryption` is NOT "none" |
-|              |                              | "delivercompressed" | Added in v1.1.2, optional, can be either `as-is`, `decompressed`, or `default`, defaults to `default` |
+---
+
+POSTs for **Email intercepts** should be sent to the URL `http://host:port/emailintercept` where "host" and "port" should be replaced with the IP and port number configured for your update socket. The following fields are supported for Email intercepts:
+
+| Field | Comment |
+|-------|---------|
+| "liid" | Mandatory, Key |
+| "authcc" | Mandatory |
+| "delivcc" | Mandatory |
+| "agencyid" | Mandatory |
+| "mediator" | Mandatory |
+| "targets" | Mandatory, List |
+| "starttime" | optional, must be a unix timestamp |
+| "endtime" | optional, must be a unix timestamp |
+| "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
+| "payloadencryption" | Added in v1.1.1, optional, defaults to "none" |
+| "encryptionkey" | Added in v1.1.1, mandatory if `payloadencryption` is NOT "none" |
+| "delivercompressed" | Added in v1.1.2, optional, can be either `as-is`, `decompressed`, or `default`, defaults to `default` |
 
 Email targets are expressed as a list of JSON objects, each containing just the one field: `address`. An `address` is the email address of the intercept target. Multiple email addresses are expressed as additional objects in the list.
 
@@ -125,15 +139,22 @@ Email interception is only available in OpenLI 1.1.0 onwards.
 
 `delivercompressed` defines how compressed email messages and content (i.e. when the IMAP COMPRESS extension is used) should be delivered to the agency that requested the email intercept. If set to `as-is`, the compressed content is delivered in its original compressed form. If set to `decompressed`, the content is decompressed before being placed in a CC record. If set to `default` or not set at all, the approach defined by the `email-defaultdelivercompressed` option is used.
 
-| Object | URL | Field | Comment |
-|--------|-----|-------|---------|
-| Agency | http://host:port/agency | "agencyid" | Mandatory, Key |
-|        |                         | "hi2address" | Mandatory |
-|        |                         | "hi3address" | Mandatory |
-|        |                         | "hi2port" | Mandatory |
-|        |                         | "hi3port" | Mandatory |
-|        |                         | "keepalivefreq" | Optional, defaults to 300 seconds |
-|        |                         | "keepalivewait" | Optional, defaults to 30 seconds |
+---
+
+POSTs for **agencies** should be sent to the URL `http://host:port/agency` where "host" and "port" should be replaced with the IP and port number configured for your update socket. The following fields are supported for agencies:
+
+| Field | Comment |
+|-------|---------|
+| "agencyid" | Mandatory, Key |
+| "hi2address" | Mandatory |
+| "hi3address" | Mandatory |
+| "hi2port" | Mandatory |
+| "hi3port" | Mandatory |
+| "keepalivefreq" | Optional, defaults to 300 seconds |
+| "keepalivewait" | Optional, defaults to 30 seconds |
+
+---
+**Other configuration objects** that are supported by the REST API are described in the table below, including the corresponding URL to POST to when adding a new instance of an object:
 
 | Object | URL | Field | Comment | Added in Version |
 |--------|-----|-------|---------|------------------|
@@ -150,9 +171,6 @@ Email interception is only available in OpenLI 1.1.0 onwards.
 | POP3 Server | http://host:port/pop3server | "ipaddress" | Mandatory | 1.1.0 |
 |               |                               | "port" | Mandatory | |
 | Default RADIUS Username | http://host:port/defaultradius | "username" | Mandatory | |
-
-| Object | URL | Field | Comment | Added in Version |
-|--------|-----|-------|---------|------------------|
 | Default email compression encoding | http://host:port/options | "email-defaultdelivercompressed" | Optional | v1.1.2 |
 
 #### Examples ####
