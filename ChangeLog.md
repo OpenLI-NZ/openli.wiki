@@ -1,3 +1,16 @@
+## Version 1.1.6 -- soon
+  * Fix incorrect encoding of userLocationInformation field.
+  * Add support for IMSI and IMEI as target identifiers for mobile data (IP) intercepts.
+  * Added new parameter for IP intercepts: mobileident -- this is used to indicate whether the user identifier for a mobile data
+    intercept is an MSISDN, IMEI or IMSI.
+  * Add support for including SIP packets in pcapdisk output for VoIP intercepts.
+  * Fix bug where mediators receiving message from a collector via RabbitMQ would be disconnected due to regular consumer timeouts.
+    This in turn should resolve issues where old IRIs or CCs would be periodically retransmitted by a mediator to the LEA.
+  * Fix memory errors when reassembling TCP segments in the collector libtrace threads.
+  * Generate error log messages when a component (either mediator or collector) cannot publish to RabbitMQ due to the connection being
+    blocked.
+
+
 ## Version 1.1.5 -- 2024-05-10
   * Pcap output: fix bug where files were not produced for IP intercepts using a vendor mirror ID.
   * Pcap output: fix bug where changing a running intercept to use the `pcapdisk` agency would not produce any pcap files.
