@@ -1,5 +1,6 @@
 ## Version 1.1.6 -- soon
   * Fix incorrect encoding of userLocationInformation field.
+  * Add support for defining port ranges for SIP and RADIUS servers, rather than having to create a config entry for each individual port number.
   * Add support for IMSI and IMEI as target identifiers for mobile data (IP) intercepts.
   * Added new parameter for IP intercepts: mobileident -- this is used to indicate whether the user identifier for a mobile data
     intercept is an MSISDN, IMEI or IMSI.
