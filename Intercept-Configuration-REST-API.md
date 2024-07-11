@@ -159,19 +159,35 @@ POSTs for **agencies** should be sent to the URL `http://host:port/agency` where
 | Object | URL | Field | Comment | Added in Version |
 |--------|-----|-------|---------|------------------|
 | RADIUS Server | http://host:port/radiusserver | "ipaddress" | Mandatory | |
-|               |                               | "port" | Mandatory | |
+|               |                               | "port" | Optional | |
+|               |                               | "port_lower" | Optional | v1.1.6 |
+|               |                               | "port_upper" | Optional | v1.1.6 |
 | SIP Server | http://host:port/sipserver | "ipaddress" | Mandatory | |
-|               |                               | "port" | Mandatory | |
+|               |                               | "port" | Optional | |
+|               |                               | "port_lower" | Optional | v1.1.6 |
+|               |                               | "port_upper" | Optional | v1.1.6 |
 | GTP Server | http://host:port/gtpserver | "ipaddress" | Mandatory | |
-|               |                               | "port" | Mandatory | |
+|               |                               | "port" | Optional | |
+|               |                               | "port_lower" | Optional | v1.1.6 |
+|               |                               | "port_upper" | Optional | v1.1.6 |
 | SMTP Server | http://host:port/smtpserver | "ipaddress" | Mandatory | 1.1.0 |
-|               |                               | "port" | Mandatory | |
+|               |                               | "port" | Optional | |
+|               |                               | "port_lower" | Optional | v1.1.6 |
+|               |                               | "port_upper" | Optional | v1.1.6 |
 | IMAP Server | http://host:port/imapserver | "ipaddress" | Mandatory | 1.1.0 |
-|               |                               | "port" | Mandatory | |
+|               |                               | "port" | Optional | |
+|               |                               | "port_lower" | Optional | v1.1.6 |
+|               |                               | "port_upper" | Optional | v1.1.6 |
 | POP3 Server | http://host:port/pop3server | "ipaddress" | Mandatory | 1.1.0 |
-|               |                               | "port" | Mandatory | |
+|               |                               | "port" | Optional | |
+|               |                               | "port_lower" | Optional | v1.1.6 |
+|               |                               | "port_upper" | Optional | v1.1.6 |
 | Default RADIUS Username | http://host:port/defaultradius | "username" | Mandatory | |
 | Default email compression encoding | http://host:port/options | "email-defaultdelivercompressed" | Optional | v1.1.2 |
+
+Some core "server" types support the `port_lower` and `port_upper` fields. These fields allow you to express a range of ports where the server is potentially operating, i.e. a `port_lower` of 5050 and a `port_upper` of 5060 would match any traffic for that IP address on any port between 5050 and 5060 inclusive. You can continue to use the `port` field instead for servers that only listen on a single port. It is **strongly** recommended that you specify at least one of the `port`, `port_lower` or `port_upper` fields when adding a new core server to OpenLI.
+
+Note that, prior to version 1.1.6, `port` was a mandatory field for all core server configurations.
 
 #### Examples ####
 The following examples use `curl` to POST JSON objects to an OpenLI configuration REST API listening on `10.100.100.1:9001`. Assumes that we have a running mediator (ID: 6001).
@@ -200,9 +216,9 @@ Adding 192.168.250.100:5060 as a SIP server:
 
         curl -X POST -H "Content-Type: application/json" -d '{"ipaddress": "192.168.250.100", "port": "5060"}' http://10.100.100.1:9001/sipserver
 
-Adding 10.250.100.1:1845 as a RADIUS server:
+Adding 10.250.100.1:1845 and 10.250.100.1:1846 as a RADIUS server:
 
-        curl -X POST -H "Content-Type: application/json" -d '{"ipaddress": "10.250.100.1", "port": "1845"}' http://10.100.100.1:9001/radiusserver
+        curl -X POST -H "Content-Type: application/json" -d '{"ipaddress": "10.250.100.1", "port_lower": "1845", "port_upper": "1846"}' http://10.100.100.1:9001/radiusserver
 
 Adding "customer@myisp.com" as a default RADIUS username:
 
@@ -297,6 +313,7 @@ Requesting the list of core servers (RADIUS, SIP, GTP etc.) and default RADIUS u
 | GTP servers | http://host:port/gtpserver/ |
 | SMTP servers | http://host:port/smtpserver/ |
 | IMAP servers | http://host:port/imapserver/ |
+| POP3 servers | http://host:port/pop3server/ |
 | Default RADIUS usernames | http://host:port/defaultradius/ |
 
 #### Other options
