@@ -49,7 +49,7 @@ rabbitmqctl set_permissions -p "OpenLI-med" "openli.nz" ".*" ".*" ".*"
 
 The last thing you need to do is to provide your OpenLI mediator with the password for the `openli.nz` user. There are two ways you can do this. The first is by adding a configuration option to your mediator config file (e.g. `/etc/openli/mediator-config.yaml`) as shown below:
 ```
-RMQinternalpass: <secretpassword>
+RMQlocalpass: <secretpassword>
 ```
 
 The second is to create a file at `/etc/openli/rmqinternalpass` that contains ONLY the password that the mediator should use for internal RabbitMQ interactions. Make sure that the file is only readable by the user that is going to be running the OpenLI mediator process.
