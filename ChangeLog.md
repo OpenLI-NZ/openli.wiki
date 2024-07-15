@@ -1,4 +1,4 @@
-## Version 1.1.6 -- soon
+## Version 1.1.6 -- 2024-07-15
   * Fix incorrect encoding of userLocationInformation field.
   * Add support for defining port ranges for SIP and RADIUS servers, rather than having to create a config entry for each individual port number.
   * Add support for IMSI and IMEI as target identifiers for mobile data (IP) intercepts.
