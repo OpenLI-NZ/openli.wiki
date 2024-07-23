@@ -1,4 +1,4 @@
-## Version 1.1.7 -- soon
+## Version 1.1.7 -- 2024-07-24
 From now on, we will not be automatically building `.rpm` packages for Fedora. Please contact us if this change is going to be a problem for you.
 
   * Collector: fix file descriptor leak caused by timers in SMS worker threads.
