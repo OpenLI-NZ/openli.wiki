@@ -146,12 +146,15 @@ POSTs for **agencies** should be sent to the URL `http://host:port/agency` where
 | Field | Comment |
 |-------|---------|
 | "agencyid" | Mandatory, Key |
+| "agencycountrycode" | Added in version 1.1.8, optional but highly recommended. | 
 | "hi2address" | Mandatory |
 | "hi3address" | Mandatory |
 | "hi2port" | Mandatory |
 | "hi3port" | Mandatory |
 | "keepalivefreq" | Optional, defaults to 300 seconds |
 | "keepalivewait" | Optional, defaults to 30 seconds |
+
+The `agencycountrycode` should be a 2-letter ISO 3166 code that corresponds to the country where the agency has jurisdiction. Example country codes are `NZ` (New Zealand), `NL` (Netherlands), `DE` (Germany).
 
 ---
 **Other configuration objects** that are supported by the REST API are described in the table below, including the corresponding URL to POST to when adding a new instance of an object:
@@ -194,7 +197,7 @@ The following examples use `curl` to POST JSON objects to an OpenLI configuratio
 
 Adding a LEA called "police", with default keepalive policy:
 
-         curl -X POST -H "Content-Type: application/json" -d '{"agencyid": "police", "hi2address": "192.168.100.1", "hi2port": "12345", "hi3address": "192.168.100.1", "hi3port": "12346"}' http://10.100.100.1:9001/agency
+         curl -X POST -H "Content-Type: application/json" -d '{"agencyid": "police", "hi2address": "192.168.100.1", "hi2port": "12345", "hi3address": "192.168.100.1", "hi3port": "12346", "agencycountrycode": "AU"}' http://10.100.100.1:9001/agency
 
 Adding a standard IP intercept for a target username "roger":
 
