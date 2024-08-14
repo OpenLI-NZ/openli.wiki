@@ -1,3 +1,13 @@
+## Version 1.1.8 -- 2024-08-15
+
+  * Collector: fix crash in sync_voip thread if an invalid SIP packet is encountered.
+  * Collector: add a single zero byte to the list of recognised SIP keep alives.
+  * Collector: fix crash that can occur if an IP is mapped to a RADIUS session more than once.
+  * Add config option to specify the country where an agency has jurisdiction, which allows us to support country-specific requirements for HI1 operations and keep alive messages.
+  * Keep alive messages for NL agencies now conform to the ETSI-IP.nl requirements.
+  * Use `--` instead of `NA` as the auth and delivery country code forkeep alives when we do not know the country code for the receiving agency.
+
+
 ## Version 1.1.7 -- 2024-07-24
 From now on, we will not be automatically building `.rpm` packages for Fedora. Please contact us if this change is going to be a problem for you.
 
