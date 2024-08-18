@@ -23,12 +23,12 @@ Run the following commands:
 **Rocky Linux 8, Alma Linux 8** -- also run the following commands:
 
     dnf config-manager --set-enabled powertools
-    dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+    dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 
 **Rocky Linux 9, Alma Linux 9** -- also run the following commands:
 
     dnf config-manager --set-enabled crb
-    dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
+    dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
 
 
 If you are using a RHEL 9 or a derivative of RHEL 9, you may encounter an error where `nothing provides rabbitmq-server`. To resolve this, run the following commands:
