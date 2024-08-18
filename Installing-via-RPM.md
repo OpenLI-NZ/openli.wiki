@@ -1,4 +1,4 @@
-This page covers instructions that will help with installing OpenLI via the RPMs that we have created for Centos / RHEL / Fedora.
+This page covers instructions that will help with installing OpenLI via the RPMs that we have created for Linux distributions based on Red Hat (i.e. RHEL, Alma Linux and Rocky Linux).
 
 **Note, if you were previously using our Bintray repositories: these are now deprecated and no longer receive uploads of newer package versions. Also, Bintray itself will soon end its service so please switch over the Cloudsmith as soon as you can.**
 
