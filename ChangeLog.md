@@ -1,4 +1,4 @@
-## Version 1.1.9 -- soon
+## Version 1.1.9 -- 2024-10-02
 
   * RADIUS: fix crash that can occur under very rare circumstances due to a dangling user record pointer in an old unmatched request.
   * RADIUS: fix bug where CINs for all RADIUS sessions were zero.
