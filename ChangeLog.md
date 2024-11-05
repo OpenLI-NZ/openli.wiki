@@ -5,7 +5,7 @@
   * Collector: reduce CPU usage in encoder worker threads when they are idle.
   * Collector: improve performance when copying packets to distribute to other worker threads.
   * Voice: fix bug where the RTP stream might not be intercepted if there are multiple intercepts configured for the same target.
-  * Mediator: fix bug where a mediator using RabbitMQ would never receive intercept records from a collector.
+  * Mediator: fix bug where a restarted mediator using RabbitMQ would never receive intercept records from a collector.
   * SIP: fix bug where SIP sessions using TCP keepalives would not be intercepted due to errors in the TCP reassembly code.
   * SIP: fix crash caused by incorrectly freeing a packet that had been claimed by the TCP reassembler.
   * SIP: fix bug where SIP messages that do not begin at the start of the TCP payload would not be intercepted or used to update the call state.
