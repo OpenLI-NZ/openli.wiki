@@ -1,4 +1,4 @@
-## Version 1.1.10 -- soon
+## Version 1.1.10 -- 2024-11-05
   * RADIUS: Accounting Response packets no longer need to be seen by the collector; session state updates are now inferred from Accounting Requests automatically without the need to see the matching Response.
   * Collector: using multiple forwarding threads now actually behaves as expected.
   * Collector: support the use of zero GTP, SMS, or email worker threads. Having no SMS worker threads, in particular, can increase collector performance for operators who do not require SMS interception.
