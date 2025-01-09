@@ -1,3 +1,19 @@
+## Version 1.1.11 -- soon
+  * SIP: fix crash when processing an INVITE where the SDP address is missing but the SDP username is present.
+  * RADIUS: fix memory leak when RADIUS sessions have multiple usable identities.
+  * Collector: add ability to use multiple threads for SIP parsing.
+  * Collector: merged capabilities of SMS threads into the new SIP parsing threads. Standalone SMS interception threads now no longer exist.
+  * Collector: add configuration option to specify a coremap for an individual input.
+  * Collector: improved packet processing thread performance by avoiding fragment offset calculations if the packet is clearly not a fragment.
+  * Collector: improved encoding performance by pre-encoding certain members of the IPAddress structure that are likely to occur frequently.
+  * Collector: improved TCP reassembly performance by replacing regular sorting of TCP segments with an in-order insertion.
+  * SIP: improved SIP parsing performance by avoiding CSeq extraction from responses when there are no relevant unresponded requests.
+  * Collector: improved TCP reassembly performance by automatically skipping ACKs without data.
+  * Collector: fix deadlock on exit problems caused when threads exited in a bad order.
+  * SIP: fix crashes when a TCP stream had to be reset due to packet loss.
+  * Collector: improved packet processing performance by skipping the static IP intercept code path for IP packets in situations where there
+    were no static IP intercepts configured.
+
 ## Version 1.1.10 -- 2024-11-05
   * RADIUS: Accounting Response packets no longer need to be seen by the collector; session state updates are now inferred from Accounting Requests automatically without the need to see the matching Response.
   * Collector: using multiple forwarding threads now actually behaves as expected.
