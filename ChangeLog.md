@@ -1,5 +1,6 @@
 ## Version 1.1.11 -- soon
   * SIP: fix crash when processing an INVITE where the SDP address is missing but the SDP username is present.
+  * SIP: add ability to extract target usernames from `tel:` URIs.
   * RADIUS: fix memory leak when RADIUS sessions have multiple usable identities.
   * Collector: add ability to use multiple threads for SIP parsing.
   * Collector: merged capabilities of SMS threads into the new SIP parsing threads. Standalone SMS interception threads now no longer exist.
