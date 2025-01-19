@@ -1,4 +1,4 @@
-## Version 1.1.11 -- soon
+## Version 1.1.11 -- 2024-01-19
   * SIP: fix crash when processing an INVITE where the SDP address is missing but the SDP username is present.
   * SIP: add ability to extract target usernames from `tel:` URIs.
   * RADIUS: fix memory leak when RADIUS sessions have multiple usable identities.
