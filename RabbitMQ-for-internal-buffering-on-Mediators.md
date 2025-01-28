@@ -32,6 +32,9 @@ Start the RabbitMQ service:
 service rabbitmq-server restart
 ```
 
+**NOTE: it is VERY important that you name your vhost and user exactly as described in these instructions.**
+Using other names will cause your OpenLI mediator to fail to authenticate with RabbitMQ.
+
 Next, create the `OpenLI-med` vhost on your RabbitMQ server:
 ```
 rabbitmqctl add_vhost "OpenLI-med"
@@ -41,6 +44,9 @@ Create the `openli.nz` user and assign them a password:
 ```
 rabbitmqctl add_user "openli.nz" "<secretpassword>"
 ```
+
+**NOTE: due to a bug in the RabbitMQ C libraries, your password must not contain the `$` character.**
+I'd also recommend avoiding other characters that have a "special" meaning in regular expressions (`^`, `?`, `*`, `+`, `[`, `]`, etc).
 
 Give the new user permissions to interact with the `OpenLI-med` vhost:
 ```
