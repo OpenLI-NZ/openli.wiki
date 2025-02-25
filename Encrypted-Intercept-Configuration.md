@@ -1,6 +1,8 @@
 In some deployments, it may be required or preferable that the intercept
 configuration is stored in an encrypted format.
 
+**The ability to read and write encrypted intercept configuration was added in OpenLI version 1.1.12.**
+
 To enable this capability in OpenLI, you will need to complete the following
 steps:
 
