@@ -1,3 +1,14 @@
+## Version 1.1.12 -- soon
+  * Mediator: fixed the bad optimization that was causing CC records to be delivered over HI3 in bursts, rather than streamed as they arrived.
+  * Collector: fixed a similar issue where intercept records were published to the mediator in bursts.
+  * Collector: add support for receiving intercepted traffic via the X2 and X3 interfaces defined in ETSI 103 221-2 -- we currently only support the SIP and RTP PDU types, but more will be supported in future releases.
+  * Collector: improve handling of situations where a libtrace input encounters a fatal error.
+  * SIP: fix bug where RTP streams would not be intercepted if both the source and destination IP address were the same.
+  * Provisioner: add the ability to encrypt the running intercept configuration file.
+  * Mediator: add rabbitmq-server as a dependency to the provided mediator systemd file.
+  * Collector: fix issue where connections to a mediator are immediately terminated if inter-component connections were configured to use TLS.
+  * Collector: fix (very rare) assertion failure that could trigger if a SIP message is fragmented at the IP layer.
+
 ## Version 1.1.11 -- 2024-01-19
   * SIP: fix crash when processing an INVITE where the SDP address is missing but the SDP username is present.
   * SIP: add ability to extract target usernames from `tel:` URIs.
