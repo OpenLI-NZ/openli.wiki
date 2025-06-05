@@ -1,3 +1,11 @@
+## Version 1.1.13 -- coming soon
+  * REST API: added new endpoints for `collectors/` and `mediators/` to provide basic details on existing collectors and mediators and
+    when they were last active.
+  * X2/X3: a single intercept can now have multiple XIDs configured for it.
+  * Provisioner: fix bug where encrypt-intercept-config option was ignored if the provisioner was run with the -K option set.
+  * Provisioner: fix issue where bad encryption configuration would cause changes to the intercept configuration made via the REST API to not persist.
+
+
 ## Version 1.1.12 -- 2025-05-05
   * Mediator: fixed the bad optimization that was causing CC records to be delivered over HI3 in bursts, rather than streamed as they arrived.
   * Collector: fixed a similar issue where intercept records were published to the mediator in bursts.
