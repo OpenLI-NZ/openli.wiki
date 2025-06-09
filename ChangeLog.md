@@ -1,4 +1,4 @@
-## Version 1.1.13 -- coming soon
+## Version 1.1.13 -- 2025-06-09
   * REST API: added new endpoints for `collectors/` and `mediators/` to provide basic details on existing collectors and mediators and
     when they were last active.
   * X2/X3: a single intercept can now have multiple XIDs configured for it.
