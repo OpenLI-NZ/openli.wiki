@@ -95,9 +95,9 @@ POSTs for **VOIP intercepts** should be sent to the URL `http://host:port/voipin
 | "outputhandovers" | Added in v1.1.0, optional, must be {0, 1, or 2} |
 | "payloadencryption" | Added in v1.1.1, optional, defaults to "none" |
 | "encryptionkey" | Added in v1.1.1, mandatory if `payloadencryption` is NOT "none" |
-| "xid" | Added in v1.1.12, optional |
+| "xids" | Added in v1.1.12, optional, list (from v1.1.13) |
 
-SIP targets are expressed as a list of JSON objects, each containing just two fields: `username` and `realm`. `realm` is an optional field -- if not included, then the intercept applies to all SIP users with the given username, regardless of their realm. There must be at least one valid entry in this list, unless the `xid` field is set -- in that case, the `siptargets` may be an empty list instead.
+SIP targets are expressed as a list of JSON objects, each containing just two fields: `username` and `realm`. `realm` is an optional field -- if not included, then the intercept applies to all SIP users with the given username, regardless of their realm. There must be at least one valid entry in this list, unless the `xids` field is set -- in that case, the `siptargets` may be an empty list instead.
 
 `starttime` and `endtime`, if specified, will only intercept packets between the time boundaries given by these fields. By default, each is set to `0` -- an `endtime` of `0` means that the intercept will continue forever.
 
@@ -107,7 +107,7 @@ SIP targets are expressed as a list of JSON objects, each containing just two fi
 
 `encryptionkey` must be specified if payload encryption is being used. If the authorizing agency has requested payload encryption for an intercept, then they should also provide you with the desired encryption key. That key should be provided to OpenLI using this field. Note that keys which are shorter than 24 characters will be padded out to 24 characters with null bytes. Keys which are longer than 24 characters will be truncated.
 
-`xid` may be used to associate a XID (as defined in ETSI 103 221-1) with this intercept. Any X2/X3 PDUs that are received via an X2/X3 ingestion input on a collector will be treated as belonging to this particular intercept.
+`xids` may be used to associate a list of XIDs (as defined in ETSI 103 221-1) with this intercept. Any X2/X3 PDUs that are received via an X2/X3 ingestion input on a collector that match one of the XIDs in the list will be treated as belonging to this particular intercept.
 
 ---
 
