@@ -156,8 +156,24 @@ POSTs for **agencies** should be sent to the URL `http://host:port/agency` where
 | "hi3port" | Mandatory |
 | "keepalivefreq" | Optional, defaults to 300 seconds |
 | "keepalivewait" | Optional, defaults to 30 seconds |
+| "connectretrywait" | Added in version 1.1.14, optional, defaults to 10 seconds |
+| "integrity" | Added in version 1.1.14, optional, nested object (see below) |
 
 The `agencycountrycode` should be a 2-letter ISO 3166 code that corresponds to the country where the agency has jurisdiction. Example country codes are `NZ` (New Zealand), `NL` (Netherlands), `DE` (Germany).
+
+If Integrity Check records are required, the configuration parameters for these records can be set by specifying fields inside the `integrity` object mentioned in the table above.
+
+| Field | Comment |
+|-------|---------|
+| "enabled" | Boolean, if true then integrity checks will be produced for all intercepts destined to this agency. Defaults to false. |
+| "hashmethod" | Algorithm to use when generating message digests from data PDUs (`sha-1`, `sha-256`, `sha-384`, `sha-512`) |
+| "signedhashmethod" | Algorithm to use when generating signatures from message digests (`sha-1`, `sha-256`, `sha-384`, `sha-512`) |
+| "hashtimeout" | Maximum time that can elapse before producing a hashed message digest, in seconds. Defaults to 1 second. |
+| "datapducount" | Maximum number of IRIs or CCs that can be sent between hashed message digests. Defaults to 1000 |
+| "signtimeout" | Maximum time that can elapse before producing a digest signature. Defaults to 300 seconds. |
+| "hashpducount" | Maximum number of hashed messages digests that can be sent between digest signatures. Defaults to 15. |
+
+`sha-256` is the default algorithm for generating message digests and signatures.
 
 ---
 **Other configuration objects** that are supported by the REST API are described in the table below, including the corresponding URL to POST to when adding a new instance of an object:
@@ -198,9 +214,13 @@ Note that, prior to version 1.1.6, `port` was a mandatory field for all core ser
 #### Examples ####
 The following examples use `curl` to POST JSON objects to an OpenLI configuration REST API listening on `10.100.100.1:9001`. Assumes that we have a running mediator (ID: 6001).
 
-Adding a LEA called "police", with default keepalive policy:
+Adding a LEA called "police", with default keepalive policy and no integrity checks:
 
          curl -X POST -H "Content-Type: application/json" -d '{"agencyid": "police", "hi2address": "192.168.100.1", "hi2port": "12345", "hi3address": "192.168.100.1", "hi3port": "12346", "agencycountrycode": "AU"}' http://10.100.100.1:9001/agency
+
+Adding a second LEA called "intel", with a specific keepalive policy and with integrity checks enabled:
+
+         curl -X POST -H "Content-Type: application/json" -d '{"agencyid": "intel", "hi2address": "10.2.18.1", "hi2port": "22222", "hi3address": "10.2.18.1", "hi3port": "22223", "agencycountrycode": "AT", "keepalivefreq": 60, "keepalivewait": 20, "connectretrytimeout": 30, "integrity": { "enabled": true, "hashmethod": "sha-256", "signedhashmethod": "sha-256", "hashtimeout": 10, "datapducount": 1000, "signtimeout": 60, "hashpducount": 25 } }' http://10.100.100.1:9001/agency
 
 Adding a standard IP intercept for a target username "roger":
 
