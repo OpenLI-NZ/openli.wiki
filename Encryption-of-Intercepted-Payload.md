@@ -1,6 +1,6 @@
 In some jurisdictions, the agencies may mandate that the CC and IRI content for an intercept must be encrypted as per the specifications in Annex G of the ETSI TS 102 232-1 standard.
 
-### Encryption support in OpenLI 1.1.14 onwards
+### Encryption support in OpenLI 1.1.15 onwards
 
 Encryption capabilities in OpenLI have been moved from the collectors to the mediators, but configuration of payload encryption is still handled through the OpenLI provisioner.
 
@@ -21,7 +21,7 @@ The supported payload encryption methods are:
 
 More encryption methods may be added upon request.
 
-### Encryption support in OpenLI 1.1.1 through to OpenLI 1.1.13
+### Encryption support in OpenLI 1.1.1 through to OpenLI 1.1.14
 
 Collectors are able to perform this encryption for all supported intercept types. To enable this capability, two additional configuration options must be provided when adding the intercept to the provisioner:
 
