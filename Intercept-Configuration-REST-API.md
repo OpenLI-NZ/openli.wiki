@@ -156,10 +156,10 @@ POSTs for **agencies** should be sent to the URL `http://host:port/agency` where
 | "hi3port" | Mandatory |
 | "keepalivefreq" | Optional, defaults to 300 seconds |
 | "keepalivewait" | Optional, defaults to 30 seconds |
-| "connectretrywait" | Added in version 1.1.14, optional, defaults to 10 seconds |
-| "payloadencryption" | Added in v1.1.14, optional, defaults to "none" |
-| "encryptionkey" | Added in v1.1.14, mandatory if `payloadencryption` is NOT "none" |
-| "integrity" | Added in version 1.1.14, optional, nested object (see below) |
+| "connectretrywait" | Added in version 1.1.15, optional, defaults to 10 seconds |
+| "payloadencryption" | Added in v1.1.15, optional, defaults to "none" |
+| "encryptionkey" | Added in v1.1.15, mandatory if `payloadencryption` is NOT "none" |
+| "integrity" | Added in version 1.1.15, optional, nested object (see below) |
 
 The `agencycountrycode` should be a 2-letter ISO 3166 code that corresponds to the country where the agency has jurisdiction. Example country codes are `NZ` (New Zealand), `NL` (Netherlands), `DE` (Germany).
 
