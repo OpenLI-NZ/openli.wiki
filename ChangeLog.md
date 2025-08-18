@@ -1,3 +1,7 @@
+## Version 1.1.14 -- 2025-08-18
+  * Minor internal code changes to support building packages for Debian trixie.
+  * No new features or bug fixes in this release.
+
 ## Version 1.1.13 -- 2025-06-09
   * REST API: added new endpoints for `collectors/` and `mediators/` to provide basic details on existing collectors and mediators and
     when they were last active.
