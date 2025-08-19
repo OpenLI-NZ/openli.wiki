@@ -157,11 +157,16 @@ POSTs for **agencies** should be sent to the URL `http://host:port/agency` where
 | "keepalivefreq" | Optional, defaults to 300 seconds |
 | "keepalivewait" | Optional, defaults to 30 seconds |
 | "connectretrywait" | Added in version 1.1.15, optional, defaults to 10 seconds |
+| "resendwindow" | Added in version 1.1.15, optional, defaults to 0 KB (i.e. no retransmission) |
 | "payloadencryption" | Added in v1.1.15, optional, defaults to "none" |
 | "encryptionkey" | Added in v1.1.15, mandatory if `payloadencryption` is NOT "none" |
 | "integrity" | Added in version 1.1.15, optional, nested object (see below) |
 
 The `agencycountrycode` should be a 2-letter ISO 3166 code that corresponds to the country where the agency has jurisdiction. Example country codes are `NZ` (New Zealand), `NL` (Netherlands), `DE` (Germany).
+
+`resendwindow`, if specified, determines how much buffered ETSI record data should be re-sent to the agency if a handover fails and then subsequently reconnects. This may be requested by the agency to minimize the likelihood of records being lost during a disconnection event, at the cost of the agency having to cope with potentially receiving some duplicate records.
+
+By default, OpenLI does not retransmit any records on handover reconnection -- i.e. it applies the third option for determining whether data has been successfully sent as described in ETSI TS 102 232-1; _"Data is considered to be successfully sent as soon as it is passed to an open TCP socket."_ Setting the `resendwindow` to a non-zero value is the equivalent of choosing option 2 instead; _"Data is considered to be successfully sent once a further N kB of data has passed through the TCP socket (where N is the size of the TCP send buffer)"._ In that case, the value of the `resendwindow` option is treated as the value for _N_.
 
 `payloadencryption`, if specified, defines which encryption method should be used to encrypt the CC and IRI contents for all intercepts forwarded to this agency. By default, no encryption is performed (i.e., the option is set to `none`). Do not enable encryption unless specifically asked to by the requesting agency -- they will also provide the encryption key that you should use. Currently, OpenLI only supports the `aes-192-cbc` encryption method but other methods may be implemented in the future if required by agencies. Note that any payload encryption configuration specified at the intercept level will override any configuration that has been set at the agency level.
 
