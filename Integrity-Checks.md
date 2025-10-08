@@ -58,6 +58,33 @@ If not specified in the agency configuration, the following default values apply
 
 ```
 
+## Keys and Signing
+
+While the OpenLI mediator(s) are responsible for calculating the hash digests that are included in Integrity Check messages, the provisioner is responsible for the signing of the signed digest hashes. Whenever a signed digest hash is required, a mediator will send an "Integrity Check Signing Request" to the provisioner. The provisioner will then sign the digest hash that is provided in the request and send the corresponding signature back to the mediator. The mediator then encodes the signature into the appropriate ETSI PDU and sends it to the LEA via the correct handover.
+
+The main advantage of this approach is that the private key for signing digest hashes only needs to be stored in one place (i.e. on the provisioner), rather than having to be distributed to (potentially) multiple mediators.
+
+### Key generation
+
+The following commands will generate a suitable public-private key pair for signing Integrity Check digests:
+
+```
+sudo openssl ecparam -name prime256v1 -genkey -noout -out /etc/openli/integrity-key.pem
+sudo openssl ec -in /etc/openli/integritykey.pem -pubout -out /etc/openli/integrity-public.pem
+sudo chown openli:openli /etc/openli/integrity-key.pem /etc/openli/integrity-public.pem
+sudo chmod 600 /etc/openli/integrity-key.pem /etc/openli/integrity-public.pem
+```
+
+_Note: if you've installed OpenLI via Debian package, this key pair will have already been created and placed in /etc/openli/_
+
+To tell the provisioner the location of the private key, add the following configuration option to your provisioner config:
+
+```
+integrity-signing-private-key: /etc/openli/integrity-key.pem
+```
+
+You will need to provide the public key to any agencies that want to validate your Integrity Check signature records. The method of sharing that key is something you should negotiate with the agency directly.
+
 ## References
 
 For more information on integrity checks in the ETSI standards, please refer to Annex J of ETSI TS 102 232-1.
