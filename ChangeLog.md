@@ -1,4 +1,4 @@
-## Version 1.1.15 -- soon
+## Version 1.1.15 -- 2025-10-13
   * Collector: fix buffer overflow bug in the GTP information element parsing code.
   * Collector: fix crash if the RabbitMQ server is restarted while the collector is running.
   * Mediator: enable RabbitMQ publisher confirms and some local buffering to reduce the possibility of ETSI records being lost if RabbitMQ is restarted during an active intercept.
