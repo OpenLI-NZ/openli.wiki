@@ -1,3 +1,13 @@
+## Version 1.1.16 -- coming soon
+  * Collector: add new method for ingesting traffic that has been encapsulated in a UDP datagram by a vendor interception function.
+  * Provisioner: add support for encryption keys and LIIDs that contain non-ASCII binary octets.
+  * Collector: fixed bug where all CCs were being delivered to the first sequence tracking thread.
+  * REST API: fixed bug where encryption key format requirements were being enforced even when payload encryption was disabled.
+  * Collector: fixed bug where IRIs would be unexpectedly discarded by the forwarding thread when a static IP intercept was removed and re-added without modifying the session ID.
+  * REST API: fixed bug where intercepts added without explicit payload encryption settings were not inheriting the encryption settings from the configured agency.
+  * Mediator: fixed crash when an integrity check timer fires for an intercept that is no longer active.
+  * Mediator: HI1 Operations messages are now encrypted if the corresponding intercept requires payload encryption.
+
 ## Version 1.1.15 -- 2025-10-13
   * Collector: fix buffer overflow bug in the GTP information element parsing code.
   * Collector: fix crash if the RabbitMQ server is restarted while the collector is running.
