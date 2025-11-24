@@ -14,7 +14,7 @@ At present, OpenLI is capable of ingesting mirrored traffic using one of the fol
  * ETSI TS 103 221-2, also known as X2 / X3
  * Nokia LI Mirroring
  * Juniper 'jmirror' encapsulation
- * Cisco intercept encapsulation (CCCID)
+ * Cisco intercept encapsulation (CCCID), sometimes referred to as PacketCable
  * Juniper FlowTapLite (requires OpenLI 1.1.16 or later)
 
 ## Configuration
