@@ -90,7 +90,7 @@ In summary, remember that you need 3 separate pieces of configuration for an X2 
 
 UDP Sinks are only available in OpenLI 1.1.16 or later; you will need to use Vendor Mirror IDs if you are running an earlier version of OpenLI.
 
-The following interfaces can be ingested using a UDP Sink: **Nokia, Jmirror, Cisco, and FlowTapLite**.
+The following interfaces can be ingested using a UDP Sink: **Nokia, Jmirror, Cisco PacketCable, and FlowTapLite**.
 
 More to come...
 
@@ -98,7 +98,38 @@ More to come...
 
 The Vendor Mirror ID approach is the "old" way of telling OpenLI how to intercept encapsulated mirrored traffic. It is entirely superseded by the UDP Sink method, and we strongly recommend using that approach instead for new OpenLI deployments.
 
-The following interfaces can be ingested using a Vendor Mirror ID: **Nokia, Jmirror, and Cisco**.
+The following interfaces can be ingested using a Vendor Mirror ID: **Nokia, Jmirror, and Cisco PacketCable**.
 
+When an intercept is configured on one of the aforementioned devices using their native LI capabilities, two key properties are required. The first property is an **intercept ID number**, which is roughly equivalent to an LIID but must be a number (i.e. not a string or a sequence of binary octets). The second property is the **destination** for the intercepted traffic that will be sent over encapsulated UDP (i.e. an IP address and a port number). Ideally, the destination would be a host that is running an OpenLI collector but that is not a strict requirement -- you could, for instance, use another machine as the destination and mirror the intercepted traffic from there to your OpenLI collector.
 
-More to come...
+Most importantly, the mirrored traffic needs to end up as visible on one of the interfaces that your OpenLI collector is capturing traffic on, as defined in the `inputs` section of the collector configuration.
+
+Then you must tell the OpenLI collector the IP address and port number of the original intercept **destination**. For Nokia mirroring, you would add the destination under the `alumirrors` section of your OpenLI collector configuration, as shown in the example below:
+
+```
+alumirrors:
+  - ip: 10.0.200.1
+    port: 7777
+```
+
+For Jmirror, the name of the configuration option changes from `alumirrors` to `jmirrors`. For Cisco PacketCable, the option name should be set to `ciscomirrors`. Note that you can have multiple mirror types in the same configuration file if necessary, as well as multiple IP/port pairs in a single section.
+
+Once you add this configuration to your OpenLI collector, any UDP traffic received by the collector on an input interface that is destined for an IP/port pair defined as a mirror will be treated as though it was encapsulated mirror traffic from the corresponding vendor interface. 
+
+The last step is to include the **intercept ID number** that you used to create the intercept on your vendor equipment in the IP intercept configuration that you provide to OpenLI, so that OpenLI can associate any encapsulated mirrored traffic that is tagged with that particular intercept ID number with the correct ETSI intercept. This can be done by adding a `vendmirrorid` field to your IP intercept configuration, as below:
+
+``` 
+- liid: vendmirrorexample
+  authcountrycode: NZ
+  deliverycountrycode: NZ
+  agencyid: police
+  mediator: 16002
+  starttime: 1753966800
+  endtime: 1754571600
+  payloadencryption: none
+  user: bob
+  accesstype: adsl
+  vendmirrorid: 2500              # The intercept ID number from when you created the intercept on your vendor device
+``` 
+
+Only IP intercepts support the use of vendor mirror IDs.
