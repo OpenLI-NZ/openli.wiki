@@ -7,6 +7,9 @@
   * REST API: fixed bug where intercepts added without explicit payload encryption settings were not inheriting the encryption settings from the configured agency.
   * Mediator: fixed crash when an integrity check timer fires for an intercept that is no longer active.
   * Mediator: HI1 Operations messages are now encrypted if the corresponding intercept requires payload encryption.
+  * SIP: fixed bug where calls would not be intercepted if the INVITE is retransmitted due to a lack of response from the recipient.
+  * SIP: improved performance of worker threads by preventing REGISTER and OPTIONS responses from being subject to redirection to other workers.
+  * SIP: fixed memory leak if the parser is unable to extract a valid username from a REGISTER or INVITE message.
 
 ## Version 1.1.15 -- 2025-10-13
   * Collector: fix buffer overflow bug in the GTP information element parsing code.
