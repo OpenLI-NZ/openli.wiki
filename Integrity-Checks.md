@@ -70,7 +70,7 @@ The following commands will generate a suitable public-private key pair for sign
 
 ```
 sudo openssl ecparam -name prime256v1 -genkey -noout -out /etc/openli/integrity-key.pem
-sudo openssl ec -in /etc/openli/integritykey.pem -pubout -out /etc/openli/integrity-public.pem
+sudo openssl ec -in /etc/openli/integrity-key.pem -pubout -out /etc/openli/integrity-public.pem
 sudo chown openli:openli /etc/openli/integrity-key.pem /etc/openli/integrity-public.pem
 sudo chmod 600 /etc/openli/integrity-key.pem /etc/openli/integrity-public.pem
 ```
