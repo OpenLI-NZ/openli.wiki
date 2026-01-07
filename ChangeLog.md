@@ -10,6 +10,7 @@
   * SIP: fixed bug where calls would not be intercepted if the INVITE is retransmitted due to a lack of response from the recipient.
   * SIP: improved performance of worker threads by preventing REGISTER and OPTIONS responses from being subject to redirection to other workers.
   * SIP: fixed memory leak if the parser is unable to extract a valid username from a REGISTER or INVITE message.
+  * Collector: improved packet processing performance by adding fast path for bypassing the full coreserver check logic if neither the source nor destination IP match any known coreserver.
 
 ## Version 1.1.15 -- 2025-10-13
   * Collector: fix buffer overflow bug in the GTP information element parsing code.
