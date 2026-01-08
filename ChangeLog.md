@@ -1,4 +1,7 @@
 ## Version 1.1.16 -- coming soon
+
+**Note:** we strongly recommend upgrading the libtrace on your OpenLI collectors to 4.0.29 if you are capturing directly from a Linux interface (i.e. via the `ring:` capture format), as there are significant capture performance improvements introduced in this version that will improve the throughput that can be handled by your OpenLI collectors before encountering packet loss.
+
   * Collector: add new method for ingesting traffic that has been encapsulated in a UDP datagram by a vendor interception function.
   * Provisioner: add support for encryption keys and LIIDs that contain non-ASCII binary octets.
   * Collector: fixed bug where all CCs were being delivered to the first sequence tracking thread.
