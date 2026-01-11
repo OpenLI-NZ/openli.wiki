@@ -1,4 +1,4 @@
-## Version 1.1.16 -- coming soon
+## Version 1.1.16 -- 2026-01-12
 
 **Note:** we strongly recommend upgrading the libtrace on your OpenLI collectors to 4.0.29 if you are capturing directly from a Linux interface (i.e. via the `ring:` capture format), as there are significant capture performance improvements introduced in this version that will improve the throughput that can be handled by your OpenLI collectors before encountering packet loss.
 
