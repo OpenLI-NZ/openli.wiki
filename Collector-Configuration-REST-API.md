@@ -31,13 +31,15 @@ The collector object contains the following fields:
 * `x2x3listeners` -- the set of X2/X3 ingestion sockets that have been configured on the collector, including ones that have been disabled.
 * `udpsinks` -- the set of UDP Sink sockets that have been configured on the collector, including ones that have been disabled
 
+---
+
 ```
-PUT collectors
+PUT collectors/
 ```
 
 Use this method to change individual settings in the configuration for a collector.
 
-The object that you upload in the request body must take the following format:
+The object included in the request body must take the following format:
 ```
 { "name": <UUID>, "configuration": { <KEY>: <NEW VALUE> } }
 ```
@@ -45,12 +47,35 @@ The object that you upload in the request body must take the following format:
 `<UUID>` must match the UUID of an existing collector whose configuration you want to modify.
 `<KEY>` must be one of the following:
 
-| key | supported version | notes |
-| --- | ----------------- | ----- |
-| `sipallowfromident` | 1.1.17 | If true, the "From:" field in SIP INVITEs may be used as the identity of the caller |
-| `sipignoresdpo` | 1.1.17 | If true, do not use the `o=` fields in SDP to determine if two Call-Ids are legs from the same call |
-| `sipdebugfile` | 1.1.17 | The directory on disk to write pcaps that contain abnormal SIP traffic to assist with debugging |
-| `sipdisableredirect` | 1.1.17 | If true, SIP worker threads will not send copies of packets that cannot be matched to an existing call with other worker threads |
+| key | value type | supported version | notes |
+| --- | ---------- | ----------------- | ----- |
+| `sipallowfromident` | boolean | 1.1.17 | If true, the "From:" field in SIP INVITEs may be used as the identity of the caller |
+| `sipignoresdpo` | boolean | 1.1.17 | If true, do not use the `o=` fields in SDP to determine if two Call-Ids are legs from the same call |
+| `sipdebugfile` | string | 1.1.17 | The directory on disk to write pcaps that contain abnormal SIP traffic to assist with debugging |
+| `sipdisableredirect` | boolean | 1.1.17 | If true, SIP worker threads will not send copies of packets that cannot be matched to an existing call with other worker threads |
 
 Note: support for more configuration options will be added to future versions of OpenLI.
- * `<
+
+---
+
+```
+POST x2x3listener/
+```
+
+This method can be used to add a new X2X3 listening socket on to an active collector. Note that new X2X3 sockets that are configured for a collector that is not currently active will not be applied, even if the collector becomes active later on.
+
+The object included in the request body should take the following format, where `<uuid>` must be the UUID of the collector that you want to add the X2X3 listener to:
+
+```
+{ "uuid": <uuid>, "ipaddress": <listen address>, "port": <listen port> }
+```
+
+---
+
+```
+DELETE x2x3listener/<uuid>,<ipaddress>,<port>
+```
+
+This method may be used to remove an X2X3 listening socket from an active collector. Note that any removals that are attempted for a collector that is not currently active will not be applied, even if the collector becomes active later on.
+
+You must include the UUID of the collector, as well as the IP address and port of the particular socket you wish to disable, in the URL path that you send your `DELETE` request to. The parameters must be provided in the correct order, and must be separated by comma (`,`) characters.
