@@ -1,0 +1,56 @@
+This page documents the REST-like API that can be used to view or modify the configuration for your OpenLI collectors.
+
+This API is in addition to the [intercept configuration REST API)(https://github.com/OpenLI-NZ/openli/wiki/Intercept-Configuration-REST-API), which you can use to manage the active intercepts for your OpenLI instance.
+
+It is possible to configure the REST API to require user authentication via either Digest-Auth or an API key. See [the REST API authentication wiki page](https://github.com/wanduow/openli/wiki/Authenticated-REST-API) for more details on how to enable this feature.
+
+### The REST API service
+
+By default, the OpenLI provisioner will listen on TCP port 8992 on all interfaces for requests against the REST APIs. You can change this by setting the `updateaddr` and `updateport` configuration options in the provisioner configuration file. See [the Provisioner documentation](https://github.com/wanduow/openli/blob/master/doc/ProvisionerDoc.md) for more details.
+
+The service itself is implemented using [libmicrohttpd](https://www.gnu.org/software/libmicrohttpd/).
+
+Collector configuration is stored in a file on disk on the collector itself. This file is updated after each REST API call has completed. Manual edits to this file will not take effect unless the collector is restarted (or receives a SIGHUP).
+
+Security and access control for the REST API socket is the responsibility of the OpenLI user. While OpenLI includes support for user authentication using either Digest-Auth or an API key, we strongly recommend the use of additional access controls to prevent unwanted hosts from making connections to the REST API socket.
+
+### Supported requests
+
+```
+GET collectors[/collector-uuid]
+```
+
+Use this method to fetch the current configuration for any collectors that the OpenLI provisioner is aware of. You may get just the configuration for a specific collector by including its UUID in the request path, otherwise all collectors will be returned in the response.
+
+The collector object contains the following fields:
+* `name` -- the UUID for the collector
+* `ipaddress` -- the IP address of the collector (from the provisioner's perspective)
+* `configuration` -- A JSON object containing the current collector configuration
+* `firstseen` -- the Unix timestamp when the collector first connected to the provisioner
+* `lastseen` -- the Unix timestamp when the collector last reported to the provisioner
+* `x2x3listeners` -- the set of X2/X3 ingestion sockets that have been configured on the collector, including ones that have been disabled.
+* `udpsinks` -- the set of UDP Sink sockets that have been configured on the collector, including ones that have been disabled
+
+```
+PUT collectors
+```
+
+Use this method to change individual settings in the configuration for a collector.
+
+The object that you upload in the request body must take the following format:
+```
+{ "name": <UUID>, "configuration": { <KEY>: <NEW VALUE> } }
+```
+
+`<UUID>` must match the UUID of an existing collector whose configuration you want to modify.
+`<KEY>` must be one of the following:
+
+| key | supported version | notes |
+| --- | ----------------- | ----- |
+| `sipallowfromident` | 1.1.17 | If true, the "From:" field in SIP INVITEs may be used as the identity of the caller |
+| `sipignoresdpo` | 1.1.17 | If true, do not use the `o=` fields in SDP to determine if two Call-Ids are legs from the same call |
+| `sipdebugfile` | 1.1.17 | The directory on disk to write pcaps that contain abnormal SIP traffic to assist with debugging |
+| `sipdisableredirect` | 1.1.17 | If true, SIP worker threads will not send copies of packets that cannot be matched to an existing call with other worker threads |
+
+Note: support for more configuration options will be added to future versions of OpenLI.
+ * `<
