@@ -159,8 +159,6 @@ POSTs for **agencies** should be sent to the URL `http://host:port/agency` where
 | "connectretrywait" | Added in version 1.1.15, optional, defaults to 10 seconds |
 | "resendwindow" | Added in version 1.1.15, optional, defaults to 0 KB (i.e. no retransmission) |
 | "timestampformat" | Added in version 1.1.15, optional, defaults to "microseconds" |
-| "payloadencryption" | Added in v1.1.15, optional, defaults to "none" |
-| "encryptionkey" | Added in v1.1.15, mandatory if `payloadencryption` is NOT "none" |
 | "integrity" | Added in version 1.1.15, optional, nested object (see below) |
 
 The `agencycountrycode` should be a 2-letter ISO 3166 code that corresponds to the country where the agency has jurisdiction. Example country codes are `NZ` (New Zealand), `NL` (Netherlands), `DE` (Germany).
@@ -170,10 +168,6 @@ The `agencycountrycode` should be a 2-letter ISO 3166 code that corresponds to t
 By default, OpenLI does not retransmit any records on handover reconnection -- i.e. it applies the third option for determining whether data has been successfully sent as described in ETSI TS 102 232-1; _"Data is considered to be successfully sent as soon as it is passed to an open TCP socket."_ Setting the `resendwindow` to a non-zero value is the equivalent of choosing option 2 instead; _"Data is considered to be successfully sent once a further N kB of data has passed through the TCP socket (where N is the size of the TCP send buffer)"._ In that case, the value of the `resendwindow` option is treated as the value for _N_.
 
 `timestampformat` defines which of the two possible timestamp fields will be included in ETSI records sent to this agency by OpenLI. The two options are "microseconds", which is the default, and "generalized". Consult the corresponding national LI regulations to confirm which timestamp format is required or preferred by the agencies in a particular jurisdiction. 
-
-`payloadencryption`, if specified, defines which encryption method should be used to encrypt the CC and IRI contents for all intercepts forwarded to this agency. By default, no encryption is performed (i.e., the option is set to `none`). Do not enable encryption unless specifically asked to by the requesting agency -- they will also provide the encryption key that you should use. Currently, OpenLI only supports the `aes-192-cbc` encryption method but other methods may be implemented in the future if required by agencies. Note that any payload encryption configuration specified at the intercept level will override any configuration that has been set at the agency level.
-
-`encryptionkey` must be specified if payload encryption is being used. If the authorizing agency has requested payload encryption be used for all intercepts, then they should also provide you with the desired encryption key. That key should be provided to OpenLI using this field. Note that keys which are shorter than 24 characters will be padded out to 24 characters with null bytes. Keys which are longer than 24 characters will be truncated. Note that any payload encryption configuration specified at the intercept level will override any configuration that has been set at the agency level.
 
 If Integrity Check records are required, the configuration parameters for these records can be set by specifying fields inside the `integrity` object mentioned in the table above.
 
