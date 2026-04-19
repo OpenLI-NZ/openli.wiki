@@ -1,3 +1,15 @@
+## Version 1.1.18 -- coming soon
+
+  * Collector: fix bad encoding of ASN.1 elements that were sequences of primitive types, such as emailRecipients in email IRIs and includedSequenceNumbers in integrity check PDUs.
+  * Mediator: fix crash when the number of agencies is large.
+  * SIP: fix call tracking problems that occur when the INVITE message is fragmented.
+  * SIP / pcapdisk: ensure that all packets that comprise a fragmented SIP message are written to the pcap file if pcapdisk is used instead of an agency.
+  * SIP: add support for using the Session-ID header (RFC 7329) to identify call legs that belong to the same SIP session.
+  * SIP: fix bug where call legs for the same call would not be correctly assigned the same CIN if the legs were observed by different SIP worker threads.
+  * Operator ID may now be configured on a per-agency basis.
+  * Fix crash that can occur if an agency configuration contains legacy encryption settings.
+
+
 ## Version 1.1.17 -- 2026-03-20
 
   * Email: resolve issues with interception of email communication content when the message includes a large attachment.
