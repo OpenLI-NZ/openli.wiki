@@ -1,4 +1,4 @@
-## Version 1.1.18 -- coming soon
+## Version 1.1.18 -- 2026-04-21
 
   * Collector: fix bad encoding of ASN.1 elements that were sequences of primitive types, such as emailRecipients in email IRIs and includedSequenceNumbers in integrity check PDUs.
   * Mediator: fix crash when the number of agencies is large.
