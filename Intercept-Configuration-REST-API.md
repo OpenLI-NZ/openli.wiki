@@ -159,6 +159,8 @@ POSTs for **agencies** should be sent to the URL `http://host:port/agency` where
 | "connectretrywait" | Added in version 1.1.15, optional, defaults to 10 seconds |
 | "resendwindow" | Added in version 1.1.15, optional, defaults to 0 KB (i.e. no retransmission) |
 | "timestampformat" | Added in version 1.1.15, optional, defaults to "microseconds" |
+| "operatorid" | Added in version 1.1.18, optional |
+| "altoperatorid" | Added in version 1.1.18, optional |
 | "integrity" | Added in version 1.1.15, optional, nested object (see below) |
 
 The `agencycountrycode` should be a 2-letter ISO 3166 code that corresponds to the country where the agency has jurisdiction. Example country codes are `NZ` (New Zealand), `NL` (Netherlands), `DE` (Germany).
@@ -168,6 +170,8 @@ The `agencycountrycode` should be a 2-letter ISO 3166 code that corresponds to t
 By default, OpenLI does not retransmit any records on handover reconnection -- i.e. it applies the third option for determining whether data has been successfully sent as described in ETSI TS 102 232-1; _"Data is considered to be successfully sent as soon as it is passed to an open TCP socket."_ Setting the `resendwindow` to a non-zero value is the equivalent of choosing option 2 instead; _"Data is considered to be successfully sent once a further N kB of data has passed through the TCP socket (where N is the size of the TCP send buffer)"._ In that case, the value of the `resendwindow` option is treated as the value for _N_.
 
 `timestampformat` defines which of the two possible timestamp fields will be included in ETSI records sent to this agency by OpenLI. The two options are "microseconds", which is the default, and "generalized". Consult the corresponding national LI regulations to confirm which timestamp format is required or preferred by the agencies in a particular jurisdiction. 
+
+`operatorid` and `altoperatorid` allow you to explicitly configure the value that appears in the "Operator Identifier" field in all ETSI records sent to this agency. If not set, the value of the equivalent option in the collector configuration file will be used instead. Note that `altoperatorid` is only used in particular HI1 Notification messages and is limited to at most 5 characters.
 
 If Integrity Check records are required, the configuration parameters for these records can be set by specifying fields inside the `integrity` object mentioned in the table above.
 
