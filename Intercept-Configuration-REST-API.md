@@ -179,11 +179,11 @@ If Integrity Check records are required, the configuration parameters for these 
 |-------|---------|
 | "enabled" | Boolean, if true then integrity checks will be produced for all intercepts destined to this agency. Defaults to false. |
 | "hashmethod" | Algorithm to use when generating message digests from data PDUs (`sha-1`, `sha-256`, `sha-384`, `sha-512`) |
-| "signedhashmethod" | Algorithm to use when generating signatures from message digests (`sha-1`, `sha-256`, `sha-384`, `sha-512`) |
+| "signedhashmethod" | Algorithm to use when generating a signed digest for the signature PDU (`sha-1`, `sha-256`, `sha-384`, `sha-512`). Ignored if the signing algorithm does not compute a digest (e.g. ED448). |
 | "hashtimeout" | Maximum time that can elapse before producing a hashed message digest, in seconds. Defaults to 1 second. |
 | "datapducount" | Maximum number of IRIs or CCs that can be sent between hashed message digests. Defaults to 1000 |
-| "signtimeout" | Maximum time that can elapse before producing a digest signature. Defaults to 300 seconds. |
-| "hashpducount" | Maximum number of hashed messages digests that can be sent between digest signatures. Defaults to 15. |
+| "signtimeout" | Maximum time that can elapse before producing a signature. Defaults to 300 seconds. |
+| "hashpducount" | Maximum number of hashed messages digests that can be sent between signatures. Defaults to 15. |
 
 `sha-256` is the default algorithm for generating message digests and signatures.
 
