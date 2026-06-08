@@ -14,11 +14,7 @@ Run the following commands:
     curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandder/cfg/setup/bash.rpm.sh' | sudo -E bash
     curl -1sLf 'https://dl.cloudsmith.io/public/wand/libtrace/cfg/setup/bash.rpm.sh' | sudo -E bash
     curl -1sLf 'https://dl.cloudsmith.io/public/wand/openli/cfg/setup/bash.rpm.sh' | sudo -E bash
-    
-    curl -1sLf https://packagecloud.io/rabbitmq/rabbitmq-server/gpgkey -o packagecloud-rabbitmq-key.asc
-    sudo gpg --import packagecloud-rabbitmq-key.asc
-    curl -s https://packagecloud.io/install/repositories/rabbitmq/rabbitmq-server/script.rpm.sh | sudo bash
-    curl -s https://packagecloud.io/install/repositories/rabbitmq/erlang/script.rpm.sh | sudo bash
+    curl -sLf 'https://setup.cloudsmith.io/public/rabbitmq/rabbitmq-server/cfg/setup/bash.rpm.sh' | sudo bash
 
 **Rocky Linux 8, Alma Linux 8** -- also run the following commands:
 
@@ -31,10 +27,10 @@ Run the following commands:
     dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
 
 
-If you are using a RHEL 9 or a derivative of RHEL 9, you may encounter an error where `nothing provides rabbitmq-server`. To resolve this, run the following commands:
+If you are using RHEL 10 or a derivative of RHEL 10, you may encounter an error where `nothing provides rabbitmq-server`. To resolve this, run the following commands:
 
-    sudo sed -i 's!el/9/!el/8/!' /etc/yum.repos.d/rabbitmq_erlang.repo
-    sudo sed -i 's!el/9/!el/8/!' /etc/yum.repos.d/rabbitmq_rabbitmq-server.repo
+    sudo sed -i 's!el/10/!el/9/!' /etc/yum.repos.d/rabbitmq_erlang.repo
+    sudo sed -i 's!el/10/!el/9/!' /etc/yum.repos.d/rabbitmq_rabbitmq-server.repo
 
 
 For Centos 7, you'll also need to run the following:
