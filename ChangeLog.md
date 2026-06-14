@@ -1,4 +1,4 @@
-## Version 1.1.19 -- soon
+## Version 1.1.19 -- 2026-06-15
 
   * REST API: fix bug where intercepts added via the REST API were not being assigned the correct operator ID.
   * REST API: fix provisioner crash if a new agency is POSTed without the "operatorid" field.
@@ -24,7 +24,7 @@
   * Mediator: reduce LEA thread CPU usage when the handovers are idle.
   * Mediator: fix bug where the mediator could hang if the collector cleanup routine was called while a collector was in the process of
     connecting.
-
+  * Provisioner: fix segfault if the configured integrity key file is absent or unreadable.
 
 ## Version 1.1.18 -- 2026-04-21
 
