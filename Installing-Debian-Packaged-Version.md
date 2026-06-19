@@ -1,18 +1,19 @@
 This page covers instructions that will help with installing OpenLI via the Debian / Ubuntu packages that we have created.
 
-**Note, if you were previously using our Bintray repositories: these are now deprecated and no longer receive uploads of newer package versions. Also, Bintray itself will soon end its service so please switch over the Cloudsmith as soon as you can.**
-
 ## Getting the packages
-WAND maintains an (unofficial) Debian & Ubuntu apt repository on Cloudsmith where we make packaged versions of our software available to the public.
+
+Searchlight now hosts and maintains their own Debian & Ubuntu apt repositories where we make packaged versions of the OpenLI software (and its
+dependencies) available to the public.
 
 To enable the OpenLI repository on Debian or Ubuntu, run the following commands:
 
     sudo apt-get install apt-transport-https curl
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.deb.sh' | sudo -E bash
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandder/cfg/setup/bash.deb.sh' | sudo -E bash
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libtrace/cfg/setup/bash.deb.sh' | sudo -E bash
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/openli/cfg/setup/bash.deb.sh' | sudo -E bash
-    sudo apt-get update
+    DISTRO_CODENAME=$(lsb_release -sc)
+    curl -fsSL https://packages.nz/repository-public-key.asc | sudo gpg --dearmor -o /etc/apt/keyrings/packages-nz.gpg
+    echo "deb [signed-by=/etc/apt/keyrings/packages-nz.gpg] https://openli.packages.nz/openli-dependencies/debian ${DISTRO_CODENAME} main" | sudo tee /etc/apt/sources.list.d/openli-deps-packages-nz.list
+    echo "deb [signed-by=/etc/apt/keyrings/packages-nz.gpg] https://openli.packages.nz/openli/debian ${DISTRO_CODENAME} main" | sudo tee /etc/apt/sources.list.d/openli-packages-nz.list
+
+Previously, OpenLI packages were hosted on Cloudsmith. If you have previously been acquiring OpenLI from our Cloudsmith repositories, we recommend transitioning from the Cloudsmith repositories to the Searchlight instance described above. We will continue to upload new packages to Cloudsmith as they are released to continue supporting our long time users, but users should be aware that the uptime of the Cloudsmith repositories is not fully under our control.
 
 Now you should be able to install the packages for any of the OpenLI components using:
 
