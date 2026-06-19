@@ -9,7 +9,7 @@ To enable the OpenLI repository on Debian or Ubuntu, run the following commands:
 
     sudo apt-get install apt-transport-https curl
 
-    rm -f /etc/apt/sources.list.d/wand-*.list         # only required if you're switching over from Cloudsmith, new users can skip this step
+    sudo rm -f /etc/apt/sources.list.d/wand-*.list         # only required if you're switching over from Cloudsmith, new users can skip this step
 
     DISTRO_CODENAME=$(lsb_release -sc)
     curl -fsSL https://packages.nz/repository-public-key.asc | sudo gpg --dearmor -o /etc/apt/keyrings/packages-nz.gpg
