@@ -12,6 +12,7 @@ To enable the OpenLI repository on Debian or Ubuntu, run the following commands:
     curl -fsSL https://packages.nz/repository-public-key.asc | sudo gpg --dearmor -o /etc/apt/keyrings/packages-nz.gpg
     echo "deb [signed-by=/etc/apt/keyrings/packages-nz.gpg] https://openli.packages.nz/openli-dependencies/debian ${DISTRO_CODENAME} main" | sudo tee /etc/apt/sources.list.d/openli-deps-packages-nz.list
     echo "deb [signed-by=/etc/apt/keyrings/packages-nz.gpg] https://openli.packages.nz/openli/debian ${DISTRO_CODENAME} main" | sudo tee /etc/apt/sources.list.d/openli-packages-nz.list
+    sudo apt update
 
 Previously, OpenLI packages were hosted on Cloudsmith. If you have previously been acquiring OpenLI from our Cloudsmith repositories, we recommend transitioning from the Cloudsmith repositories to the Searchlight instance described above. We will continue to upload new packages to Cloudsmith as they are released to continue supporting our long time users, but users should be aware that the uptime of the Cloudsmith repositories is not fully under our control.
 
