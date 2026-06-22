@@ -15,8 +15,14 @@ NOTE: the package will install apache2 as a dependency. If you want to use a dif
 
 ```
 sudo apt-get install apt-transport-https curl
-curl -1sLf 'https://dl.cloudsmith.io/public/wand/openli/cfg/setup/bash.deb.sh' | sudo -E bash
-sudo apt-get update
+
+sudo rm -f /etc/apt/sources.list.d/wand-*.list         # only required if you're switching over from Cloudsmith, new users can skip this step
+
+DISTRO_CODENAME=$(lsb_release -sc)
+curl -fsSL https://packages.nz/repository-public-key.asc | sudo gpg --dearmor -o /etc/apt/keyrings/packages-nz.gpg
+echo "deb [signed-by=/etc/apt/keyrings/packages-nz.gpg] https://openli.packages.nz/openli-dependencies/debian ${DISTRO_CODENAME} main" | sudo tee /etc/apt/sources.list.d/openli-deps-packages-nz.list
+echo "deb [signed-by=/etc/apt/keyrings/packages-nz.gpg] https://openli.packages.nz/openli/debian ${DISTRO_CODENAME} main" | sudo tee /etc/apt/sources.list.d/openli-packages-nz.list
+sudo apt update
 
 sudo apt install openli-provisioner-web
 ```
@@ -25,7 +31,34 @@ sudo apt install openli-provisioner-web
 NOTE: the package will install httpd (aka apache) as a dependency. If you want to use a different web server for proxying, you should do a "manual" install.
 
 ```
-curl -1sLf 'https://dl.cloudsmith.io/public/wand/openli/cfg/setup/bash.rpm.sh' | sudo -E bash
+# First remove any references to the old cloudsmith repositories
+sudo rm /etc/yum.repos.d/wand-*.repo
+
+DISTRO_SUFFIX=$(rpm --eval '%{dist}' | tr -d '.')
+DISTRO_VERSION=$(echo "$DISTRO_SUFFIX" | tr -d -c '0-9')
+
+sudo -E dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-${DISTRO_VERSION}.noarch.rpm
+sudo /usr/bin/crb enable
+
+cat << EOF > /tmp/packages-nz-openli.repo
+[openli]
+name=OpenLI Repository from packages.nz
+baseurl=https://openli.packages.nz/redhat/${DISTRO_SUFFIX}/x86_64/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://packages.nz/repository-public-key.asc
+
+[openlideps]
+name=OpenLI Dependencies Repository from packages.nz
+baseurl=https://openli.packages.nz/openli-dependencies/redhat/${DISTRO_SUFFIX}/x86_64/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://packages.nz/repository-public-key.asc
+EOF
+
+sudo mv /tmp/packages-nz-openli.repo /etc/yum.repos.d/
 sudo yum install openli-provisioner-web
 ```
 
