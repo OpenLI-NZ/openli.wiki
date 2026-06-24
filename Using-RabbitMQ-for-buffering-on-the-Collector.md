@@ -33,9 +33,9 @@ You'll also need to add the following configuration to your `/etc/rabbitmq/rabbi
 
     listeners.ssl.default = 5671          # feel free to change this if you want RabbitMQ to listen on a different port
 
-    ssl_options.cacertfile = /etc/openli/openli-ca-crt.pem
-    ssl_options.certfile = /etc/openli/openli-collector-crt.pem
-    ssl_options.keyfile = /etc/openli/openli-collector-key.pem
+    ssl_options.cacertfile = /etc/ssl/openli/openli-ca-crt.pem
+    ssl_options.certfile = /etc/ssl/openli/openli-collector-crt.pem
+    ssl_options.keyfile = /etc/ssl/openli/openli-collector-key.pem
     ssl_options.verify = verify_peer
     ssl_options.fail_if_no_peer_cert = true
 
@@ -61,9 +61,9 @@ RMQheartbeatfreq: 30	        #time between Heartbeats (2x this is the timeout fo
 RMQenabled: true		#Set to true to enable RMQ
 RMQSSL: false		        #Set to true to enable SSL Auth
 
-tlscert: /etc/openli/openli-mediator-crt.pem
-tlskey: /etc/openli/openli-mediator-key.pem
-tlsca: /etc/openli/openli-ca-crt.pem
+tlscert: /etc/ssl/openli/openli-mediator-crt.pem
+tlskey: /etc/ssl/openli/openli-mediator-key.pem
+tlsca: /etc/ssl/openli/openli-ca-crt.pem
 ```
 If `RMQheartbeatfreq` is not supplied or set to 0, then heartbeats will be disabled. This will mean connection loss to the RabbitMQ server will not be detected until the death of the TCP connection. Unacknowledged messages will still persist on the RabbitMQ server however.
 
