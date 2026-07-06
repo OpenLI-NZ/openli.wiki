@@ -53,6 +53,11 @@ The object included in the request body must take the following format:
 | `sipignoresdpo` | boolean | 1.1.17 | If true, do not use the `o=` fields in SDP to determine if two Call-Ids are legs from the same call |
 | `sipdebugfile` | string | 1.1.17 | The directory on disk to write pcaps that contain abnormal SIP traffic to assist with debugging |
 | `sipdisableredirect` | boolean | 1.1.17 | If true, SIP worker threads will not send copies of packets that cannot be matched to an existing call with other worker threads |
+| `sipusesessiondir` | boolean | 1.1.20 | If true, include a SessionDirection field in IRIs generated from SIP calls to indicate who initiated the call |
+| `sipignoresessionid` | boolean | 1.1.20 | If true, RFC 7329 Session Identifiers are not used to determine if two Call-Ids are legs from the same call |
+| `operatorid` | string | 1.1.20 | The default Operator Identifier to use for all intercepts by this collector, if no specific Operator Identifier is configured for an intercept |
+| `networkelementid` | string | 1.1.20 | The Network Element Identifier for this collector. Should describe the location within your network where the collector is located. |
+| `interceptpointid` | string | 1.1.20 | The Interception Point Identifier for this collector. Optional, used to differentiate between multiple collector instances that share the same Network Element Identifier. |
 
 Note: support for more configuration options will be added to future versions of OpenLI.
 
@@ -73,9 +78,38 @@ The object included in the request body should take the following format, where 
 ---
 
 ```
+POST udpsink/
+```
+
+This method can be used to add a new UDP sink to an active collector. Note that new UDP sinks that are configured for a collector that is not currently active will not be applied, even if the collector becomes active later on.
+
+This method was added in OpenLI 1.1.20.
+
+The object included in the request body should take the following format, where `<uuid>` must be the UUID of the collector that you want to add the UDP sink to:
+
+```
+{ "uuid": <uuid>, "ipaddress": <listen address>, "port": <listen port> }
+```
+
+
+---
+
+```
 DELETE x2x3listener/<uuid>,<ipaddress>,<port>
 ```
 
 This method may be used to remove an X2X3 listening socket from an active collector. Note that any removals that are attempted for a collector that is not currently active will not be applied, even if the collector becomes active later on.
 
 You must include the UUID of the collector, as well as the IP address and port of the particular socket you wish to disable, in the URL path that you send your `DELETE` request to. The parameters must be provided in the correct order, and must be separated by comma (`,`) characters.
+
+---
+
+```
+DELETE udpsink/<uuid>,<ipaddress>,<port>
+```
+
+This method may be used to remove a UDP sink from an active collector. Note that any removals that are attempted for a collector that is not currently active will not be applied, even if the collector becomes active later on.
+
+This method was added in OpenLI 1.1.20.
+
+You must include the UUID of the collector, as well as the IP address and port of the particular sink that you wish to disable, in the URL path that you send your `DELETE` request to. The parameters must be provided in the correct order, and must be separated by comma (`,`) characters.
