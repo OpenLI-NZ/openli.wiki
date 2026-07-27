@@ -1,4 +1,4 @@
-## Version 1.1.20 -- soon
+## Version 1.1.20 -- 2026-07-28
 
 Thanks to Pawel Jablonski, Jason van der Schyff and Laura Domínguez Céspedes for their contributions to this release.
 
