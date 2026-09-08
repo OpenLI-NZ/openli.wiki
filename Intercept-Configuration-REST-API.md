@@ -15,13 +15,14 @@ The REST API can be used to add or modify the following provisioner configuratio
  * Email intercepts (from v1.1.0 onwards)
  * IP addresses and port numbers for "core" servers (such as SIP servers, RADIUS servers or GTP servers).
  * Law Enforcement Agencies
+ * IP Prefixes to exclude from interception on a per-intercept basis (from v1.1.21 onwards)
  * Default RADIUS usernames
  * Other options, including:
      - The default method for handling compressed email content
 
 The running intercept configuration is stored in a file on disk, which will be updated after each REST API call has completed. Note that manual edits to this file will not take effect unless the provisioner is restarted (or receives a SIGHUP). Any manual edits will also be overwritten if the REST API is used to modify the running intercept without either restarting the provisioner or telling it to reload its configuration with a SIGHUP. 
 
-Security and access control for the REST API socket is the responsibility of the OpenLI user. We plan to add more security features (e.g. authentication) eventually, but we strongly recommend the use of access controls to prevent unwanted hosts from making connections to the REST API socket.
+Security and access control for the REST API socket is the responsibility of the OpenLI user. There are some [basic authentication capabilities (e.g. digest authentication and API key support) included in OpenLI](https://github.com/wanduow/openli/wiki/Authenticated-REST-API), but we also strongly recommend the use of access controls to prevent unwanted hosts from making connections to the REST API socket.
 
 ### HTTP vs HTTPS
 **(only applies from OpenLI 1.0.5 onwards)**
@@ -64,6 +65,7 @@ POSTs for **IP intercepts** should be sent to the URL `http://host:port/ipinterc
 | "payloadencryption" | Added in v1.1.1, optional, defaults to "none" |
 | "encryptionkey" | Added in v1.1.1, mandatory if `payloadencryption` is NOT "none" |
 | "mobileident" | Added in v1.1.6, only applies with `accesstype` is "mobile", defaults to "msisdn" |
+| "cc_exclude_groups" | Added in v1.1.21, optional |
 
 Static IPs are expressed as a list of JSON objects, each containing just two fields: `iprange` and `sessionid`. `iprange` should be expressed as an IP prefix (e.g. 192.168.0.0/16). `sessionid` is the CIN that should be assigned to any intercepted traffic from that IP range.
 
@@ -78,6 +80,9 @@ The `vendmirrorid` must be expressed as a decimal integer (as opposed to the hex
 `encryptionkey` must be specified if payload encryption is being used. If the authorizing agency has requested payload encryption for an intercept, then they should also provide you with the desired encryption key. That key should be provided to OpenLI using this field. Note that keys which are shorter than 24 characters will be padded out to 24 characters with null bytes. Keys which are longer than 24 characters will be truncated. Note that any payload encryption configuration specified at the intercept level will override any configuration that has been set at the agency level.
 
 `mobileident` should be specified if the intercept applies to a mobile data session. This field is used to tell OpenLI if the target identifier (i.e. the `user` field) refers to an MSISDN, IMSI, or IMEI value. If not specified, the identifer is assumed to be a MSISDN.
+
+`cc_exclude_groups` should be expressed as a sequence of group names that correspond to previously defined IPCC Prefix Filter groups (more details on these further down the page). Traffic matching any of the IP prefixes associated with a filter group in this list will NOT be intercepted or delivered to the requesting agency. If not specified, no prefix-based filtering will be applied to the target's traffic and
+every packet they send or receive will be intercepted.
 
 ---
 
@@ -188,6 +193,16 @@ If Integrity Check records are required, the configuration parameters for these 
 `sha-256` is the default algorithm for generating message digests and signatures.
 
 ---
+Starting from OpenLI 1.1.21, IPCC Prefix Filter groups can be added by POSTing to `http://host:port/ipccfilters` where "host" and "port" should be replaced with the IP and port number configured for your update socket. The following fields are supported when defining a filter group:
+
+| Field | Comment |
+|-------|---------|
+| "name" | Mandatory, Key |
+| "prefixes" | An array of strings describing the IP subnets that should be excluded from interception if this group is attached to an IP intercept. Mandatory. |
+
+Subnets should be expressed as strings in CIDR notation, e.g. `10.0.0.0/24` or `2001:0DB8:0123:4567::/64`.
+
+---
 **Other configuration objects** that are supported by the REST API are described in the table below, including the corresponding URL to POST to when adding a new instance of an object:
 
 | Object | URL | Field | Comment | Added in Version |
@@ -258,6 +273,10 @@ Adding 10.250.100.1:1845 and 10.250.100.1:1846 as a RADIUS server:
 
         curl -X POST -H "Content-Type: application/json" -d '{"ipaddress": "10.250.100.1", "port_lower": "1845", "port_upper": "1846"}' http://10.100.100.1:9001/radiusserver
 
+Adding an IPCC prefix filter group called "netflix-cache" that will exclude traffic to/from 10.0.100.0/24 from interception:
+
+        curl -X POST -H "Content-Type: application/json" -d '{"name": "netflix-cache", "prefixes": ["10.0.100.0/24"]}' http://10.100.100.1:9001/ipccfilters
+
 Adding "customer@myisp.com" as a default RADIUS username:
 
         curl -X POST -H "Content-Type: application/json" -d '{"username": "customer@myisp.com"}' http://10.100.100.1:9001/defaultradius
@@ -265,17 +284,19 @@ Adding "customer@myisp.com" as a default RADIUS username:
 
 ### Using DELETE to remove configuration
 
-#### Intercepts and Agencies
+#### Intercepts, IPCC Prefix Filters and Agencies
 
-Intercepts (both VOIP and IP) and agencies can be removed by sending an HTTP DELETE to the appropriate URL, where the path portion of the URL takes the format:
+Intercepts (both VOIP and IP), IPCC prefix filters and agencies can be removed by sending an HTTP DELETE to the appropriate URL, where the path portion of the URL takes the format:
 
        :objecttype/:key
 
-where `:objecttype` is one of `voipintercept | ipintercept | agency` and `:key` is the value of the "Key" field for that object type (as described in the POST section above). For intercepts, the key is the LIID. For agencies, the key is the agency ID.
+where `:objecttype` is one of `voipintercept | ipintercept | agency | ipccfilters` and `:key` is the value of the "Key" field for that object type (as described in the POST section above). For intercepts, the key is the LIID. For agencies, the key is the agency ID.
 
 For example, to remove an IP intercept which has an LIID of `EXAMPLE1`, we could do the following:
 
         curl -X DELETE http://10.100.100.1:9001/ipintercept/EXAMPLE1
+
+**IPCC prefix filters are not supported by OpenLI versions prior to 1.1.21.**
 
 #### Core Servers
 
@@ -311,6 +332,11 @@ Three key things to note in the above example:
  * We've changed only the IPv4 static IP, but our list includes the IPv6 one as well. If we had left it out, OpenLI would have assumed that we wanted to remove it from the static IP list for this intercept.
  * All other fields are not modified, so they can be safely left out. There is no harm in including them, though, if we had wanted to.
 
+#### IPCC Prefix Filter groups
+You may use PUT to update an existing IPCC Prefix Filter group, but be aware that the list of prefixes that you include in the PUT body will completely replace the previous set of prefixes for that filter group. If you do not include an existing prefix in the body that you upload, it will no longer be a part of that filter group.
+
+**IPCC prefix filters are not supported by OpenLI versions prior to 1.1.21.**
+
 #### Core Servers and Default RADIUS usernames
 
 OpenLI does not support the modification of these objects using a PUT request. If you wish to modify a core server or RADIUS username, simply delete it and then use a POST to add it again with the correct parameters.
@@ -321,9 +347,9 @@ The running intercept configuration can be requested using an HTTP GET request t
 
 Responses to GET requests are in the JSON format, either as a list of objects or a single object (depending on the request that was made).
 
-#### Intercepts and Agencies
+#### Intercepts, IPCC Prefix Filter groups and Agencies
 
-For IP intercepts, VOIP intercepts and agencies, the REST API can be used to either request a list of all configured entities of that type or to request just the configuration for a specific intercept / agency.
+For IP intercepts, VOIP intercepts, IPCC prefix filter groups and agencies, the REST API can be used to either request a list of all configured entities of that type or to request just the configuration for a specific intercept / agency.
 
 All configured entities can be queried by sending a GET request to the following URLs:
 
@@ -332,13 +358,18 @@ All configured entities can be queried by sending a GET request to the following
 | IP intercept | http://host:port/ipintercept/ |
 | VOIP intercept | http://host:port/voipintercept/ |
 | Email intercept | http://host:port/emailintercept/ |
+| IPCC prefix filter | https://host:port/ipccfilters/ |
 | Agency | http://host:port/agency/ |
 
-To get the configuration for a specific intercept / agency, use the same URL with the LIID or Agency ID of the request target appended after the trailing slash. For example:
+To get the configuration for a specific intercept / agency / filter group, use the same URL with the LIID, Agency ID, or filter name of the request target appended after the trailing slash. For example:
 
     curl -X GET http://10.100.100.1:9001/ipintercept/EXAMPLE1
 
     curl -X GET http://10.100.100.1:9001/agency/police
+
+    curl -X GET http://10.100.100.1:9001/ipccfilters/netflix-cache
+
+**IPCC prefix filters are not supported by OpenLI versions prior to 1.1.21.**
 
 #### Core Servers and Default RADIUS usernames
 
