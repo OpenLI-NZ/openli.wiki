@@ -202,6 +202,8 @@ Starting from OpenLI 1.1.21, IPCC Prefix Filter groups can be added by POSTing t
 
 Subnets should be expressed as strings in CIDR notation, e.g. `10.0.0.0/24` or `2001:0DB8:0123:4567::/64`.
 
+You should always request permission from the receiving agency before applying a prefix filter to an intercept!
+
 ---
 **Other configuration objects** that are supported by the REST API are described in the table below, including the corresponding URL to POST to when adding a new instance of an object:
 
