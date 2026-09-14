@@ -36,7 +36,7 @@ Thanks to Pawel Jablonski, Jason van der Schyff and Laura Domínguez Céspedes f
   * Collector: fix bugs in IP fragment reassembly code that would cause crashes or malformed reassembled packets.
   * Removed certain assertions in the collector and mediator that would cause crashes if their rare condition was actually met.
   * TLS: misconfigured keys or certificates will now trigger a fatal error, rather than silently falling back to an unencrypted connection.
-  * Collector: inputs may now be mnaually flagged as VXLAN-encapsulated in the collector configuration. If this is done, the collector will now strip the outer VXLAN encapsulation automatically for all packets received on the input interface that match the configured UDP port.
+  * Collector: inputs may now be manually flagged as VXLAN-encapsulated in the collector configuration. If this is done, the collector will now strip the outer VXLAN encapsulation automatically for all packets received on the input interface that match the configured UDP port.
   * TLS: fix crashing of the collector and mediator if the TLS configuration is changed and then a SIGHUP is sent to the running process.
   * TLS: fix bug where changes to TLS configuration were being ignored when a SIGHUP was received.
   * Collector: in-memory export buffers in the forwarding thread can now grow beyond 4GB without causing memory corruption.
