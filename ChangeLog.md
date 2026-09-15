@@ -25,7 +25,7 @@
     memory.
   * Fix death spiral that can occur if a collector or mediator has to expand an export buffer to accommodate a large volume of traffic.
   * Collector: add worker threads for processing packets using SCTP for transport (e.g. SIGTRAN).
-  * Mediator: replace any '/' or '\' characters in an LIID before using the LIID in a pcap output filename.
+  * Mediator: replace any '/' or '\\' characters in an LIID before using the LIID in a pcap output filename.
   * Collector: fix bug where encrypted intercepts would occasionally produce no records for VoIP intercepts.
   * Replaced init.d scripts installed by our Debian packages with systemd service files.
 
