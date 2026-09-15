@@ -1,4 +1,4 @@
-## Version 1.1.21 -- coming soon
+## Version 1.1.21 -- 2026-09-16
 
   * Add ability to configure specific IP prefixes that should be automatically excluded from IP CC interception (credit for this
     feature goes to Pawel Jablonski).
@@ -27,7 +27,7 @@
   * Collector: add worker threads for processing packets using SCTP for transport (e.g. SIGTRAN).
   * Mediator: replace any '/' or '\' characters in an LIID before using the LIID in a pcap output filename.
   * Collector: fix bug where encrypted intercepts would occasionally produce no records for VoIP intercepts.
-
+  * Replaced init.d scripts installed by our Debian packages with systemd service files.
 
 ## Version 1.1.20 -- 2026-07-28
 
