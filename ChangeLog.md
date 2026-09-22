@@ -1,6 +1,6 @@
-## Version 1.1.22 -- very soon
+## Version 1.1.22 -- 2026-09-23
 
-  * Fix bug where the contents of some CCs contained random bytes rather than the actual intercepted IP payload.
+  * **Critical:** Fix bug introduced in 1.1.21 where the contents of some CCs contained random bytes rather than the actual intercepted IP payload.
   * Fix bug where the collector could crash when updating its CIN state database due to a race condition.
   * Add extra guardrails to protect against (unlikely) memory errors in the code paths for GSM SMS, X2/X3 and SMS content masking.
   * Fix bug where masking SMS content for one intercept could also end up masking the SMS content for other intercepts that have the same target, even if they did not want the message content to be masked.
