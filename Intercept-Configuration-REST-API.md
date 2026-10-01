@@ -154,7 +154,7 @@ POSTs for **agencies** should be sent to the URL `http://host:port/agency` where
 | Field | Comment |
 |-------|---------|
 | "agencyid" | Mandatory, Key |
-| "agencycountrycode" | Added in version 1.1.8, optional but highly recommended. | 
+| "agencycc" | Added in version 1.1.8, optional but highly recommended. | 
 | "hi2address" | Mandatory |
 | "hi3address" | Mandatory |
 | "hi2port" | Mandatory |
@@ -168,7 +168,7 @@ POSTs for **agencies** should be sent to the URL `http://host:port/agency` where
 | "altoperatorid" | Added in version 1.1.18, optional |
 | "integrity" | Added in version 1.1.15, optional, nested object (see below) |
 
-The `agencycountrycode` should be a 2-letter ISO 3166 code that corresponds to the country where the agency has jurisdiction. Example country codes are `NZ` (New Zealand), `NL` (Netherlands), `DE` (Germany).
+The `agencycc` should be a 2-letter ISO 3166 code that corresponds to the country where the agency has jurisdiction. Example country codes are `NZ` (New Zealand), `NL` (Netherlands), `DE` (Germany).
 
 `resendwindow`, if specified, determines how much buffered ETSI record data should be re-sent to the agency if a handover fails and then subsequently reconnects. This may be requested by the agency to minimize the likelihood of records being lost during a disconnection event, at the cost of the agency having to cope with potentially receiving some duplicate records.
 
@@ -245,11 +245,11 @@ The following examples use `curl` to POST JSON objects to an OpenLI configuratio
 
 Adding a LEA called "police", with default keepalive policy and no integrity checks:
 
-         curl -X POST -H "Content-Type: application/json" -d '{"agencyid": "police", "hi2address": "192.168.100.1", "hi2port": "12345", "hi3address": "192.168.100.1", "hi3port": "12346", "agencycountrycode": "AU"}' http://10.100.100.1:9001/agency
+         curl -X POST -H "Content-Type: application/json" -d '{"agencyid": "police", "hi2address": "192.168.100.1", "hi2port": "12345", "hi3address": "192.168.100.1", "hi3port": "12346", "agencycc": "AU"}' http://10.100.100.1:9001/agency
 
 Adding a second LEA called "intel", with a specific keepalive policy and with integrity checks enabled:
 
-         curl -X POST -H "Content-Type: application/json" -d '{"agencyid": "intel", "hi2address": "10.2.18.1", "hi2port": "22222", "hi3address": "10.2.18.1", "hi3port": "22223", "agencycountrycode": "AT", "keepalivefreq": 60, "keepalivewait": 20, "connectretrytimeout": 30, "integrity": { "enabled": true, "hashmethod": "sha-256", "signedhashmethod": "sha-256", "hashtimeout": 10, "datapducount": 1000, "signtimeout": 60, "hashpducount": 25 } }' http://10.100.100.1:9001/agency
+         curl -X POST -H "Content-Type: application/json" -d '{"agencyid": "intel", "hi2address": "10.2.18.1", "hi2port": "22222", "hi3address": "10.2.18.1", "hi3port": "22223", "agencycc": "AT", "keepalivefreq": 60, "keepalivewait": 20, "connectretrytimeout": 30, "integrity": { "enabled": true, "hashmethod": "sha-256", "signedhashmethod": "sha-256", "hashtimeout": 10, "datapducount": 1000, "signtimeout": 60, "hashpducount": 25 } }' http://10.100.100.1:9001/agency
 
 Adding a standard IP intercept for a target username "roger":
 
