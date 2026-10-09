@@ -1,6 +1,7 @@
 ## Version 1.1.23 -- soon
 
 Thanks to Jason Van der Schyff for contributing the code to add the authCC to the intercept "key".
+
 Thanks to Pawel Jablonski for assisting with diagnosing many of the performance issues fixed in this release.
 
   * Intercepts are now keyed by (LIID, authCC) rather than just LIID, to support cases where multiple jurisdictions happen to use the same LIID.
