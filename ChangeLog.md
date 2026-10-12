@@ -37,6 +37,11 @@ Thanks to Pawel Jablonski for assisting with diagnosing many of the performance 
   * Collector: fix bug where recycled packet structures from the sync thread were never consumed by the packet processing threads.
   * Collector: sending a packet to the sync thread no longer blocks; if the sync thread is too busy to receive the packet, it is dropped.
   * Collector: remove unnecessary usleep in the sync thread when the thread has no immediate work to do.
+  * SIP: fix crash when the URI in a Proxy Authorization header does not include a realm.
+  * RADIUS: fix bug where an Accounting-Request would not trigger a Begin IRI if the session had an unanswered Access-Request.
+  * RADIUS: add heuristic that infers whether an assigned address in an Access-Accept message is static or from a dynamic pool.
+  * RADIUS: add support for Framed-Netmask, Framed-Route and Framed-Pool attributes, as well as their IPv6 equivalents.
+
 
 ## Version 1.1.22 -- 2026-09-23
 
