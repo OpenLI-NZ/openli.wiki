@@ -1,4 +1,4 @@
-## Version 1.1.23 -- soon
+## Version 1.1.23 -- 2026-10-15
 
 Thanks to Jason Van der Schyff for contributing the code to add the authCC to the intercept "key".
 
