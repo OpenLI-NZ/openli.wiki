@@ -343,6 +343,16 @@ You may use PUT to update an existing IPCC Prefix Filter group, but be aware tha
 
 OpenLI does not support the modification of these objects using a PUT request. If you wish to modify a core server or RADIUS username, simply delete it and then use a POST to add it again with the correct parameters.
 
+#### Other options
+
+Configuration options that do not fall into any of the other aforementioned categories may be modified by sending a PUT request to the `options/` endpoint. The request body should contain a JSON dictionary of the options that you wish to change (as keys) and the values you wish to assign to them (as values). If a option key is excluded, the corresponding option will remain unmodified.
+
+The set of supported options are listed below:
+
+| Field | Comment |
+| email-defaultdelivercompressed | Defines the default method for handling compressed email communications content within email intercepts. May be overridden on a per-intercept basis. Valid values are "as-is" and "decompressed".|
+| RMQenabled | Added in 1.1.24. If true, all collectors will use RabbitMQ to forward intercept records to mediators. If false, an unbuffered TCP socket will be used by all collectors instead. If not present, enabling/disabling RabbitMQ must be configured on each collector individually. |
+
 ### Using GET to browse configuration
 
 The running intercept configuration can be requested using an HTTP GET request to an appropriate URL. As always, you should make sure that only authorised users can send GET requests to the REST API socket, so as to prevent unauthorised persons from browsing your list of running intercepts.
