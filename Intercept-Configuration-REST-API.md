@@ -350,6 +350,7 @@ Configuration options that do not fall into any of the other aforementioned cate
 The set of supported options are listed below:
 
 | Field | Comment |
+| ----- | ------- |
 | email-defaultdelivercompressed | Defines the default method for handling compressed email communications content within email intercepts. May be overridden on a per-intercept basis. Valid values are "as-is" and "decompressed".|
 | RMQenabled | Added in 1.1.24. If true, all collectors will use RabbitMQ to forward intercept records to mediators. If false, an unbuffered TCP socket will be used by all collectors instead. If not present, enabling/disabling RabbitMQ must be configured on each collector individually. |
 
