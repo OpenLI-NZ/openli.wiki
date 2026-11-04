@@ -17,10 +17,10 @@ Security and access control for the REST API socket is the responsibility of the
 ### Supported requests
 
 ```
-GET collectors[/collector-uuid]
+GET collectors/
 ```
 
-Use this method to fetch the current configuration for any collectors that the OpenLI provisioner is aware of. You may get just the configuration for a specific collector by including its UUID in the request path, otherwise all collectors will be returned in the response.
+Use this method to fetch the current configuration for all collectors that the OpenLI provisioner is aware of.
 
 The collector object contains the following fields:
 * `name` -- the UUID for the collector
@@ -58,8 +58,13 @@ The object included in the request body must take the following format:
 | `operatorid` | string | 1.1.20 | The default Operator Identifier to use for all intercepts by this collector, if no specific Operator Identifier is configured for an intercept |
 | `networkelementid` | string | 1.1.20 | The Network Element Identifier for this collector. Should describe the location within your network where the collector is located. |
 | `interceptpointid` | string | 1.1.20 | The Interception Point Identifier for this collector. Optional, used to differentiate between multiple collector instances that share the same Network Element Identifier. |
+| `RMQenabled` | boolean | 1.1.24 | If true, intercept records will be pushed to a local RabbitMQ server for forwarding to their respective mediator. If false, the records will be sent directly to the mediator using a TCP stream. |
 
 Note: support for more configuration options will be added to future versions of OpenLI.
+
+Note: attempts to modify the configuration of a collector that is not currently in contact with the provisioner will be rejected.
+
+Within `configuration`, there is also information about the status of the TCP connections to each mediator that the collector is aware of, which can be found under the `mediator_dests` key. If RabbitMQ is being used to forward intercept records to mediators, the status of each forwarding thread's connection to the RabbitMQ service can also be found under the key `RMQforwarders`. 
 
 ---
 
