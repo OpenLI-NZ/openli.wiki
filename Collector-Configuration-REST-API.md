@@ -1,6 +1,6 @@
 This page documents the REST-like API that can be used to view or modify the configuration for your OpenLI collectors.
 
-This API is in addition to the [intercept configuration REST API)(https://github.com/OpenLI-NZ/openli/wiki/Intercept-Configuration-REST-API), which you can use to manage the active intercepts for your OpenLI instance.
+This API is in addition to the [intercept configuration REST API](https://github.com/OpenLI-NZ/openli/wiki/Intercept-Configuration-REST-API), which you can use to manage the active intercepts for your OpenLI instance.
 
 It is possible to configure the REST API to require user authentication via either Digest-Auth or an API key. See [the REST API authentication wiki page](https://github.com/wanduow/openli/wiki/Authenticated-REST-API) for more details on how to enable this feature.
 
