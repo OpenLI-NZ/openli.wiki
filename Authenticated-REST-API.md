@@ -10,7 +10,9 @@ The credentials for authorised users of the REST API are stored in an encrypted 
 
 The database only contains the one table: `authcreds`, which is created with the following schema:
 
-    CREATE TABLE authcreds(username text primary key, digesthash blob not null, apikey text null);
+    CREATE TABLE authcreds(username text primary key, digesthash blob not null, apikey text null, role text);
+
+Note that `role` was added in OpenLI 1.1.24. Databases created prior to that release will be automatically updated to add the new column and all existing users in the table will be assigned the 'admin' role to avoid removing permissions from existing users.
 
 A bash script is provided within the OpenLI source code that can be used to create the authentication database. The script can be found at `src/provisioner/authsetup/openli-prov-authsetup.sh` and should be run as follows:
 
@@ -37,9 +39,17 @@ The easiest way to add a new user is run the `openli-prov-adduser.sh` script tha
 
 The script can be run as follows:
 
-    ./src/provisioner/authsetup/openli-prov-adduser.sh <passphrase> <username> <password> <database file>
+    ./src/provisioner/authsetup/openli-prov-adduser.sh <passphrase> <username> <password> <role> <database file>
 
 The `<passphrase>` is the passphrase that was used to encrypt the database file originally.
+
+`<role>` may be one of three supported roles: `admin`, `intercept` or `system`.
+
+Users with the `intercept` role will be able to use the REST API to interact with intercept configuration options only (e.g. intercepts, agencies, mirrored packet sinks, core servers).
+
+Users with the `system` role will not be able to create, view, or modify intercepts but will be able to change configuration options for the collectors and mediators, but only those that cannot potentially disrupt any active interception activities. For instance, they can change the default operator ID for a component, or the pcap file rotation frequency on the mediator, but they cannot toggle whether a collector emits intercept records to RabbitMQ or change the port that the provisioner uses to accept connections from other OpenLI components.
+
+Users with the `admin` role have full access to all API endpoints and are able to change all supported configuration options. Some configuration options will require that an explicit flag is also included in the request as a "are you sure you want to do this?" check as actioning a change to those options will disrupt any active interception. If you attempt to change one of these options without including the flag, the response will tell you what flag you need to set in your request to permit the change.
 
 This script will automatically calculate the md5 digest hash for the given username and password and store that in the `digesthash` column of the `authcreds` table. The user's password is NOT stored in the database, just the derived hash. The script will also generate a random API key for the user, which will be printed to the terminal if the user is added successfully. The API key will also be available by querying directly for the user in the `authcreds` table.
 
