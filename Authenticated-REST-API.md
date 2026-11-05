@@ -43,7 +43,7 @@ The script can be run as follows:
 
 The `<passphrase>` is the passphrase that was used to encrypt the database file originally.
 
-`<role>` may be one of three supported roles: `admin`, `intercept` or `system`.
+`<role>` may be one of three supported roles: `admin`, `intercept` or `system`. It was added in **OpenLI 1.1.24** -- if you are running an earlier version of OpenLI, you should omit the `<role>` parameter when running the script.
 
 Users with the `intercept` role will be able to use the REST API to interact with intercept configuration options only (e.g. intercepts, agencies, mirrored packet sinks, core servers).
 
