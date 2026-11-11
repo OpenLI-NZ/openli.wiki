@@ -68,6 +68,25 @@ The object included in the request body must take the following format:
 | `emailthreads` | integer | 1.1.24 | `admin` | Yes | The number of worker threads to spawn for parsing SMTP, IMAP and POP3 messages and tracking mail client session state for intercept targets (minimum is 0). |
 | `gtpthreads` | integer | 1.1.24 | `admin` | Yes | The number of worker threads to spawn for parsing GTP messages and tracking GTP tunnel state for mobile intercept targets (minimum is 0). |
 | `sctpthreads` | integer | 1.1.24 | `admin` | Yes | The number of worker threads to spawn for parsing packets using SCTP and identify SIGTRAN containing communications for mobile intercept targets (minimum is 0). | 
+| `maskimapcreds` | boolean | 1.1.24 | `system` | No | If true, plain text or base64 encoded credentials within intercepted IMAP messages will be obscured. Only applies to email intercepts, not IP intercepts. |
+| `maskpop3creds` | boolean | 1.1.24 | `system` | No | If true, plain text or base64 encoded credentials within intercepted POP3 messages will be obscured. Only applies to email intercepts, not IP intercepts. |
+| `allowimapidoverrides` | boolean | 1.1.24 | `system` | No | If true, allow fields in IMAP ID commands to override the IP addresses and ports for an IMAP session (i.e. to inject the "real" server and client addresses/ports into the intercept record). |
+| `delayedimaploginiri` | boolean | 1.1.24 | `system` | No | If true, wait for a possible ID command after authentication before emitting a login IRI for IMAP sessions (i.e. to override client/server addresses and ports). If false, a login IRI will be generated as soon as authentication completes |
+| `defaultemaildomain` | string | 1.1.24 | `system` | No | When performing email interception, usernames that do not explicitly include a domain in their login username will have this domain appended to construct their full email address. |
+| `emailforwardingheaders` | array of strings | 1.1.24 | `system` | No | A list of additional headers within the SMTP message body to check for the target's email address to support interception of automatically forwarded emails by the target (i.e. where the target will not appear in either the `MAIL FROM` or `RCPT TO` commands). |
+| `emailsessiontimeouts` | key-value pairs | 1.1.24 | `system` | No | The number of minutes that an email session must be inactive before the collector will expire it. Each mail protocol's timeout is specified separately using a key-value pair (e.g. `{"smtp": 15, "pop3": 20, "imap": 5}` |
+| `inputs` | array of objects | 1.1.24 | `admin` | Just the affected capture interfaces | Sets the configuration for existing packet capture inputs. Can only be used to modify configuration for existing inputs and each submitted object must include a `uri` field that matches the URI of the input that is being modified. A table with supported configuration options for an input is provided below. |
+
+
+**Supported configuration options for "inputs"**
+| key | value type | supported version | restart required | notes |
+| --- | ---------- | ----------------- | ---------------- | ----- |
+| `uri` | string | 1.1.24 | No | Must match the input that you want to modify |
+| `threads` | integer | 1.1.24 | Yes | The number of packet processing threads used by this capture input |
+| `hasher` | string | 1.1.24 | Yes | The hashing method to use to distribute packets to processing threads. Allowed values are `radius`, `bidirectional`, or `balanced` |
+| `filter` | string | 1.1.24 | Yes | A BPF expression. Only packets matching this BPF expression will be captured and parsed by the collector. |
+| `stripvxlan` | integer | 1.1.24 | Yes | UDP packets with this destination port will be assumed to be encapsulated by VXLAN and those headers will be stripped accordingly before applying any interception logic. Set to 0 to disable VXLAN stripping. |
+| `reportdrops` | boolean | 1.1.24 | No | If true, the OpenLI collector will log a message whenever it detects packet drops on this capture interface. |
 
 Note: support for more configuration options will be added to future versions of OpenLI.
 
