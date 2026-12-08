@@ -1,3 +1,33 @@
+## Version 1.1.24 -- soon
+
+  * Collector: fixed bug where fragmented vendor mirrored packets were not being reassembled prior to interception, resulting in truncated payload being delivered via the OpenLI handovers.
+  * Debian: fix packaging bug where the collector package was not requiring tcmalloc as an explicit dependency.
+  * REST API: GET responses for the collectors and mediators endpoints now include a lot more detail about the current configuration and state     of each component, including the status of their various external connections (e.g. handovers, RMQ sockets, and inter-component communication channels).
+  * REST API: API user accounts may not have one of three roles: admin, system, and intercepts. Certain API actions are now restricted to particular roles, i.e. "risky" actions that may disrupt ongoing intercepts are now limited to users with the "admin" role.
+  * REST API: added ability to toggle whether a collector uses RMQ for forwarding via the REST API.
+  * REST API: added ability to toggle whether a collector or mediator uses TLS for their communication with each other (admin only).
+  * REST API: added ability to modify (most) mediator configuration.
+  * REST API: added ability to modify config options relating to email interception (session timeouts, default domain, etc).
+  * REST API: added ability to modify configuration options for collector inputs (e.g. thread counts, filters, hasher) -- admin only.
+  * REST API: added ability to modify the number of worker threads of all types on a collector (forwarding threads, SIP workers, etc.) -- admin only. Note that changing these will restart the collector process, so use with caution.
+  * REST API: added ability to view, add, or remove vendor mirror configuration for a collector.
+  * TLS: fix bug where TLS was always enabled by default for collector forwarding connections, even if no certificates were provided, which prevented those connections from functioning without additional config.
+  * Email: fix crash if an email ingestion service is running on a collector, but no email worker threads are running to process anything received by the ingestion service.
+  * Vendor mirrors: collectors will now use information from any concurrent RADIUS traffic to correctly set the direction for CCs derived from JMirror or Cisco Mirror encapsulated frames.
+  * Vendor mirrors: ensure IRIs derived from RADIUS and CCs derived from vendor mirroring use the same CIN when intercepting a target session.
+  * Collector: fix incorrect key construction when attempting to match an IPv6 address against subnets that belong to intercept targets.
+  * Collector: fix bug where all IPv6 IPCCs were assigned the same direction value.
+  * REST API: include inactive collectors and mediators in responses to GET requests for their respective endpoints.
+  * Collector: fix incorrect encoding of IP IRIs that include multiple entries in the otherTargetIdentifiers sequence.
+  * Mediator: emit regular log messages with counts of the number of IRIs and CCs that are seen by both the collector receive and LEA transmit threads, as well as the pcap disk output thread, for each active LIID. Enabled by default, but can be disabled.
+  * Provisioner: prevent connections from collectors from falling back to plain text if the TLS handshake fails; instead, drop the connection entirely.
+  * Collector: fix bug that was treating any IPv6 static IPs that did not have an explicit prefix length as /12s instead of /128s.
+  * Collector: fix potential crash bugs in the SCTP workers due to a lack of rigorous bounds checking while parsing headers.
+  * Collector: fix potential crash bug if a RADIUS message has a large number of AVPs that are treated as identities.
+  * Collector: fixed several potential memory errors in the GTP parsing code.
+  * REST API: fix bug where the mediators endpoint would return a 404 if the client database was not configured on the provisioner.
+  * Provisioner: enable the client database by default, and added a config option to disable it if opt-out is required.
+
 ## Version 1.1.23 -- 2026-10-15
 
 Thanks to Jason Van der Schyff for contributing the code to add the authCC to the intercept "key".
