@@ -130,6 +130,24 @@ The object included in the request body should take the following format, where 
 { "uuid": <uuid>, "ipaddress": <listen address>, "port": <listen port> }
 ```
 
+---
+
+```
+POST vendormirror/
+```
+
+This method can be used to add a new "alumirror", "jmirror", or "ciscomirror" to an active collector. Note that new vendor mirrors that are configured for a collector that is currently inactive will not be applied, even if the collector returns later on.
+
+This method was added in OpenLI 1.1.24.
+
+The object included in the request body should take the following format, where `<uuid>` must be the UUID of the collector that you want to add the vendor mirror to:
+
+```
+{ "uuid": <uuid>, "ipaddress": <the mirror receiver address>, "port": <the mirror receiver port>, "type": <vendor type> }
+```
+
+The value of the `type` field must be one of the following values: `alumirror`, `jmirror`, `ciscomirror`.
+
 
 ---
 
@@ -152,3 +170,15 @@ This method may be used to remove a UDP sink from an active collector. Note that
 This method was added in OpenLI 1.1.20.
 
 You must include the UUID of the collector, as well as the IP address and port of the particular sink that you wish to disable, in the URL path that you send your `DELETE` request to. The parameters must be provided in the correct order, and must be separated by comma (`,`) characters.
+
+---
+
+```
+DELETE vendormirror/<uuid>,<type>,<ipaddress>,<port>
+```
+
+This method may be used to remove a vendor mirror from an active collector. Note that any removals that are attempted for a collector that is not currently active will not be applied, even if the collector becomes active later on.
+
+This method was added in OpenLI 1.1.24.
+
+You must include the UUID of the collector, as well as the vendor type, IP address and port of the particular mirror that you wish to disable, in the URL path that you send your `DELETE` request to. The parameters must be provided in the correct order, and must be separated by comma (`,`) characters.
